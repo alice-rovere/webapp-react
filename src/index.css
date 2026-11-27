@@ -1,1 +1,32 @@
 @import "tailwindcss";
+@import "tailwindcss";
+
+/* 1. Dichiariamo i nomi delle classi semantiche per Tailwind v4 */
+@theme {
+  --color-header: var(--theme-header);
+  --color-canvas: var(--theme-canvas);
+  --color-surface: var(--theme-surface);
+  --color-primary: var(--theme-primary);
+  --color-accent: var(--theme-accent);
+  --color-ink: var(--theme-ink);
+}
+
+/* 2. TEMA DEFAULT: Option 1 - Soft Editorial (Sabbia & Salvia) */
+:root {
+  --theme-header: #faf8f5; /* Avorio chiarissimo */
+  --theme-canvas: #efe8dc; /* Sabbia caldo sfondo */
+  --theme-surface: #faf7f2; /* Card avorio */
+  --theme-primary: #5e7870; /* Verde salvia bottoni */
+  --theme-accent: #c96a58; /* Corallo/terracotta badge */
+  --theme-ink: #1f2927; /* Testo scuro morbido */
+}
+
+/* 3. TEMA ALTERNATIVO: Option 2 - Ocean Pastel (Verde acqua & Petrolio) */
+[data-theme="ocean"] {
+  --theme-header: #e6f4f2; /* Verde acqua chiarissimo */
+  --theme-canvas: #cbe7e3; /* Verde acqua pastello sfondo */
+  --theme-surface: #f7f5ee; /* Card beigine chiare (come avevi chiesto!) */
+  --theme-primary: #1b5e6b; /* Blu petrolio bottoni */
+  --theme-accent: #e57a62; /* Corallo vivo badge */
+  --theme-ink: #132a2e; /* Testo petrolio scuro */
+}

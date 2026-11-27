@@ -4,9 +4,9 @@ import AppHeader from "./AppHeader";
 
 export default function AppLayout() {
   return (
-    <div>
+    <div className="min-h-screen flex flex-col bg-canvas text-ink">
       <AppHeader />
-      <main>
+      <main className="flex-1 w-full max-w-5xl mx-auto px-4 py-6">
         <Outlet />
       </main>
       <AppFooter />
