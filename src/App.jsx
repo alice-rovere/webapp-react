@@ -3,15 +3,18 @@ import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
 import DiveSitesPage from "./pages/DiveSitesPage";
 import NotFound from "./pages/NotFound";
+import AppLayout from "./layouts/AppLayout";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/dive-sites" element={<DiveSitesPage />} />
-        <Route path="*" element={<NotFound />} />
+        <Route element={<AppLayout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/dive-sites" element={<DiveSitesPage />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   );
