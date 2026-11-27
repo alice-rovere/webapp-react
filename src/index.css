@@ -25,7 +25,7 @@
 [data-theme="ocean"] {
   --theme-header: #e6f4f2; /* Verde acqua chiarissimo */
   --theme-canvas: #cbe7e3; /* Verde acqua pastello sfondo */
-  --theme-surface: #f7f5ee; /* Card beigine chiare (come avevi chiesto!) */
+  --theme-surface: #f7f5ee; /* Card beigine chiare */
   --theme-primary: #1b5e6b; /* Blu petrolio bottoni */
   --theme-accent: #e57a62; /* Corallo vivo badge */
   --theme-ink: #132a2e; /* Testo petrolio scuro */
