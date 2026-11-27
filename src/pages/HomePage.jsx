@@ -24,7 +24,7 @@ export default function HomePage() {
   return (
     <div className="w-full pb-8 space-y-8">
       {/* 1. HERO FULL-WIDTH CON ONDINA SOTTO */}
-      <section className="relative w-full h-[400px] sm:h-[460px] overflow-hidden flex items-center justify-center px-5 pb-12 sm:px-10 sm:pb-16">
+      <section className="relative w-full h-100 sm:h-115 overflow-hidden flex items-center justify-center px-5 pb-12 sm:px-10 sm:pb-16">
         <img
           src="/images/hero-dive.jpg"
           alt="Fondale marino con coralli e luce subacquea"
