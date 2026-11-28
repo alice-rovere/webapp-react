@@ -1,33 +1,12 @@
-import { Link } from "react-router";
 import LinkButton from "../components/ui/LinkButton";
 import GlassyCard from "../components/ui/GlassyCard";
 import HeroSection from "../components/ui/HeroSection";
-
+import { highlights } from "../vars/cardInfo";
+import InfoCard from "../components/ui/InfoCard";
+import CtaBanner from "../components/ui/CtaBanner";
 export default function HomePage() {
-  const highlights = [
-    {
-      label: "Fondali",
-      title: "Categorie di Immersione",
-      desc: "Secche, pareti, relitti e grotte catalogati in modo chiaro per tipo di fondale.",
-    },
-    {
-      label: "Sicurezza",
-
-      title: "Livelli di Brevetto",
-      desc: "Verifica subito se il sito è adatto a Open Water, Advanced o Deep.",
-    },
-    {
-      label: "Database",
-
-      title: "Catalogo Aggiornato",
-      desc: "Consulta le profondità massime o aggiungi nuovi punti al database.",
-    },
-  ];
-
   return (
-    <div className="w-full pb-8 space-y-8">
-      {/* 1. HERO FULL-WIDTH CON ONDINA SOTTO */}
-
+    <div className="page-wrapper">
       <HeroSection
         imgSrc="/images/hero-dive.jpg"
         imgAlt="Fondale marino"
@@ -45,42 +24,25 @@ export default function HomePage() {
       </HeroSection>
 
       {/* CONTENUTO INFERIORE CENTRATO (max-w-5xl) */}
-      <div className="max-w-5xl mx-auto px-4 space-y-8">
+      <div className="app-container space-y-8">
         {/* 2. HIGHLIGHTS CON EFFETTO GLASSY MORBIDO */}
         <section className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
           {highlights.map((item) => (
-            <div
-              key={item.title}
-              className="bg-surface/50 backdrop-blur-md border border-white/30 rounded-2xl p-5 sm:p-6 shadow-xs space-y-2"
-            >
-              <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-accent">
-                {item.label}
-              </span>
-              <h2 className="text-base font-bold text-ink">{item.title}</h2>
-              <p className="text-xs sm:text-sm text-ink/75 leading-relaxed">
-                {item.desc}
-              </p>
-            </div>
+            <InfoCard
+              key={item.label}
+              label={item.label}
+              title={item.title}
+              description={item.description}
+            />
           ))}
         </section>
 
-        {/* 3. PICCOLA FASCIA DI RIEPILOGO */}
-        <section className="bg-surface/50 backdrop-blur-sm border border-white/60 rounded-2xl px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <div>
-            <p className="text-sm font-bold text-ink">
-              Pronto a scoprire i fondali?
-            </p>
-            <p className="text-xs text-ink/70">
-              Filtra per categoria o livello di brevetto.
-            </p>
-          </div>
-          <Link
-            to="/dive-sites"
-            className="shrink-0 text-xs font-bold text-primary hover:underline underline-offset-4"
-          >
-            Vai al catalogo completo
-          </Link>
-        </section>
+        <CtaBanner
+          title="Pronto a scoprire i fondali?"
+          subtitle="Filtra per categoria o livello di brevetto."
+          linkTo="/dive-sites"
+          linkText="Vai al catalogo completo"
+        />
       </div>
     </div>
   );

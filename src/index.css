@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+/*Con tailwind v4 le utility vanno inserite nel layer dedicato con l'uso di apply, in modo che si possano sovrascrivere poi al bisogno nel componente*/
+@layer components {
+  .app-container {
+    @apply max-w-5xl mx-auto px-4;
+  }
+
+  .page-wrapper {
+    @apply w-full pb-8 space-y-8;
+  }
+}
+
 /* 1. Dichiariamo i nomi delle classi semantiche per Tailwind v4 */
 @theme {
   --color-header: var(--theme-header);
@@ -29,3 +40,7 @@
   --theme-accent: #e57a62; /* Corallo vivo badge */
   --theme-ink: #132a2e; /* Testo petrolio scuro */
 }
+
+/* Per togliere i warnings su theme e apply, aggiunto nel .vscode/setting.json le direttive tailwind v4, inserendo   "files.associations": {
+    "*.css": "tailwindcss"
+  }*/
