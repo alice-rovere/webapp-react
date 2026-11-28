@@ -1,4 +1,6 @@
 import { Link } from "react-router";
+import GlassyCard from "../components/ui/GlassyCard";
+import HeroSection from "../components/ui/HeroSection";
 
 export default function AboutPage() {
   const features = [
@@ -28,44 +30,24 @@ export default function AboutPage() {
 
   return (
     <div className="w-full pb-8 space-y-8">
-      {/* 1. HERO FULL-WIDTH CON STESSA ALTEZZA DELLA HOME E ONDINA */}
-      <section className="relative w-full h-100 sm:h-115 overflow-hidden flex items-center justify-center px-5 pb-12 sm:px-10 sm:pb-16">
-        <img
-          src="/images/hero-dive1.jpeg"
-          alt="Fondale marino"
-          className="absolute inset-0 w-full h-full object-cover object-bottom"
+      <HeroSection
+        imgSrc="/images/hero-dive1.jpeg"
+        imgAlt="Muro di barracuda"
+        wavePath="M0,85 C280,5 560,115 880,65 S1320,25 1440,45 L1440,120 L0,120 Z"
+      >
+        <GlassyCard
+          badge="Il Progetto"
+          title="Dietro le quinte dell'app"
+          description={
+            <>
+              Progetto finale per il corso di{" "}
+              <span className="font-semibold text-ink">AI Web Development</span>
+              : uno strumento essenziale e veloce per esplorare e gestire siti
+              di immersione.
+            </>
+          }
         />
-        <div className="absolute inset-0 bg-ink/20" />
-
-        {/* Riquadro centrale Glassy */}
-        <div className="relative z-10 w-full max-w-sm sm:max-w-xl bg-surface/50 backdrop-blur-md border border-white/30 rounded-2xl p-5 sm:p-9 text-center shadow-lg space-y-3 sm:space-y-4">
-          <span className="inline-block px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-accent text-white">
-            Il Progetto
-          </span>
-
-          <h1 className="text-xl sm:text-4xl font-extrabold text-ink tracking-tight leading-tight">
-            Dietro le quinte dell&apos;app
-          </h1>
-
-          <p className="text-xs sm:text-base text-ink/80 leading-relaxed">
-            Progetto finale per il corso di{" "}
-            <span className="font-semibold text-ink">AI Web Development</span>:
-            uno strumento essenziale e veloce per esplorare e gestire siti di
-            immersione.
-          </p>
-        </div>
-
-        {/* Ondina inferiore fusa con lo sfondo (fill-canvas) */}
-        <div className="absolute -bottom-px inset-x-0 z-10 pointer-events-none">
-          <svg
-            viewBox="0 0 1440 120"
-            preserveAspectRatio="none"
-            className="w-full h-10 sm:h-16 block fill-canvas"
-          >
-            <path d="M0,40 C360,120 720,-20 1080,60 C1260,100 1380,80 1440,65 L1440,120 L0,120 Z" />
-          </svg>
-        </div>
-      </section>
+      </HeroSection>
 
       {/* CONTENUTO INFERIORE CENTRATO (max-w-5xl) */}
       <div className="max-w-5xl mx-auto px-4 space-y-8">
