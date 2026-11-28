@@ -40,6 +40,15 @@
   --theme-accent: #e57a62; /* Corallo vivo badge */
   --theme-ink: #132a2e; /* Testo petrolio scuro */
 }
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(-6px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
 
 /* Per togliere i warnings su theme e apply, aggiunto nel .vscode/setting.json le direttive tailwind v4, inserendo   "files.associations": {
     "*.css": "tailwindcss"
