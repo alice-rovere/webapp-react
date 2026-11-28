@@ -10,7 +10,7 @@ export default function HomePage() {
       <HeroSection
         imgSrc="/images/hero-dive.jpg"
         imgAlt="Fondale marino"
-        wavePath="M0,40 C360,120 720,-20 1080,60 C1260,100 1380,80 1440,65 L1440,120 L0,120 Z"
+        waveVariant="home"
       >
         <GlassyCard
           badge="Guida ai Siti di Immersione"
@@ -23,9 +23,7 @@ export default function HomePage() {
         </GlassyCard>
       </HeroSection>
 
-      {/* CONTENUTO INFERIORE CENTRATO (max-w-5xl) */}
       <div className="app-container space-y-8">
-        {/* 2. HIGHLIGHTS CON EFFETTO GLASSY MORBIDO */}
         <section className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
           {highlights.map((item) => (
             <InfoCard

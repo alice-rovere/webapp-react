@@ -10,7 +10,7 @@ export default function AboutPage() {
       <HeroSection
         imgSrc="/images/hero-dive1.jpeg"
         imgAlt="Muro di barracuda"
-        wavePath="M0,85 C280,5 560,115 880,65 S1320,25 1440,45 L1440,120 L0,120 Z"
+        waveVariant="about"
       >
         <GlassyCard
           badge="Il Progetto"
@@ -26,9 +26,7 @@ export default function AboutPage() {
         />
       </HeroSection>
 
-      {/* CONTENUTO INFERIORE CENTRATO (max-w-5xl) */}
       <div className="app-container space-y-8">
-        {/* 2. PUNTI DI FORZA CON LABEL ACCENT */}
         <section className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
           {features.map((item) => (
             <InfoCard

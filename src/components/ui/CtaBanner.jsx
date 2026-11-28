@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import LinkButton from "./LinkButton";
 
 export default function CtaBanner({ title, subtitle, linkTo, linkText }) {
   return (
@@ -7,12 +7,7 @@ export default function CtaBanner({ title, subtitle, linkTo, linkText }) {
         <p className="text-sm font-bold text-ink">{title}</p>
         <p className="text-xs text-ink/70">{subtitle}</p>
       </div>
-      <Link
-        to={linkTo}
-        className="shrink-0 text-xs font-bold text-primary hover:underline underline-offset-4"
-      >
-        {linkText}
-      </Link>
+      <LinkButton linkTo={linkTo} text={linkText} variant="inline" />
     </section>
   );
 }
