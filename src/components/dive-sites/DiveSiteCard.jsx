@@ -9,7 +9,7 @@ export default function DiveSiteCard({ name, location, category, icon }) {
              border border-white/30 rounded-2xl p-4 sm:p-5
              hover:border-primary/60 hover:shadow-md transition-all"
     >
-      {/* Icona categoria */}
+      {/* Icona */}
       <div className="shrink-0 w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary text-2xl">
         <img src={`${endpoint}${icon}`} alt={category.name} />
       </div>
@@ -26,9 +26,6 @@ export default function DiveSiteCard({ name, location, category, icon }) {
           {location}
         </p>
       </div>
-
-      {/* Freccia navigazione */}
-      {/* <ChevronRightIcon className="shrink-0 text-ink/30 group-hover:text-primary transition-colors" /> */}
     </Link>
   );
 }
