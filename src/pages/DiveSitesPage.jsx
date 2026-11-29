@@ -18,8 +18,7 @@ export default function DiveSitesPage() {
 
   return (
     <div className="page-wrapper">
-      <DiveSiteHero />
-
+      <DiveSiteHero numberOfCard={diveSites.length} />
       <section className="app-container py-3  ">
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {diveSites.map((site) => (
@@ -28,6 +27,7 @@ export default function DiveSitesPage() {
                 name={site.name}
                 location={site.location}
                 category={site.category.name}
+                icon={site.category.iconUrl}
               />
             </li>
           ))}

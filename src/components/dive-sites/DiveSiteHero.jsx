@@ -1,6 +1,6 @@
 import NiceWave from "../ui/NiceWave";
 
-export default function DiveSiteHero() {
+export default function DiveSiteHero({ numberOfCard }) {
   return (
     <section className="relative w-full  h-40 sm:h-50 overflow-hidden flex items-center justify-center px-5 pb-12 sm:px-10 sm:pb-16">
       <img
@@ -13,7 +13,7 @@ export default function DiveSiteHero() {
           Siti di Immersione
         </h1>
         <p className="text-sm sm:text-base text-white/80">
-          12 siti disponibili
+          {numberOfCard} siti disponibili
         </p>
       </div>
       <NiceWave variant="soft" />
