@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-export default function DiveSiteCard() {
+export default function DiveSiteCard({ name, location, category }) {
   return (
     <div>
       <Link
@@ -15,13 +15,13 @@ export default function DiveSiteCard() {
         {/* Info */}
         <div className="flex-1 min-w-0">
           <p className="text-[11px] font-bold uppercase tracking-wider text-accent">
-            Categoria
+            {category}
           </p>
           <h2 className="text-base font-bold text-ink truncate group-hover:text-primary transition-colors">
-            Nome
+            {name}
           </h2>
           <p className="text-xs text-ink/60 flex items-center gap-1 mt-0.5">
-            Location
+            {location}
           </p>
         </div>
 
