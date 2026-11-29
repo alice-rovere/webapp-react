@@ -13,7 +13,10 @@ export default function LinkButton({
   className = "",
 }) {
   return (
-    <Link to={linkTo} className={`${VARIANTS[variant]} ${className}`}>
+    <Link
+      to={linkTo}
+      className={`${VARIANTS[variant]} ${className} hover:shadow-md transition-all`}
+    >
       {text}
     </Link>
   );
