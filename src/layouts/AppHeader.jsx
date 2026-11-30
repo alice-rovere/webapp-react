@@ -6,12 +6,16 @@ export default function AppHeader() {
   return (
     <header className="sticky top-0 z-20 shrink-0 bg-header border-b border-ink/10">
       <div className="app-container h-16 flex items-center justify-between gap-4">
-        {/* 1. Logo (testuale per ora) */}
+        {/* 1. Logo */}
         <Link
           to="/"
-          className="text-lg font-extrabold tracking-tight text-primary"
+          className="flex items-center shrink-0 transition-opacity hover:opacity-80"
         >
-          Logo del sito{" "}
+          <img
+            src="/images/logo.svg"
+            alt="Logo"
+            className="block h-10 w-auto object-contain"
+          />
         </Link>
         <nav>
           <ul className="flex items-center gap-6">
