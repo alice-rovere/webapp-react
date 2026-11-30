@@ -21,7 +21,7 @@ export default function NotFound() {
     <div className="page-wrapper flex items-center justify-center min-h-[60vh]">
       <section className="flex flex-col items-center gap-6 px-4 text-center">
         <img
-          src="/images/lifebuoy.svg"
+          src="/icons/lifebuoy.svg"
           alt="Salvagente"
           className="w-40 h-40 sm:w-52 sm:h-52 object-contain"
           style={{ animation: "bob 2.5s ease-in-out infinite" }}

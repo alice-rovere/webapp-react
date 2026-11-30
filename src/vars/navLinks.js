@@ -1,7 +1,11 @@
 export const NAV_LINKS = [
-  { id: "home", label: "Home", path: "/" },
+  { id: "home", label: "Home", path: "/", icon: "/icons/home.svg" },
 
-  { id: "about", label: "About", path: "/about" },
-  { id: "divesites", label: "Dive Sites", path: "/dive-sites" },
+  { id: "about", label: "About", path: "/about", icon: "/icons/compass.svg" },
+  {
+    id: "divesites",
+    label: "Dive Sites",
+    path: "/dive-sites",
+    icon: "/icons/fish.svg",
+  },
 ];
-//da aggiugnere poi icon

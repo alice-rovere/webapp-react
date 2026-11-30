@@ -12,7 +12,7 @@ export default function AppHeader() {
           className="flex items-center shrink-0 transition-opacity hover:opacity-80"
         >
           <img
-            src="/images/logo.svg"
+            src="/icons/logo.svg"
             alt="Logo"
             className="block h-10 w-auto object-contain"
           />
@@ -24,15 +24,30 @@ export default function AppHeader() {
               <li key={link.id}>
                 <NavLink
                   to={link.path}
+                  aria-label={link.label}
                   className={({ isActive }) =>
-                    `text-sm transition-colors ${
+                    `flex flex-col items-center justify-center gap-0.5 text-sm text-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:text-ink ${
                       isActive
-                        ? "font-bold text-primary underline underline-offset-4 decoration-2"
-                        : "font-medium text-ink/75 hover:text-ink"
+                        ? "font-bold text-primary decoration-2"
+                        : "font-medium text-ink/60 hover:text-ink"
                     }`
                   }
                 >
-                  {link.label}
+                  <span
+                    aria-hidden="true"
+                    className="block md:hidden lg:block h-8 w-8 bg-current"
+                    style={{
+                      maskImage: `url(${link.icon})`,
+                      WebkitMaskImage: `url(${link.icon})`,
+                      maskRepeat: "no-repeat",
+                      WebkitMaskRepeat: "no-repeat",
+                      maskPosition: "center",
+                      WebkitMaskPosition: "center",
+                      maskSize: "contain",
+                      WebkitMaskSize: "contain",
+                    }}
+                  />
+                  <span className="hidden md:inline">{link.label}</span>
                 </NavLink>
               </li>
             ))}
