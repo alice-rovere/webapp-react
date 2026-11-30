@@ -6,11 +6,16 @@ import LinkButton from "../components/ui/LinkButton";
 import BubbleLoader from "../components/ui/BubbleLoader";
 const endpoint = import.meta.env.VITE_API_URL;
 
+// Funzione di fetch
 async function requestDiveSites(offset = 0) {
-  await new Promise((res) => setTimeout(res, 8000));
+  await new Promise((res) => setTimeout(res, 2000));
   const response = await fetch(
     `${endpoint}/diveSites/?limit=10&offset=${offset}`,
   );
+  // catturiamo se non è ok, perchè errore http e non del server!
+  if (!response.ok) {
+    throw new Error(`Errore HTTP: ${response.status}`);
+  }
   return response.json();
 }
 
@@ -20,37 +25,38 @@ export default function DiveSitesPage() {
   const [error, setError] = useState("");
   const [hasMore, setHasMore] = useState(true);
 
+  /* useEffect accetta come valori ritornati solo undefined o una funzione di pulizia (cleanup), NON accetta promise come return.per questo non possiamo inserire una funzione asincrona direttamente, ma bisogna wrapparla  */
+  useEffect(() => {
+    async function fetchInitialData() {
+      try {
+        setIsLoading(true);
+        setError("");
+        const data = await requestDiveSites(0); // Chiama la funzione esterna con offset 0
+        setDiveSites(data);
+        setHasMore(data.length === 10); // avendo inserito il limit 10 nella chiamata, se tornano meno di dieci , si deduce che non ci siano altre rows da richiedere.
+      } catch (error) {
+        setError(error.message);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    fetchInitialData();
+  }, []);
+
+  // funzione collegata al click del bottone
   async function handleLoadMore() {
     try {
       setIsLoading(true);
       setError("");
-      const data = await requestDiveSites(diveSites.length);
-      console.log(data);
-      setDiveSites((prev) => [...prev, ...data]);
+      const data = await requestDiveSites(diveSites.length); // Chiama la stessa funzione esterna
+      setDiveSites((prev) => [...prev, ...data]); //Quando viene passata una funzione callback al setter, React passa automaticamente come argomento il valore più recente e sicuro dello stato precedente, prev o actual, per lavorare con il valore aggiornato all'ultimo render
       setHasMore(data.length === 10);
     } catch (error) {
-      console.log(error.message);
       setError(error.message);
     } finally {
       setIsLoading(false);
     }
   }
-
-  useEffect(() => {
-    requestDiveSites(0)
-      .then((data) => {
-        console.log(data);
-        setDiveSites(data);
-        setHasMore(data.length === 10);
-      })
-      .catch((error) => {
-        console.log(error.message);
-        setError(error.message);
-      })
-      .finally(() => {
-        setIsLoading(false);
-      });
-  }, []);
 
   return (
     <div className="page-wrapper">
@@ -69,6 +75,7 @@ export default function DiveSitesPage() {
           </GlassyCard>
         </section>
       )}
+      {/* non passiamo index come key, perchè è un valore non legato all'elemento di per sè*/}
       <section className="app-container py-3  ">
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {diveSites.map((site) => (

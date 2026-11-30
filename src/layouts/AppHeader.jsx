@@ -5,7 +5,7 @@ import { ThemeSwitcher } from "../components/ThemeSwitcher";
 export default function AppHeader() {
   return (
     <header className="sticky top-0 z-20 shrink-0 bg-header border-b border-ink/10">
-      <div className="app-container h-16 flex items-center justify-between gap-4">
+      <div className="app-container h-18 flex items-center justify-between gap-4">
         {/* 1. Logo */}
         <Link
           to="/"
