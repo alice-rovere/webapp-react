@@ -1,34 +1,123 @@
 import { useParams } from "react-router";
 import DiveSiteHero from "../components/dive-sites/DiveSiteHero";
 import InfoCard from "../components/ui/InfoCard";
-// const endpoint = import.meta.env.VITE_API_URL;
+import { useState, useEffect } from "react";
+import BubbleLoader from "../components/ui/BubbleLoader";
+import GlassyCard from "../components/ui/GlassyCard";
+import LinkButton from "../components/ui/LinkButton";
+const endpoint = import.meta.env.VITE_API_URL;
 
 export default function SingleDiveSitePage() {
   const { id } = useParams();
+  const [diveSite, setDiveSite] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function fetchDiveSite() {
+      try {
+        setIsLoading(true);
+        await new Promise((res) => setTimeout(res, 5000));
+        setError("");
+        const response = await fetch(`${endpoint}/diveSites/${id}`);
+        if (!response.ok) {
+          throw new Error(`Errore HTTP: ${response.status}`);
+        }
+        const data = await response.json();
+
+        // Formattazione marineLife (se presente)
+        const formattedData = {
+          ...data,
+          isNightDive: data.isNightDive ? "Sì" : "No",
+          marineLife: data.marineLife
+            ? data.marineLife
+                .split(",") //taglia la stringa e restituisce array
+                .filter(Boolean) // elimina gli elementi vuoti , "" diventano false
+            : [],
+        };
+
+        setDiveSite(formattedData);
+        console.log(formattedData);
+      } catch (err) {
+        console.log(err);
+        setError(err.message);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    fetchDiveSite();
+  }, [id]);
 
   return (
     <div className="page-wrapper">
       <DiveSiteHero
         title={`Single dive number ${id}`}
-        subtitle="ccccc"
-        imgAlt="Boa con pesciolini"
+        subtitle="Dettaglio del sito di immersione"
+        imgAlt="Pesciolini"
         imgSrc="/images/hero-dive4.jpg"
       />
-
-      <section className="app-container py-3  ">
-        <InfoCard label="dfadsasdasd" title="asdasdasd" description="asfasfS">
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quaerat,
-            assumenda quo nulla atque illum, odio fuga, recusandae qui nesciunt
-            eius vero iste temporibus aliquid fugit voluptate saepe eum
-            reiciendised Lo. Lorem ipsum dolor, sit amet consectetur adipisicing
-            elit. Beatae, provident. Unde corporis debitis deserunt deleniti,
-            voluptates dignissimos saepe distinctio soluta quibusdam quasi. Iste
-            earum libero ea. Cumque dolores accusamus explicabo?
-          </p>
-          <img src="" alt="Immagine della mappa dell'immersione" />
-        </InfoCard>
-      </section>
+      {isLoading && <BubbleLoader label="Caricamento sito di immersione..." />}
+      {error && (
+        <section className="flex flex-col items-center gap-6 px-4 text-center">
+          <GlassyCard
+            badge="Ops.."
+            title="Torna in superficie.."
+            description="Qualcosa sta andando storto..Per favore, prova più tardi"
+          >
+            <LinkButton linkTo="/" text="Torna alla HomePage" variant="solid" />
+          </GlassyCard>
+        </section>
+      )}
+      {diveSite && (
+        <section className="app-container py-3 ">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 ">
+            <InfoCard
+              label={diveSite.category.name}
+              title={diveSite.name}
+              description={diveSite.location}
+            >
+              <img
+                src={diveSite.mapUrl}
+                alt="Immagine della mappa dell'immersione"
+              />
+            </InfoCard>
+            <InfoCard
+              label="Info"
+              title="Cosa potrai aspettarti da questa immersione:"
+              description={diveSite.description}
+            >
+              <p className="text-xs sm:text-sm text-ink/75 leading-relaxed">
+                Max depth: {diveSite.maxDepth} metri
+              </p>
+              <p className="text-xs sm:text-sm text-ink/75 leading-relaxed">
+                Possibile notturna: {diveSite.isNightDive}
+              </p>
+              {diveSite?.marineLife.length > 0 ? (
+                <div>
+                  <h4 className="text-base font-bold text-ink">
+                    Quali specie marine si possono incontrare:
+                  </h4>
+                  <ul
+                    className=" flex flex-wrap gap-y-2 gap-x-10 pt-1
+                  px-3 "
+                  >
+                    {diveSite.marineLife.map((species, index) => (
+                      <li
+                        className="p-1.5 rounded-xl text-xs font-semibold bg-surface/60 border border-white/40 text-ink/85"
+                        key={index}
+                      >
+                        {species}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : (
+                <p>Nessuna specie segnalata.</p>
+              )}
+            </InfoCard>
+          </div>
+        </section>
+      )}
     </div>
   );
 }
