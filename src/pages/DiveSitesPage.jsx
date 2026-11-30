@@ -8,7 +8,7 @@ const endpoint = import.meta.env.VITE_API_URL;
 
 // Funzione di fetch
 async function requestDiveSites(offset = 0) {
-  await new Promise((res) => setTimeout(res, 2000));
+  // await new Promise((res) => setTimeout(res, 1000));
   const response = await fetch(
     `${endpoint}/diveSites/?limit=10&offset=${offset}`,
   );
@@ -64,6 +64,7 @@ export default function DiveSitesPage() {
       {isLoading && diveSites.length === 0 && (
         <BubbleLoader label="Caricamento siti di immersione..." />
       )}
+      {/**inserire opzione SE tabella divesite vuota.. */}
       {error && (
         <section className="flex flex-col items-center gap-6 px-4 text-center">
           <GlassyCard
@@ -77,7 +78,7 @@ export default function DiveSitesPage() {
       )}
       {/* non passiamo index come key, perchè è un valore non legato all'elemento di per sè*/}
       <section className="app-container py-3  ">
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 capitalize">
           {diveSites.map((site) => (
             <li key={site.id}>
               <DiveSiteCard
@@ -85,6 +86,7 @@ export default function DiveSitesPage() {
                 location={site.location}
                 category={site.category.name}
                 icon={site.category.iconUrl}
+                id={site.id}
               />
             </li>
           ))}

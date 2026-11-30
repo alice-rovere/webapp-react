@@ -2,9 +2,10 @@ import { Link } from "react-router";
 
 const endpoint = import.meta.env.VITE_API_URL;
 
-export default function DiveSiteCard({ name, location, category, icon }) {
+export default function DiveSiteCard({ name, location, category, icon, id }) {
   return (
     <Link
+      to={`/dive-sites/${id}`}
       className="group flex items-center gap-4 bg-surface/50 backdrop-blur-md
              border border-white/30 rounded-2xl p-4 sm:p-5
              hover:border-primary/60 hover:shadow-md transition-all"

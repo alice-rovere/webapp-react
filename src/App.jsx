@@ -2,6 +2,8 @@ import { BrowserRouter, Route, Routes } from "react-router";
 import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
 import DiveSitesPage from "./pages/DiveSitesPage";
+import SingleDiveSitePage from "./pages/SingleDiveSitePage";
+
 import NotFound from "./pages/NotFound";
 import AppLayout from "./layouts/AppLayout";
 
@@ -13,6 +15,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/dive-sites" element={<DiveSitesPage />} />
+          <Route path="/dive-sites/:id" element={<SingleDiveSitePage />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
