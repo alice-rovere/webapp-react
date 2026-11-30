@@ -1,21 +1,27 @@
-const WAVE_PRESETS = {
-  soft: "M0,30 C420,115 1020,115 1440,30 L1440,120 L0,120 Z", // Curva singola ampia e minimalista
+const WAVE_CLIPS = {
+  soft: "M0,0 L0,0.895 C0.292,0.994 0.708,0.994 1,0.895 L1,0 Z", // Curva singola ampia e minimalista
   double:
-    "M0,80 C240,20 480,20 720,70 C960,120 1200,120 1440,40 L1440,120 L0,120 Z", // Doppia onda morbida a ritmo
-  home: "M0,40 C360,120 720,-20 1080,60 C1260,100 1380,80 1440,65 L1440,120 L0,120 Z",
-  about: "M0,85 C280,5 560,115 880,65 S1320,25 1440,45 L1440,120 L0,120 Z",
+    "M0,0 L0,0.953 C0.167,0.883 0.333,0.883 0.5,0.942 C0.667,1 0.833,1 1,0.907 L1,0 Z", // Doppia onda morbida a ritmo
+  home: "M0,0 L0,0.907 C0.25,1 0.5,0.837 0.75,0.93 C0.875,0.977 0.958,0.953 1,0.936 L1,0 Z",
+  about:
+    "M0,0 L0,0.959 C0.194,0.866 0.389,0.994 0.611,0.936 S0.917,0.889 1,0.913 L1,0 Z",
 };
 
-export default function NiceWave({ variant = "soft" }) {
+export default function NiceWave({ variant = "soft", children }) {
+  const clipId = `nice-wave-${variant}`;
+  const path = WAVE_CLIPS[variant] ?? WAVE_CLIPS.soft;
+
   return (
-    <div className="absolute -bottom-px inset-x-0 z-10 pointer-events-none">
-      <svg
-        viewBox="0 0 1440 120"
-        preserveAspectRatio="none"
-        className="w-full h-10 sm:h-16 block fill-canvas"
-      >
-        <path d={WAVE_PRESETS[variant] ?? WAVE_PRESETS.soft} />
+    <div className="relative">
+      <svg width="0" height="0" className="absolute" aria-hidden="true">
+        <defs>
+          <clipPath id={clipId} clipPathUnits="objectBoundingBox">
+            <path d={path} />
+          </clipPath>
+        </defs>
       </svg>
+
+      <div style={{ clipPath: `url(#${clipId})` }}>{children}</div>
     </div>
   );
 }
