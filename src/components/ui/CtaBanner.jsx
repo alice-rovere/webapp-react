@@ -7,7 +7,7 @@ export default function CtaBanner({ title, subtitle, linkTo, linkText }) {
         <p className="text-sm font-bold text-ink">{title}</p>
         <p className="text-xs text-ink/70">{subtitle}</p>
       </div>
-      <LinkButton linkTo={linkTo} text={linkText} variant="inline" />
+      <LinkButton linkTo={linkTo} text={linkText} className="inline" />
     </section>
   );
 }

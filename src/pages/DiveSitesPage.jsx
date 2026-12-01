@@ -66,6 +66,13 @@ export default function DiveSitesPage() {
         imgSrc="/images/hero-dive3.jpg"
         imgAlt="Banco di barracuda usticesi"
       />
+      <div className="flex justify-center mt-6">
+        <LinkButton
+          className="inline"
+          text="Crea nuovo sito"
+          linkTo="/new-dive-site"
+        />
+      </div>
       {isLoading && diveSites.length === 0 && (
         <BubbleLoader label="Caricamento siti di immersione..." />
       )}
@@ -102,7 +109,7 @@ export default function DiveSitesPage() {
               type="button"
               onClick={handleLoadMore}
               disabled={isLoading}
-              className="inline-block bg-primary text-white font-semibold text-xs sm:text-sm px-6 py-2.5 sm:py-3 rounded-xl hover:opacity-95 hover:shadow-md transition-all shadow-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="solid hover:shadow-md transition-all shadow-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isLoading ? "Caricamento..." : "Carica altri"}
             </button>

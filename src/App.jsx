@@ -6,6 +6,7 @@ import SingleDiveSitePage from "./pages/SingleDiveSitePage";
 
 import NotFound from "./pages/NotFound";
 import AppLayout from "./layouts/AppLayout";
+import NewDiveSitePage from "./pages/NewDiveSitePage";
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/dive-sites" element={<DiveSitesPage />} />
           <Route path="/dive-sites/:id" element={<SingleDiveSitePage />} />
+          <Route path="/new-dive-site" element={<NewDiveSitePage />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

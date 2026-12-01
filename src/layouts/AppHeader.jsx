@@ -1,6 +1,5 @@
 import { Link, NavLink } from "react-router";
 import { NAV_LINKS } from "../vars/navLinks";
-import { ThemeSwitcher } from "../components/ThemeSwitcher";
 
 export default function AppHeader() {
   return (
@@ -53,10 +52,6 @@ export default function AppHeader() {
             ))}
           </ul>
         </nav>
-        {/* 3. Azioni a destra: Switcher tema */}
-        <div className="flex items-center gap-2">
-          <ThemeSwitcher />
-        </div>
       </div>
     </header>
   );
