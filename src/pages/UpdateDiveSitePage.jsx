@@ -12,7 +12,7 @@ export default function UpdateDiveSitePage() {
           title={`Modifica le info sul sito di immersione numero ${id}`}
           description="Compila i campi per la modifica del sito"
         >
-          <DiveSiteForm />
+          <DiveSiteForm updateId={id} />
         </GlassyCard>
       </section>
     </div>

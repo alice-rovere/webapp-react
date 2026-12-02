@@ -6,7 +6,7 @@ import BubbleLoader from "../components/ui/BubbleLoader";
 import GlassyCard from "../components/ui/GlassyCard";
 import LinkButton from "../components/ui/LinkButton";
 import DeleteDiveSite from "../components/features/dive-sites/DeleteDiveSite";
-const endpoint = import.meta.env.VITE_API_URL;
+import { getDiveSiteById } from "../services/diveSiteApi";
 
 export default function SingleDiveSitePage() {
   const { id } = useParams();
@@ -20,11 +20,8 @@ export default function SingleDiveSitePage() {
         setIsLoading(true);
         await new Promise((res) => setTimeout(res, 2000));
         setError("");
-        const response = await fetch(`${endpoint}/diveSites/${id}`);
-        if (!response.ok) {
-          throw new Error(`Errore HTTP: ${response.status}`);
-        }
-        const data = await response.json();
+
+        const data = await getDiveSiteById(id);
 
         // Formattazione marineLife (se presente)
         const formattedData = {

@@ -10,9 +10,15 @@ import GlassyCard from "../../ui/GlassyCard";
 import LinkButton from "../../ui/LinkButton";
 import { useNavigate } from "react-router";
 import { useEffect } from "react";
-const endpoint = import.meta.env.VITE_API_URL;
-
-export default function DiveSiteForm() {
+import {
+  createDiveSite,
+  getCategories,
+  getCertificationLevels,
+  getDiveSiteById,
+  updateDiveSite,
+} from "../../../services/diveSiteApi";
+//se la prop non viene passata, torna undefined
+export default function DiveSiteForm({ updateId }) {
   const [category, setCategory] = useState([]);
   const [certLevel, setCertLevel] = useState([]);
   const [fields, setFields] = useState({
@@ -31,6 +37,41 @@ export default function DiveSiteForm() {
 
   const navigate = useNavigate();
 
+  //inizialmente avevo creato due useEffect separati, ma sovrascrivevano gli stessi setter di error e loader, e partendo in sequenza(sono asincroni e non bloccanti) ci potevano essere conflitti. ora se una chiamata fallisce, entra nel catch e esce dalla funzione
+  useEffect(() => {
+    async function fetchFormData() {
+      try {
+        setIsLoading(true);
+        setError("");
+        // fetch e set delle categorie
+        const catData = await getCategories();
+        setCategory(catData);
+        // fetch e set dei livelli di brevetto
+        const certData = await getCertificationLevels();
+        setCertLevel(certData);
+        if (updateId) {
+          const siteData = await getDiveSiteById(updateId);
+          setFields({
+            name: siteData.name,
+            location: siteData.location,
+            maxDepth: siteData.maxDepth,
+            description: siteData.description,
+            isNightDive: Boolean(siteData.isNightDive),
+            mapUrl: siteData.mapUrl ?? "",
+            marineLife: siteData.marineLife ?? "",
+            categoryId: siteData.category.id,
+            certificationLevelId: siteData.certificationLevel.id,
+          });
+        }
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    fetchFormData();
+  }, [updateId]);
+
   function handleChange(e) {
     const { name, value, type, checked } = e.target;
     let newValue = value;
@@ -48,60 +89,24 @@ export default function DiveSiteForm() {
       [name]: newValue,
     }));
   }
+
   async function handleSubmit(e) {
     e.preventDefault();
     try {
       setIsLoading(true);
       setError("");
-      const response = await fetch(`${endpoint}/diveSites`, {
-        method: "POST",
-        body: JSON.stringify(fields),
-        headers: {
-          "Content-Type": "application/json",
-        },
-      });
-      if (!response.ok) {
-        throw new Error(`Errore HTTP: ${response.status}`);
-      }
-      const data = await response.json();
-      setIsLoading(false);
-      navigate(`/dive-sites/${data.id}`);
+      const data = updateId
+        ? await updateDiveSite(updateId, fields)
+        : await createDiveSite(fields);
+      navigate(`/dive-sites/${data?.id ?? updateId}`);
     } catch (e) {
       console.log(e.message);
       setError(e.message);
+    } finally {
+      setIsLoading(false);
     }
   }
 
-  //inizialmente avevo creato due useEffect separati, ma sovrascrivevano gli stessi setter di error e loader, e partendo in sequenza(sono asincroni e non bloccanti) ci potevano essere conflitti. ora se una chiamata fallisce, entra nel catch e esce dalla funzione
-  useEffect(() => {
-    async function fetchFormData() {
-      try {
-        setIsLoading(true);
-        setError("");
-        // fetch e set delle categorie
-        const catResponse = await fetch(`${endpoint}/categories`);
-        if (!catResponse.ok) {
-          throw new Error(`Errore HTTP: ${catResponse.status}`);
-        }
-        const catData = await catResponse.json();
-        setCategory(catData);
-
-        // 2. fetch e set dei livelli di brevetto
-        const certResponse = await fetch(`${endpoint}/certificationLevels`);
-        if (!certResponse.ok) {
-          throw new Error(`Errore HTTP brevetti: ${certResponse.status}`);
-        }
-        const certData = await certResponse.json();
-        setCertLevel(certData);
-      } catch (err) {
-        console.log(err);
-        setError(err.message);
-      } finally {
-        setIsLoading(false);
-      }
-    }
-    fetchFormData();
-  }, []);
   return (
     <>
       {isLoading && <BubbleLoader label="Caricamento dati dal db..." />}
@@ -202,7 +207,7 @@ export default function DiveSiteForm() {
           </div>
           <div className="text-center mt-2.5">
             <button className="solid" type="submit">
-              Invia i dati
+              {updateId ? "Salva modifiche" : "Invia i dati"}
             </button>
           </div>
         </form>

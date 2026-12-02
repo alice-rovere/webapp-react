@@ -4,20 +4,7 @@ import { useState, useEffect } from "react";
 import GlassyCard from "../components/ui/GlassyCard";
 import LinkButton from "../components/ui/LinkButton";
 import BubbleLoader from "../components/ui/BubbleLoader";
-const endpoint = import.meta.env.VITE_API_URL;
-
-// Funzione di fetch
-async function requestDiveSites(offset = 0) {
-  // await new Promise((res) => setTimeout(res, 1000));
-  const response = await fetch(
-    `${endpoint}/diveSites/?limit=9&offset=${offset}`,
-  );
-  // catturiamo se non è ok, perchè errore http e non del server!
-  if (!response.ok) {
-    throw new Error(`Errore HTTP: ${response.status}`);
-  }
-  return response.json();
-}
+import { getDiveSites } from "../services/diveSiteApi";
 
 export default function DiveSitesPage() {
   const [diveSites, setDiveSites] = useState([]);
@@ -31,7 +18,7 @@ export default function DiveSitesPage() {
       try {
         setIsLoading(true);
         setError("");
-        const data = await requestDiveSites(0); // Chiama la funzione esterna con offset 0
+        const data = await getDiveSites(0, 9);
         setDiveSites(data);
         setHasMore(data.length === 9); // avendo inserito il limit 10 nella chiamata, se tornano meno di dieci , si deduce che non ci siano altre rows da richiedere.
       } catch (error) {
@@ -48,7 +35,7 @@ export default function DiveSitesPage() {
     try {
       setIsLoading(true);
       setError("");
-      const data = await requestDiveSites(diveSites.length); // Chiama la stessa funzione esterna
+      const data = await getDiveSites(diveSites.length, 9); // Chiama la stessa funzione esterna
       setDiveSites((prev) => [...prev, ...data]); //Quando viene passata una funzione callback al setter, React passa automaticamente come argomento il valore più recente e sicuro dello stato precedente, prev o actual, per lavorare con il valore aggiornato all'ultimo render
       setHasMore(data.length === 9);
     } catch (error) {

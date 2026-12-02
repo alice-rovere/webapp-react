@@ -2,7 +2,7 @@ import { useState } from "react";
 import GlassyCard from "../../ui/GlassyCard";
 import { useNavigate } from "react-router";
 import LinkButton from "../../ui/LinkButton";
-const endpoint = import.meta.env.VITE_API_URL;
+import { deleteDiveSite } from "../../../services/diveSiteApi";
 
 export default function DeleteDiveSite({ id }) {
   const [modal, setModal] = useState(false);
@@ -19,12 +19,7 @@ export default function DeleteDiveSite({ id }) {
   async function handleConfirmed() {
     setHasConfirmed(true);
     try {
-      const response = await fetch(`${endpoint}/diveSites/${id}`, {
-        method: "DELETE",
-      });
-      if (!response.ok) {
-        throw new Error("Errore durante l’eliminazione");
-      }
+      await deleteDiveSite(id);
       setModal(false);
       navigate("/dive-sites");
     } catch (e) {
