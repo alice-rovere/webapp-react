@@ -8,7 +8,6 @@ const endpoint = import.meta.env.VITE_API_URL;
 export default function NewDiveSitePage() {
   const [category, setCategory] = useState([]);
   const [certLevel, setCertLevel] = useState([]);
-
   const [fields, setFields] = useState({
     name: "",
     location: "",

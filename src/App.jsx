@@ -18,6 +18,7 @@ function App() {
           <Route path="/dive-sites" element={<DiveSitesPage />} />
           <Route path="/dive-sites/:id" element={<SingleDiveSitePage />} />
           <Route path="/new-dive-site" element={<NewDiveSitePage />} />
+
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import BubbleLoader from "../components/ui/BubbleLoader";
 import GlassyCard from "../components/ui/GlassyCard";
 import LinkButton from "../components/ui/LinkButton";
+import DeleteDiveSite from "../components/features/dive-sites/DeleteDiveSite";
 const endpoint = import.meta.env.VITE_API_URL;
 
 export default function SingleDiveSitePage() {
@@ -17,7 +18,7 @@ export default function SingleDiveSitePage() {
     async function fetchDiveSite() {
       try {
         setIsLoading(true);
-        await new Promise((res) => setTimeout(res, 5000));
+        await new Promise((res) => setTimeout(res, 1000));
         setError("");
         const response = await fetch(`${endpoint}/diveSites/${id}`);
         if (!response.ok) {
@@ -62,11 +63,8 @@ export default function SingleDiveSitePage() {
           text="Modifica questo sito"
           linkTo="/new-dive-site"
         />
-        <LinkButton
-          className="inline"
-          text="Elimina questo sito"
-          linkTo="/new-dive-site"
-        />
+
+        <DeleteDiveSite id={id} />
       </div>
       {isLoading && <BubbleLoader label="Caricamento sito di immersione..." />}
       {error && (
