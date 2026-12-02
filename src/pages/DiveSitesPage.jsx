@@ -1,5 +1,5 @@
-import DiveSiteHero from "../components/dive-sites/DiveSiteHero";
-import DiveSiteCard from "../components/dive-sites/DiveSiteCard";
+import DiveSiteHero from "../components/features/dive-sites/DiveSiteHero";
+import DiveSiteCard from "../components/features/dive-sites/DiveSiteCard";
 import { useState, useEffect } from "react";
 import GlassyCard from "../components/ui/GlassyCard";
 import LinkButton from "../components/ui/LinkButton";

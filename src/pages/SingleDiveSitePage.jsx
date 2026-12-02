@@ -1,5 +1,5 @@
 import { useParams } from "react-router";
-import DiveSiteHero from "../components/dive-sites/DiveSiteHero";
+import DiveSiteHero from "../components/features/dive-sites/DiveSiteHero";
 import InfoCard from "../components/ui/InfoCard";
 import { useState, useEffect } from "react";
 import BubbleLoader from "../components/ui/BubbleLoader";
@@ -56,6 +56,18 @@ export default function SingleDiveSitePage() {
         imgAlt="Pesciolini"
         imgSrc="/images/hero-dive4.jpg"
       />
+      <div className="flex justify-evenly mt-6 ">
+        <LinkButton
+          className="inline"
+          text="Modifica questo sito"
+          linkTo="/new-dive-site"
+        />
+        <LinkButton
+          className="inline"
+          text="Elimina questo sito"
+          linkTo="/new-dive-site"
+        />
+      </div>
       {isLoading && <BubbleLoader label="Caricamento sito di immersione..." />}
       {error && (
         <section className="flex flex-col items-center gap-6 px-4 text-center">

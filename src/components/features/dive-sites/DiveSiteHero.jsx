@@ -1,4 +1,4 @@
-import NiceWave from "../ui/NiceWave";
+import NiceWave from "../../ui/NiceWave";
 
 export default function DiveSiteHero({ title, subtitle, imgSrc, imgAlt }) {
   return (

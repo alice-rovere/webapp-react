@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import GlassyCard from "../components/ui/GlassyCard";
 import BubbleLoader from "../components/ui/BubbleLoader";
 import LinkButton from "../components/ui/LinkButton";
+import { useNavigate } from "react-router";
 
 const endpoint = import.meta.env.VITE_API_URL;
 export default function NewDiveSitePage() {
@@ -22,6 +23,8 @@ export default function NewDiveSitePage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
 
+  const navigate = useNavigate();
+
   function handleChange(e) {
     const { name, value, type, checked } = e.target;
     let newValue = value;
@@ -39,8 +42,29 @@ export default function NewDiveSitePage() {
       [name]: newValue,
     }));
   }
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
+    try {
+      setIsLoading(true);
+      setError("");
+      const response = await fetch(`${endpoint}/diveSites`, {
+        method: "POST",
+        body: JSON.stringify(fields),
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      if (!response.ok) {
+        throw new Error(`Errore HTTP: ${response.status}`);
+      }
+      const data = await response.json();
+      navigate(`/dive-sites/${data.id}`);
+    } catch (e) {
+      console.log(e.message);
+      setError(e.message);
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   //inizialmente avevo creato due useEffect separati, ma sovrascrivevano gli stessi setter di error e loader, e partendo in sequenza(sono asincroni e non bloccanti) ci potevano essere conflitti. ora se una chiamata fallisce, entra nel catch e esce dalla funzione
@@ -95,8 +119,7 @@ export default function NewDiveSitePage() {
         )}
         {category.length > 0 && certLevel.length > 0 && (
           <GlassyCard
-            badge="new"
-            title="Inserisci info sul sito di immersione"
+            title="Inserisci info sul nuovo sito di immersione"
             description="Compila i campi per la creazione di un nuovo sito"
           >
             <form onSubmit={handleSubmit} className="mt-4 space-y-4 text-left">
@@ -250,10 +273,11 @@ export default function NewDiveSitePage() {
                   ))}
                 </select>
               </div>
-
-              <button className="solid" type="submit">
-                Invia i dati
-              </button>
+              <div className="text-center mt-2.5">
+                <button className="solid" type="submit">
+                  Invia i dati
+                </button>
+              </div>
             </form>
           </GlassyCard>
         )}
