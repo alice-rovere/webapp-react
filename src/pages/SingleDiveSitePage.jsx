@@ -61,7 +61,7 @@ export default function SingleDiveSitePage() {
         <LinkButton
           className="inline"
           text="Modifica questo sito"
-          linkTo="/new-dive-site"
+          linkTo="/update-dive-site"
         />
 
         <DeleteDiveSite id={id} />

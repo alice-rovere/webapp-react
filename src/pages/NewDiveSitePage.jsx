@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router";
 import GlassyCard from "../components/ui/GlassyCard";
 import BubbleLoader from "../components/ui/BubbleLoader";
 import LinkButton from "../components/ui/LinkButton";
-import { useNavigate } from "react-router";
 import {
   CheckedInputField,
   InputField,
@@ -105,27 +105,27 @@ export default function NewDiveSitePage() {
   return (
     <div className="page-wrapper">
       <section className="w-full py-8 flex items-center justify-center">
-        {isLoading && <BubbleLoader label="Caricamento dati dal db..." />}
-        {error && (
-          <section className="flex flex-col items-center gap-6 px-4 text-center">
-            <GlassyCard
-              badge="Ops.."
-              title="Torna in superficie.."
-              description="Qualcosa sta andando storto..Per favore, prova più tardi"
-            >
-              <LinkButton
-                linkTo="/"
-                text="Torna alla HomePage"
-                variant="solid"
-              />
-            </GlassyCard>
-          </section>
-        )}
-        {category.length > 0 && certLevel.length > 0 && (
-          <GlassyCard
-            title="Inserisci info sul nuovo sito di immersione"
-            description="Compila i campi per la creazione di un nuovo sito"
-          >
+        <GlassyCard
+          title="Inserisci info sul nuovo sito di immersione"
+          description="Compila i campi per la creazione di un nuovo sito"
+        >
+          {isLoading && <BubbleLoader label="Caricamento dati dal db..." />}
+          {error && (
+            <section className="flex flex-col items-center gap-6 px-4 text-center">
+              <GlassyCard
+                badge="Ops.."
+                title="Torna in superficie.."
+                description="Qualcosa sta andando storto..Per favore, prova più tardi"
+              >
+                <LinkButton
+                  linkTo="/"
+                  text="Torna alla HomePage"
+                  variant="solid"
+                />
+              </GlassyCard>
+            </section>
+          )}
+          {category.length > 0 && certLevel.length > 0 && (
             <form onSubmit={handleSubmit} className="mt-4 space-y-4 text-left">
               {/**il dev tool dava warning senza attributo autoComplete  https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autoComplete#values*/}
 
@@ -215,8 +215,8 @@ export default function NewDiveSitePage() {
                 </button>
               </div>
             </form>
-          </GlassyCard>
-        )}
+          )}
+        </GlassyCard>
       </section>
     </div>
   );
