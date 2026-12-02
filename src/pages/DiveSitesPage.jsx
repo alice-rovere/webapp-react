@@ -1,10 +1,12 @@
-import DiveSiteHero from "../components/features/dive-sites/DiveSiteHero";
 import DiveSiteCard from "../components/features/dive-sites/DiveSiteCard";
 import { useState, useEffect } from "react";
-import GlassyCard from "../components/ui/GlassyCard";
+
 import LinkButton from "../components/ui/LinkButton";
 import BubbleLoader from "../components/ui/BubbleLoader";
 import { getDiveSites } from "../services/diveSiteApi";
+import ErrorState from "../components/ui/ErrorState";
+import HeroSection from "../components/ui/HeroSection";
+import GlassyCard from "../components/ui/GlassyCard";
 
 export default function DiveSitesPage() {
   const [diveSites, setDiveSites] = useState([]);
@@ -20,7 +22,7 @@ export default function DiveSitesPage() {
         setError("");
         const data = await getDiveSites(0, 9);
         setDiveSites(data);
-        setHasMore(data.length === 9); // avendo inserito il limit 10 nella chiamata, se tornano meno di dieci , si deduce che non ci siano altre rows da richiedere.
+        setHasMore(data.length === 9); // avendo inserito il limit 9 nella chiamata, se tornano meno di 9 , si deduce che non ci siano altre rows da richiedere.
       } catch (error) {
         setError(error.message);
       } finally {
@@ -35,7 +37,7 @@ export default function DiveSitesPage() {
     try {
       setIsLoading(true);
       setError("");
-      const data = await getDiveSites(diveSites.length, 9); // Chiama la stessa funzione esterna
+      const data = await getDiveSites(diveSites.length, 9);
       setDiveSites((prev) => [...prev, ...data]); //Quando viene passata una funzione callback al setter, React passa automaticamente come argomento il valore più recente e sicuro dello stato precedente, prev o actual, per lavorare con il valore aggiornato all'ultimo render
       setHasMore(data.length === 9);
     } catch (error) {
@@ -47,15 +49,21 @@ export default function DiveSitesPage() {
 
   return (
     <div className="page-wrapper">
-      <DiveSiteHero
-        title="Siti di Immersione"
-        subtitle={`${diveSites.length} siti disponibili`}
+      <HeroSection
         imgSrc="/images/hero-dive3.jpg"
         imgAlt="Banco di barracuda usticesi"
-      />
+        waveVariant="soft"
+        size="sm"
+      >
+        <GlassyCard
+          size="sm"
+          title="Siti di Immersione"
+          description={`${diveSites.length} siti disponibili`}
+        />
+      </HeroSection>
       <div className="flex justify-center mt-6">
         <LinkButton
-          className="inline"
+          className="btn-inline"
           text="Crea nuovo sito"
           linkTo="/new-dive-site"
         />
@@ -64,45 +72,36 @@ export default function DiveSitesPage() {
         <BubbleLoader label="Caricamento siti di immersione..." />
       )}
       {/**inserire opzione SE tabella divesite vuota.. */}
-      {error && (
-        <section className="flex flex-col items-center gap-6 px-4 text-center">
-          <GlassyCard
-            badge="Ops.."
-            title="Torna in superficie.."
-            description="Qualcosa sta andando storto..Per favore, prova più tardi"
-          >
-            <LinkButton linkTo="/" text="Torna alla HomePage" variant="solid" />
-          </GlassyCard>
+      {error && <ErrorState />}
+      {diveSites && (
+        <section className="app-container py-3  ">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 capitalize">
+            {diveSites.map((site) => (
+              <li key={site.id}>
+                <DiveSiteCard
+                  name={site.name}
+                  location={site.location}
+                  category={site.category.name}
+                  icon={site.category.iconUrl}
+                  id={site.id}
+                />
+              </li>
+            ))}
+          </ul>
+          {hasMore && diveSites.length > 0 && (
+            <div className="flex justify-center mt-6">
+              <button
+                type="button"
+                onClick={handleLoadMore}
+                disabled={isLoading}
+                className="btn-solid"
+              >
+                {isLoading ? "Caricamento..." : "Carica altri"}
+              </button>
+            </div>
+          )}
         </section>
       )}
-      {/* non passiamo index come key, perchè è un valore non legato all'elemento di per sè*/}
-      <section className="app-container py-3  ">
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 capitalize">
-          {diveSites.map((site) => (
-            <li key={site.id}>
-              <DiveSiteCard
-                name={site.name}
-                location={site.location}
-                category={site.category.name}
-                icon={site.category.iconUrl}
-                id={site.id}
-              />
-            </li>
-          ))}
-        </ul>
-        {hasMore && diveSites.length > 0 && (
-          <div className="flex justify-center mt-6">
-            <button
-              type="button"
-              onClick={handleLoadMore}
-              disabled={isLoading}
-              className="solid hover:shadow-md transition-all shadow-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {isLoading ? "Caricamento..." : "Carica altri"}
-            </button>
-          </div>
-        )}
-      </section>
     </div>
   );
 }

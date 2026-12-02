@@ -1,17 +1,42 @@
-export default function GlassyCard({ badge, title, description, children }) {
+const CARD_SIZES = {
+  lg: {
+    wrapper: "max-w-sm sm:max-w-xl p-5 sm:p-9 space-y-3 sm:space-y-4",
+    title: "text-xl sm:text-4xl",
+    description: "text-xs sm:text-base",
+  },
+  sm: {
+    wrapper: "max-w-xs sm:max-w-md px-4 py-3 sm:px-6 sm:py-4 space-y-1 sm:space-y-1.5",
+    title: "text-lg sm:text-2xl",
+    description: "text-xs sm:text-sm",
+  },
+};
+
+export default function GlassyCard({
+  badge,
+  title,
+  description,
+  size = "lg",
+  children,
+}) {
+  const styles = CARD_SIZES[size];
+
   return (
-    <div className="relative z-10 w-full max-w-sm sm:max-w-xl bg-surface/50 backdrop-blur-md border border-white/30 rounded-2xl p-5 sm:p-9 text-center shadow-lg space-y-3 sm:space-y-4">
+    <div
+      className={`relative z-10 w-full ${styles.wrapper} glass-panel text-center shadow-lg`}
+    >
       {badge && (
         <span className="inline-block px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-accent text-white">
           {badge}
         </span>
       )}
 
-      <h1 className="text-xl sm:text-4xl font-extrabold text-ink tracking-tight leading-tight">
+      <h1
+        className={`${styles.title} font-extrabold text-ink tracking-tight leading-tight`}
+      >
         {title}
       </h1>
 
-      <p className="text-xs sm:text-base text-ink/80 leading-relaxed">
+      <p className={`${styles.description} text-ink/80 leading-relaxed`}>
         {description}
       </p>
       {children}

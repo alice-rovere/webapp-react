@@ -6,8 +6,7 @@ export default function DiveSiteCard({ name, location, category, icon, id }) {
   return (
     <Link
       to={`/dive-sites/${id}`}
-      className="group flex items-center gap-4 bg-surface/50 backdrop-blur-md
-             border border-white/30 rounded-2xl p-4 sm:p-5
+      className="group flex items-center gap-4 glass-panel p-4 sm:p-5
              hover:border-primary/60 hover:shadow-md transition-all"
     >
       {/* Icona */}
@@ -17,7 +16,7 @@ export default function DiveSiteCard({ name, location, category, icon, id }) {
 
       {/* Info */}
       <div className="flex-1 min-w-0">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-accent">
+        <p className="card-eyebrow">
           {category}
         </p>
         <h2 className="text-base font-bold text-ink truncate group-hover:text-primary transition-colors">

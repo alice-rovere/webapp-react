@@ -1,4 +1,3 @@
-import LinkButton from "../components/ui/LinkButton";
 import GlassyCard from "../components/ui/GlassyCard";
 import HeroSection from "../components/ui/HeroSection";
 import { highlights } from "../vars/cardInfo";
@@ -18,9 +17,7 @@ export default function HomePage() {
           description="Un archivio chiaro e immediato per consultare i siti subacquei,
             controllare la profondità massima e verificare il brevetto
             richiesto."
-        >
-          <LinkButton linkTo="/dive-sites" text="Esplora i Siti" />
-        </GlassyCard>
+        ></GlassyCard>
       </HeroSection>
 
       <div className="app-container space-y-8">

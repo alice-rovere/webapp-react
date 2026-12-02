@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router";
 import BubbleLoader from "../../ui/BubbleLoader";
 import {
   CheckedInputField,
@@ -6,10 +7,7 @@ import {
   SelectField,
   TextAreaField,
 } from "../../ui/FormFields";
-import GlassyCard from "../../ui/GlassyCard";
-import LinkButton from "../../ui/LinkButton";
-import { useNavigate } from "react-router";
-import { useEffect } from "react";
+
 import {
   createDiveSite,
   getCategories,
@@ -17,6 +15,7 @@ import {
   getDiveSiteById,
   updateDiveSite,
 } from "../../../services/diveSiteApi";
+import ErrorState from "../../ui/ErrorState";
 //se la prop non viene passata, torna undefined
 export default function DiveSiteForm({ updateId }) {
   const [category, setCategory] = useState([]);
@@ -110,17 +109,7 @@ export default function DiveSiteForm({ updateId }) {
   return (
     <>
       {isLoading && <BubbleLoader label="Caricamento dati dal db..." />}
-      {error && (
-        <section className="flex flex-col items-center gap-6 px-4 text-center">
-          <GlassyCard
-            badge="Ops.."
-            title="Torna in superficie.."
-            description="Qualcosa sta andando storto..Per favore, prova più tardi"
-          >
-            <LinkButton linkTo="/" text="Torna alla HomePage" variant="solid" />
-          </GlassyCard>
-        </section>
-      )}
+      {error && <ErrorState />}
       {category.length > 0 && certLevel.length > 0 && (
         <form onSubmit={handleSubmit} className="mt-4 space-y-4 text-left">
           {/**il dev tool dava warning senza attributo autoComplete  https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autoComplete#values*/}
@@ -206,7 +195,7 @@ export default function DiveSiteForm({ updateId }) {
             </SelectField>
           </div>
           <div className="text-center mt-2.5">
-            <button className="solid" type="submit">
+            <button className="btn-solid" type="submit">
               {updateId ? "Salva modifiche" : "Invia i dati"}
             </button>
           </div>

@@ -1,12 +1,13 @@
 import { useParams } from "react-router";
-import DiveSiteHero from "../components/features/dive-sites/DiveSiteHero";
 import InfoCard from "../components/ui/InfoCard";
 import { useState, useEffect } from "react";
 import BubbleLoader from "../components/ui/BubbleLoader";
-import GlassyCard from "../components/ui/GlassyCard";
 import LinkButton from "../components/ui/LinkButton";
 import DeleteDiveSite from "../components/features/dive-sites/DeleteDiveSite";
 import { getDiveSiteById } from "../services/diveSiteApi";
+import ErrorState from "../components/ui/ErrorState";
+import HeroSection from "../components/ui/HeroSection";
+import GlassyCard from "../components/ui/GlassyCard";
 
 export default function SingleDiveSitePage() {
   const { id } = useParams();
@@ -48,15 +49,22 @@ export default function SingleDiveSitePage() {
 
   return (
     <div className="page-wrapper">
-      <DiveSiteHero
-        title={`Single dive number ${id}`}
-        subtitle="Dettaglio del sito di immersione"
-        imgAlt="Pesciolini"
+      <HeroSection
         imgSrc="/images/hero-dive4.jpg"
-      />
+        imgAlt="Pesciolini"
+        waveVariant="soft"
+        size="sm"
+      >
+        <GlassyCard
+          size="sm"
+          title={`Single dive number ${id}`}
+          description="Dettaglio del sito di immersione"
+        />
+      </HeroSection>
+
       <div className="flex justify-evenly mt-6 ">
         <LinkButton
-          className="inline"
+          className="btn-inline"
           text="Modifica questo sito"
           linkTo={`/update-dive-site/${id}`}
         />
@@ -64,17 +72,7 @@ export default function SingleDiveSitePage() {
         <DeleteDiveSite id={id} />
       </div>
       {isLoading && <BubbleLoader label="Caricamento sito di immersione..." />}
-      {error && (
-        <section className="flex flex-col items-center gap-6 px-4 text-center">
-          <GlassyCard
-            badge="Ops.."
-            title="Torna in superficie.."
-            description="Qualcosa sta andando storto..Per favore, prova più tardi"
-          >
-            <LinkButton linkTo="/" text="Torna alla HomePage" variant="solid" />
-          </GlassyCard>
-        </section>
-      )}
+      {error && <ErrorState />}
       {diveSite && (
         <section className="app-container py-3 ">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 ">
@@ -109,10 +107,7 @@ export default function SingleDiveSitePage() {
                   px-3 "
                   >
                     {diveSite.marineLife.map((species, index) => (
-                      <li
-                        className="p-1.5 rounded-xl text-xs font-semibold bg-surface/60 border border-white/40 text-ink/85"
-                        key={index}
-                      >
+                      <li className="tag-chip p-1.5" key={index}>
                         {species}
                       </li>
                     ))}

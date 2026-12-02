@@ -1,8 +1,8 @@
 import { Link } from "react-router";
 
-export default function LinkButton({ linkTo, text, className = "solid" }) {
+export default function LinkButton({ linkTo, text, className = "btn-solid" }) {
   return (
-    <Link to={linkTo} className={`${className} hover:shadow-md transition-all`}>
+    <Link to={linkTo} className={className}>
       {text}
     </Link>
   );

@@ -3,6 +3,7 @@ import GlassyCard from "../../ui/GlassyCard";
 import { useNavigate } from "react-router";
 import LinkButton from "../../ui/LinkButton";
 import { deleteDiveSite } from "../../../services/diveSiteApi";
+import Modal from "../../ui/Modal";
 
 export default function DeleteDiveSite({ id }) {
   const [modal, setModal] = useState(false);
@@ -32,20 +33,20 @@ export default function DeleteDiveSite({ id }) {
   return (
     <>
       <form onSubmit={handleDelete}>
-        <button type="submit" className="inline">
+        <button type="submit" className="btn-inline">
           Elimina questo sito
         </button>
       </form>
 
       {modal && (
-        <div className="fixed inset-0 w-screen h-screen bg-black/50 flex justify-center items-center z-50">
+        <Modal>
           <GlassyCard
             title="Elimina questo sito"
             description="Sei sicuro di voler eliminare questo punto di immersione? L'azione è irreversibile."
           >
             <div className="flex justify-evenly mt-6 ">
               <button
-                className="bg-accent px-6 py-2.5 sm:py-3 rounded-xl text-surface cursor-pointer disabled:cursor-not-allowed"
+                className="btn-danger"
                 type="button"
                 onClick={handleConfirmed}
                 disabled={hasConfirmed}
@@ -54,7 +55,7 @@ export default function DeleteDiveSite({ id }) {
               </button>
 
               <button
-                className="bg-surface px-6 py-2.5 sm:py-3 rounded-xl  text-ink cursor-pointer disabled:cursor-not-allowed"
+                className="btn-secondary"
                 disabled={hasConfirmed}
                 type="button"
                 onClick={() => setModal(false)}
@@ -63,14 +64,14 @@ export default function DeleteDiveSite({ id }) {
               </button>
             </div>
           </GlassyCard>
-        </div>
+        </Modal>
       )}
       {error && (
-        <div className="fixed inset-0 w-screen h-screen bg-black/50 flex justify-center items-center z-50">
+        <Modal>
           <GlassyCard title="Ops, qualcosa è andato storto" description={error}>
             <LinkButton linkTo="/dive-sites" text="Ho capito" />
           </GlassyCard>
-        </div>
+        </Modal>
       )}
     </>
   );

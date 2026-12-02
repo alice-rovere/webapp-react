@@ -43,7 +43,7 @@ export default function AboutPage() {
             {techStack.map((tech) => (
               <span
                 key={tech}
-                className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface/60 border border-white/40 text-ink/85"
+                className="tag-chip px-3 py-1.5"
               >
                 {tech}
               </span>
