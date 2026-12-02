@@ -4,7 +4,7 @@ import AboutPage from "./pages/AboutPage";
 import DiveSitesPage from "./pages/DiveSitesPage";
 import SingleDiveSitePage from "./pages/SingleDiveSitePage";
 
-import NotFound from "./pages/NotFound";
+import NotFoundPage from "./pages/NotFoundPage";
 import AppLayout from "./layouts/AppLayout";
 import NewDiveSitePage from "./pages/NewDiveSitePage";
 import UpdateDiveSitePage from "./pages/UpdateDiveSitePage";
@@ -24,7 +24,7 @@ function App() {
             element={<UpdateDiveSitePage />}
           />
 
-          <Route path="*" element={<NotFound />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

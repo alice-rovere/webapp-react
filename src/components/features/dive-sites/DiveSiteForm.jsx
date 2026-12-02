@@ -6,7 +6,7 @@ import {
   InputField,
   SelectField,
   TextAreaField,
-} from "../../ui/FormFields";
+} from "./FormFields";
 
 import {
   createDiveSite,
@@ -32,7 +32,9 @@ export default function DiveSiteForm({ updateId }) {
     certificationLevelId: "",
   });
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [loadError, setLoadError] = useState("");
+  const [submitError, setSubmitError] = useState("");
 
   const navigate = useNavigate();
 
@@ -41,7 +43,7 @@ export default function DiveSiteForm({ updateId }) {
     async function fetchFormData() {
       try {
         setIsLoading(true);
-        setError("");
+        setLoadError("");
         // fetch e set delle categorie
         const catData = await getCategories();
         setCategory(catData);
@@ -58,12 +60,12 @@ export default function DiveSiteForm({ updateId }) {
             isNightDive: Boolean(siteData.isNightDive),
             mapUrl: siteData.mapUrl ?? "",
             marineLife: siteData.marineLife ?? "",
-            categoryId: siteData.category.id,
-            certificationLevelId: siteData.certificationLevel.id,
+            categoryId: siteData.category?.id ?? "",
+            certificationLevelId: siteData.certificationLevel?.id ?? "",
           });
         }
       } catch (err) {
-        setError(err.message);
+        setLoadError(err.message);
       } finally {
         setIsLoading(false);
       }
@@ -92,25 +94,30 @@ export default function DiveSiteForm({ updateId }) {
   async function handleSubmit(e) {
     e.preventDefault();
     try {
-      setIsLoading(true);
-      setError("");
+      setIsSubmitting(true);
+      setSubmitError("");
       const data = updateId
         ? await updateDiveSite(updateId, fields)
         : await createDiveSite(fields);
       navigate(`/dive-sites/${data?.id ?? updateId}`);
-    } catch (e) {
-      console.log(e.message);
-      setError(e.message);
+    } catch (err) {
+      setSubmitError(err.message);
     } finally {
-      setIsLoading(false);
+      setIsSubmitting(false);
     }
   }
 
   return (
     <>
       {isLoading && <BubbleLoader label="Caricamento dati dal db..." />}
-      {error && <ErrorState />}
-      {category.length > 0 && certLevel.length > 0 && (
+      {!isLoading && loadError && (
+        <ErrorState
+          description={loadError}
+          linkTo="/dive-sites"
+          linkText="Torna ai siti"
+        />
+      )}
+      {!isLoading && !loadError && category.length > 0 && certLevel.length > 0 && (
         <form onSubmit={handleSubmit} className="mt-4 space-y-4 text-left">
           {/**il dev tool dava warning senza attributo autoComplete  https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autoComplete#values*/}
 
@@ -118,6 +125,7 @@ export default function DiveSiteForm({ updateId }) {
             fieldName="name"
             fields={fields}
             handleChange={handleChange}
+            required
           >
             Nome del sito
           </InputField>
@@ -127,6 +135,7 @@ export default function DiveSiteForm({ updateId }) {
               fieldName="location"
               fields={fields}
               handleChange={handleChange}
+              required
             >
               Luogo del sito
             </InputField>
@@ -146,6 +155,7 @@ export default function DiveSiteForm({ updateId }) {
             fields={fields}
             handleChange={handleChange}
             placeholder="Questa immersione offre spettacolare vista su..."
+            required
           >
             Descrizione del sito
           </TextAreaField>
@@ -181,6 +191,7 @@ export default function DiveSiteForm({ updateId }) {
               fields={fields}
               handleChange={handleChange}
               statoDaMappare={category}
+              required
             >
               Scegli la categoria
             </SelectField>
@@ -190,13 +201,33 @@ export default function DiveSiteForm({ updateId }) {
               fields={fields}
               handleChange={handleChange}
               statoDaMappare={certLevel}
+              required
             >
               Scegli il brevetto minimo
             </SelectField>
           </div>
+          {submitError && (
+            <div
+              role="alert"
+              className="flex items-center justify-between gap-3 rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-xs sm:text-sm text-ink"
+            >
+              <span>{submitError}</span>
+              <button
+                type="button"
+                onClick={() => setSubmitError("")}
+                className="btn-inline text-accent"
+              >
+                Chiudi
+              </button>
+            </div>
+          )}
           <div className="text-center mt-2.5">
-            <button className="btn-solid" type="submit">
-              {updateId ? "Salva modifiche" : "Invia i dati"}
+            <button className="btn-solid" type="submit" disabled={isSubmitting}>
+              {isSubmitting
+                ? "Salvataggio..."
+                : updateId
+                  ? "Salva modifiche"
+                  : "Invia i dati"}
             </button>
           </div>
         </form>

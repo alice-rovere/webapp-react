@@ -1,5 +1,5 @@
 import { Link, NavLink } from "react-router";
-import { NAV_LINKS } from "../vars/navLinks";
+import { NAV_LINKS } from "../data/navLinks";
 
 export default function AppHeader() {
   return (

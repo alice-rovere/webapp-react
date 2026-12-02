@@ -2,10 +2,28 @@ const endpoint = import.meta.env.VITE_API_URL;
 
 //creazione dell'helper per non ripetere controlli e risposta nelle chiamate
 async function request(path, options = {}) {
-  const response = await fetch(`${endpoint}${path}`, options);
+  let response;
+  try {
+    response = await fetch(`${endpoint}${path}`, options);
+  } catch {
+    throw new Error(
+      "Impossibile contattare il server. Verifica che il backend sia attivo.",
+    );
+  }
 
   if (!response.ok) {
-    throw new Error(`Errore HTTP: ${response.status}`);
+    let message = `Errore HTTP: ${response.status}`;
+    try {
+      const errorBody = await response.json();
+      if (errorBody?.message || errorBody?.error) {
+        message = errorBody.message || errorBody.error;
+      }
+    } catch {
+      // Il body non è JSON valido: manteniamo il messaggio HTTP di fallback
+    }
+    const err = new Error(message);
+    err.status = response.status;
+    throw err;
   }
   if (response.status === 204) return null;
   return response.json();

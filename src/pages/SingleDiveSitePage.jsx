@@ -13,14 +13,13 @@ export default function SingleDiveSitePage() {
   const { id } = useParams();
   const [diveSite, setDiveSite] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     async function fetchDiveSite() {
       try {
         setIsLoading(true);
-        await new Promise((res) => setTimeout(res, 2000));
-        setError("");
+        setError(null);
 
         const data = await getDiveSiteById(id);
 
@@ -30,16 +29,18 @@ export default function SingleDiveSitePage() {
           isNightDive: data.isNightDive ? "Sì" : "No",
           marineLife: data.marineLife
             ? data.marineLife
-                .split(",") //taglia la stringa e restituisce array
+                .split(",")
+                .map((species) => species.trim()) //taglia la stringa e restituisce array
                 .filter(Boolean) // elimina gli elementi vuoti , "" diventano false
             : [],
         };
 
         setDiveSite(formattedData);
-        console.log(formattedData);
       } catch (err) {
-        console.log(err);
-        setError(err.message);
+        setError({
+          message: err.message,
+          status: err.status,
+        });
       } finally {
         setIsLoading(false);
       }
@@ -57,34 +58,48 @@ export default function SingleDiveSitePage() {
       >
         <GlassyCard
           size="sm"
-          title={`Single dive number ${id}`}
-          description="Dettaglio del sito di immersione"
+          title={diveSite?.name ?? `Sito di immersione ${id}`}
+          description={`Dettaglio del sito di immersione ${id}`}
         />
       </HeroSection>
 
-      <div className="flex justify-evenly mt-6 ">
-        <LinkButton
-          className="btn-inline"
-          text="Modifica questo sito"
-          linkTo={`/update-dive-site/${id}`}
-        />
-
-        <DeleteDiveSite id={id} />
-      </div>
       {isLoading && <BubbleLoader label="Caricamento sito di immersione..." />}
-      {error && <ErrorState />}
-      {diveSite && (
+      {!isLoading && error && (
+        <ErrorState
+          badge={error.status === 404 ? "404" : "Ops.."}
+          title={
+            error.status === 404
+              ? "Sito non trovato"
+              : "Impossibile caricare il sito"
+          }
+          description={error.message}
+          linkTo="/dive-sites"
+          linkText="Torna ai siti"
+        />
+      )}
+      {!isLoading && !error && diveSite && (
         <section className="app-container py-3 ">
+          <div className="flex justify-evenly mt-6 ">
+            <LinkButton
+              className="btn-inline"
+              text="Modifica questo sito"
+              linkTo={`/update-dive-site/${id}`}
+            />
+
+            <DeleteDiveSite id={id} />
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 ">
             <InfoCard
-              label={diveSite.category.name}
+              label={diveSite.category?.name ?? "Senza categoria"}
               title={diveSite.name}
               description={diveSite.location}
             >
-              <img
-                src={diveSite.mapUrl}
-                alt="Immagine della mappa dell'immersione"
-              />
+              {diveSite.mapUrl && (
+                <img
+                  src={diveSite.mapUrl}
+                  alt="Immagine della mappa dell'immersione"
+                />
+              )}
             </InfoCard>
             <InfoCard
               label="Info"

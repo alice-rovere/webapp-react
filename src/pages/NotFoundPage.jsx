@@ -9,7 +9,7 @@ export default function NotFound() {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      navigate(-1);
+      navigate("/");
     }, 5000);
     const interval = setInterval(() => setCount((c) => c - 1), 1000);
     return () => {

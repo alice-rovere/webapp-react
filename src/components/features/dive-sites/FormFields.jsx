@@ -55,6 +55,7 @@ export function CheckedInputField({
   fields,
   handleChange,
   children,
+  ...rest
 }) {
   return (
     <div className="flex items-center gap-2.5 pt-1">
@@ -65,6 +66,7 @@ export function CheckedInputField({
         type="checkbox"
         id={`site-${fieldName}`}
         className="form-checkbox"
+        {...rest}
       />
       <label htmlFor={`site-${fieldName}`} className="form-checkbox-label">
         {children}
@@ -79,6 +81,7 @@ export function SelectField({
   handleChange,
   statoDaMappare,
   children,
+  ...rest
 }) {
   return (
     <div className="form-field">
@@ -92,6 +95,7 @@ export function SelectField({
         id={`site-${fieldName}`}
         autoComplete="off"
         className="form-input"
+        {...rest}
       >
         <option value="">-- Seleziona --</option>
         {statoDaMappare.map((elem) => (

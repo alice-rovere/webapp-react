@@ -1,6 +1,6 @@
 import GlassyCard from "../components/ui/GlassyCard";
 import HeroSection from "../components/ui/HeroSection";
-import { highlights } from "../vars/cardInfo";
+import { highlights } from "../data/cardInfo";
 import InfoCard from "../components/ui/InfoCard";
 import CtaBanner from "../components/ui/CtaBanner";
 export default function HomePage() {

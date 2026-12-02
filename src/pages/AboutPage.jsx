@@ -1,6 +1,6 @@
 import GlassyCard from "../components/ui/GlassyCard";
 import HeroSection from "../components/ui/HeroSection";
-import { features, techStack } from "../vars/cardInfo";
+import { features, techStack } from "../data/cardInfo";
 import InfoCard from "../components/ui/InfoCard";
 import CtaBanner from "../components/ui/CtaBanner";
 
@@ -41,10 +41,7 @@ export default function AboutPage() {
         <InfoCard label="Stack" title="Tecnologie utilizzate">
           <div className="flex flex-wrap gap-2 pt-1">
             {techStack.map((tech) => (
-              <span
-                key={tech}
-                className="tag-chip px-3 py-1.5"
-              >
+              <span key={tech} className="tag-chip px-3 py-1.5">
                 {tech}
               </span>
             ))}
@@ -52,7 +49,7 @@ export default function AboutPage() {
         </InfoCard>
 
         <CtaBanner
-          title=" Curioso di vedere i dati in azione?"
+          title="Curioso di vedere i dati in azione?"
           subtitle="Esplora i punti di immersione collegati al backend."
           linkTo="/dive-sites"
           linkText="Vai ai Siti"

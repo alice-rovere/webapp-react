@@ -23,8 +23,8 @@ export default function DiveSitesPage() {
         const data = await getDiveSites(0, 9);
         setDiveSites(data);
         setHasMore(data.length === 9); // avendo inserito il limit 9 nella chiamata, se tornano meno di 9 , si deduce che non ci siano altre rows da richiedere.
-      } catch (error) {
-        setError(error.message);
+      } catch (err) {
+        setError(err.message);
       } finally {
         setIsLoading(false);
       }
@@ -71,9 +71,23 @@ export default function DiveSitesPage() {
       {isLoading && diveSites.length === 0 && (
         <BubbleLoader label="Caricamento siti di immersione..." />
       )}
-      {/**inserire opzione SE tabella divesite vuota.. */}
-      {error && <ErrorState />}
-      {diveSites && (
+      {!isLoading && error && diveSites.length === 0 && (
+        <ErrorState description={error} />
+      )}
+      {!isLoading && !error && diveSites.length === 0 && (
+        <section className="app-container py-6 flex justify-center">
+          <GlassyCard
+            size="sm"
+            title="Nessun sito disponibile"
+            description="Non ci sono ancora siti di immersione nel catalogo."
+          >
+            <div className="pt-2">
+              <LinkButton text="Crea il primo sito" linkTo="/new-dive-site" />
+            </div>
+          </GlassyCard>
+        </section>
+      )}
+      {diveSites.length > 0 && (
         <section className="app-container py-3  ">
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 capitalize">
             {diveSites.map((site) => (
@@ -81,14 +95,22 @@ export default function DiveSitesPage() {
                 <DiveSiteCard
                   name={site.name}
                   location={site.location}
-                  category={site.category.name}
-                  icon={site.category.iconUrl}
+                  category={site.category?.name ?? "Senza categoria"}
+                  icon={site.category?.iconUrl ?? ""}
                   id={site.id}
                 />
               </li>
             ))}
           </ul>
-          {hasMore && diveSites.length > 0 && (
+          {error && (
+            <p
+              role="alert"
+              className="mt-4 text-center text-xs sm:text-sm font-medium text-accent"
+            >
+              {error}
+            </p>
+          )}
+          {hasMore && (
             <div className="flex justify-center mt-6">
               <button
                 type="button"

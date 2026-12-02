@@ -69,7 +69,20 @@ export default function DeleteDiveSite({ id }) {
       {error && (
         <Modal>
           <GlassyCard title="Ops, qualcosa è andato storto" description={error}>
-            <LinkButton linkTo="/dive-sites" text="Ho capito" />
+            <div className="flex flex-wrap justify-center gap-3 mt-4">
+              <button
+                type="button"
+                className="btn-solid"
+                onClick={() => setError("")}
+              >
+                Chiudi
+              </button>
+              <LinkButton
+                linkTo="/dive-sites"
+                text="Torna ai siti"
+                className="btn-secondary"
+              />
+            </div>
           </GlassyCard>
         </Modal>
       )}
