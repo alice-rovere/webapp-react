@@ -36,10 +36,10 @@ html {
 }
 /* Stili centralizzati per i bottoni*/
 .solid {
-  @apply inline-block bg-primary text-white font-semibold text-xs sm:text-sm px-6 py-2.5 sm:py-3 rounded-xl hover:opacity-95 transition-opacity shadow-sm;
+  @apply inline-block bg-primary text-white font-semibold text-xs sm:text-sm px-6 py-2.5 sm:py-3 rounded-xl hover:opacity-95 transition-opacity shadow-sm cursor-pointer disabled:cursor-not-allowed;
 }
 .inline {
-  @apply shrink-0 text-xs font-bold text-primary hover:underline underline-offset-4;
+  @apply shrink-0 text-xs font-bold text-primary hover:underline underline-offset-4 cursor-pointer disabled:cursor-not-allowed;
 }
 
 /* Nomi delle classi semantiche per Tailwind v4 */

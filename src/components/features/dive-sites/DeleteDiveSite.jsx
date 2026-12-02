@@ -48,8 +48,9 @@ export default function DeleteDiveSite({ id }) {
             title="Elimina questo sito"
             description="Sei sicuro di voler eliminare questo punto di immersione? L'azione è irreversibile."
           >
-            <div>
+            <div className="flex justify-evenly mt-6 ">
               <button
+                className="bg-accent px-6 py-2.5 sm:py-3 rounded-xl text-surface cursor-pointer disabled:cursor-not-allowed"
                 type="button"
                 onClick={handleConfirmed}
                 disabled={hasConfirmed}
@@ -58,6 +59,7 @@ export default function DeleteDiveSite({ id }) {
               </button>
 
               <button
+                className="bg-surface px-6 py-2.5 sm:py-3 rounded-xl  text-ink cursor-pointer disabled:cursor-not-allowed"
                 disabled={hasConfirmed}
                 type="button"
                 onClick={() => setModal(false)}
