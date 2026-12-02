@@ -1,25 +1,10 @@
-Bug effettivi
-alt={category.name} su una stringa — DiveSiteCard.jsx In DiveSitesPage.jsx viene passato category={site.category.name} (una stringa), ma DiveSiteCard legge category.name, che vale undefined. Inoltre se icon è null/undefined, l'URL diventa http://localhost:3000undefined.
-DA SISTEMARE
-
 Problemi di logica, stato e UX
 Nessuna validazione sul form e gestione errori bloccante — DiveSiteForm.jsx
 I campi obbligatori (name, location, description, categoryId, certificationLevelId) non hanno required né validazione client.
 DA CONTROLLARE NEL BE QUALI SONO I CAMPI OBBLIGATORI
 
+File Inutilizzati e Architettura
 
-
-Paginazione fragile — DiveSitesPage.jsx, #L40-L42 setHasMore(data.length === 9): se il totale nel DB è un multiplo esatto di 9, il bottone "Carica altri" resta visibile e al click successivo farà una chiamata a vuoto per poi sparire.
-NON SAPREI COME SISTEMARLO.
-
-Accesso non protetto a proprietà annidate In DiveSitesPage.jsx, SingleDiveSitePage.jsx e DiveSiteForm.jsx, category e certificationLevel vengono letti senza optional chaining (?.): se un record avesse relazione null, l'app andrebbe in crash.
-PER COME E' IMPOSTATO IL BE NON POSSONO AVERE CAMPI VUOTI.
-
-Assenza di cleanup (AbortController / flag ignore) negli useEffect In DiveSitesPage, SingleDiveSitePage e DiveSiteForm, se l'utente naviga via rapidamente prima della risposta HTTP, il componente smontato o con nuovo id può subire aggiornamenti di stato stantii.
-DA IMPLEMENTARE
-
-Componenti in Cartelle Sbagliate, File Inutilizzati e Architettura
-File / Elemento	Problema riscontrato	Suggerimento
 AppMobileNav.jsx	Componente morto/stub: contiene solo <div>AppMobileNav</div> e non è importato da nessuna parte (il menu mobile è già in AppHeader).	Eliminare il file oppure implementarlo se previsto.
 LO DEVO IMPLEMENTARE
 
@@ -30,6 +15,11 @@ A FINE IMPLEMENTAZIONE SONO DA CANCELLARE
 Duplicazioni
 
 Boilerplate di fetch duplicato: DiveSitesPage.jsx, SingleDiveSitePage.jsx e DiveSiteForm.jsx replicano tutte lo stesso pattern isLoading + error + useEffect + try/catch/finally. Estraibile in un custom hook.
+cleanup (AbortController) negli useEffect In DiveSitesPage, SingleDiveSitePage e DiveSiteForm
+aggiornare anche diveSiteApi.js per:
+
+Accettare options (con signal) nelle funzioni get....
+Lasciar passare AbortError nel catch di request() invece di trasformarlo in "Impossibile contattare il server...".
 DA CREARE
 
 Lettura multipla di VITE_API_URL: importata separatamente in diveSiteApi.js e DiveSiteCard.jsx. Meglio centralizzare un helper getAssetUrl(path) nel servizio o in un modulo di config.
@@ -50,3 +40,4 @@ Accessibilità Modale: Modal.jsx manca di role="dialog", aria-modal="true", chiu
 Form superfluo per un bottone modale: DeleteDiveSite.jsx usa un <form onSubmit> solo per aprire un modale di conferma; un <button type="button" onClick> è semanticamente più corretto.
 
 
+Aggiungere un feedback visivo dopo creazione/modifica/eliminazione

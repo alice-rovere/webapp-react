@@ -59,7 +59,7 @@ export default function SingleDiveSitePage() {
         <GlassyCard
           size="sm"
           title={diveSite?.name ?? `Sito di immersione ${id}`}
-          description={`Dettaglio del sito di immersione ${id}`}
+          description={diveSite?.location ?? "Dettaglio del sito di immersione"}
         />
       </HeroSection>
 

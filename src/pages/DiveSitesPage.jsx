@@ -20,9 +20,9 @@ export default function DiveSitesPage() {
       try {
         setIsLoading(true);
         setError("");
-        const data = await getDiveSites(0, 9);
-        setDiveSites(data);
-        setHasMore(data.length === 9); // avendo inserito il limit 9 nella chiamata, se tornano meno di 9 , si deduce che non ci siano altre rows da richiedere.
+        const data = await getDiveSites(0, 10);
+        setDiveSites(data.slice(0, 9));
+        setHasMore(data.length > 9); // avendo inserito il limit 10 nella chiamata, se torna numero inferiore a 9 ,non ci sono altre rows da richiedere, se torna numero uguale o superiore a 9, ce ne saranno altre.
       } catch (err) {
         setError(err.message);
       } finally {
@@ -37,9 +37,9 @@ export default function DiveSitesPage() {
     try {
       setIsLoading(true);
       setError("");
-      const data = await getDiveSites(diveSites.length, 9);
-      setDiveSites((prev) => [...prev, ...data]); //Quando viene passata una funzione callback al setter, React passa automaticamente come argomento il valore più recente e sicuro dello stato precedente, prev o actual, per lavorare con il valore aggiornato all'ultimo render
-      setHasMore(data.length === 9);
+      const data = await getDiveSites(diveSites.length, 10);
+      setDiveSites((prev) => [...prev, ...data.slice(0, 9)]); //Quando viene passata una funzione callback al setter, React passa automaticamente come argomento il valore più recente e sicuro dello stato precedente, prev o actual, per lavorare con il valore aggiornato all'ultimo render
+      setHasMore(data.length > 9);
     } catch (error) {
       setError(error.message);
     } finally {
