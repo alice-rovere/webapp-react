@@ -18,7 +18,7 @@ export default function SingleDiveSitePage() {
     async function fetchDiveSite() {
       try {
         setIsLoading(true);
-        await new Promise((res) => setTimeout(res, 1000));
+        await new Promise((res) => setTimeout(res, 2000));
         setError("");
         const response = await fetch(`${endpoint}/diveSites/${id}`);
         if (!response.ok) {

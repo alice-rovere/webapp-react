@@ -3,6 +3,12 @@ import GlassyCard from "../components/ui/GlassyCard";
 import BubbleLoader from "../components/ui/BubbleLoader";
 import LinkButton from "../components/ui/LinkButton";
 import { useNavigate } from "react-router";
+import {
+  CheckedInputField,
+  InputField,
+  SelectField,
+  TextAreaField,
+} from "../components/ui/FormFields";
 
 const endpoint = import.meta.env.VITE_API_URL;
 export default function NewDiveSitePage() {
@@ -57,12 +63,11 @@ export default function NewDiveSitePage() {
         throw new Error(`Errore HTTP: ${response.status}`);
       }
       const data = await response.json();
+      setIsLoading(false);
       navigate(`/dive-sites/${data.id}`);
     } catch (e) {
       console.log(e.message);
       setError(e.message);
-    } finally {
-      setIsLoading(false);
     }
   }
 
@@ -123,154 +128,86 @@ export default function NewDiveSitePage() {
           >
             <form onSubmit={handleSubmit} className="mt-4 space-y-4 text-left">
               {/**il dev tool dava warning senza attributo autoComplete  https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autoComplete#values*/}
-              <div className="form-field">
-                <label htmlFor="site-name" className="form-label">
-                  Nome del sito
-                </label>
-                <input
-                  name="name"
-                  value={fields.name}
-                  onChange={handleChange}
-                  type="text"
-                  id="site-name"
-                  autoComplete="off"
-                  className="form-input"
-                />
-              </div>
+
+              <InputField
+                fieldName="name"
+                fields={fields}
+                handleChange={handleChange}
+              >
+                Nome del sito
+              </InputField>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="form-field">
-                  <label htmlFor="site-location" className="form-label">
-                    Luogo del sito
-                  </label>
-                  <input
-                    name="location"
-                    value={fields.location}
-                    onChange={handleChange}
-                    type="text"
-                    id="site-location"
-                    autoComplete="off"
-                    className="form-input"
-                  />
-                </div>
-
-                <div className="form-field">
-                  <label htmlFor="site-depth" className="form-label">
-                    Massima profondità
-                  </label>
-                  <input
-                    name="maxDepth"
-                    value={fields.maxDepth}
-                    onChange={handleChange}
-                    type="number"
-                    min="0"
-                    id="site-depth"
-                    autoComplete="off"
-                    className="form-input"
-                  />
-                </div>
-              </div>
-
-              <div className="form-field">
-                <label htmlFor="site-description" className="form-label">
-                  Descrizione del sito
-                </label>
-                <textarea
-                  name="description"
-                  value={fields.description}
-                  onChange={handleChange}
-                  id="site-description"
-                  autoComplete="off"
-                  placeholder="Questa immersione offre spettacolare vista su..."
-                  className="form-input min-h-24 resize-y"
-                ></textarea>
-              </div>
-
-              <div className="flex items-center gap-2.5 pt-1">
-                <input
-                  name="isNightDive"
-                  checked={fields.isNightDive}
-                  onChange={handleChange}
-                  type="checkbox"
-                  id="night-dive"
-                  className="form-checkbox"
-                />
-                <label htmlFor="night-dive" className="form-checkbox-label">
-                  Si possono fare notturne qui?
-                </label>
-              </div>
-
-              <div className="form-field">
-                <label htmlFor="site-map" className="form-label">
-                  Mappa del sito, inserisci URL della mappa
-                </label>
-                <input
-                  name="mapUrl"
-                  value={fields.mapUrl}
-                  onChange={handleChange}
-                  type="url"
-                  id="site-map"
-                  autoComplete="off"
-                  className="form-input"
-                />
-              </div>
-
-              <div className="form-field">
-                <label htmlFor="site-fish" className="form-label">
-                  Possibili specie marine avvistabili qui
-                </label>
-                <input
-                  name="marineLife"
-                  value={fields.marineLife}
-                  onChange={handleChange}
-                  type="text"
-                  id="site-fish"
-                  autoComplete="off"
-                  className="form-input"
-                  placeholder="Cernie, pesci pappagallo, astrospartus,.."
-                />
-              </div>
-
-              <div className="form-field">
-                <label htmlFor="site-category" className="form-label">
-                  Scegli la categoria del sito
-                </label>
-                <select
-                  name="categoryId"
-                  value={fields.categoryId}
-                  onChange={handleChange}
-                  id="site-category"
-                  autoComplete="off"
-                  className="form-input"
+                <InputField
+                  fieldName="location"
+                  fields={fields}
+                  handleChange={handleChange}
                 >
-                  <option value="">-- Seleziona --</option>
-                  {category.map((cat) => (
-                    <option key={cat.id} value={cat.id}>
-                      {cat.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
+                  Luogo del sito
+                </InputField>
 
-              <div className="form-field">
-                <label htmlFor="site-certLevel" className="form-label">
-                  Scegli il brevetto minimo per questo sito
-                </label>
-                <select
-                  name="certificationLevelId"
-                  value={fields.certificationLevelId}
-                  onChange={handleChange}
-                  id="site-certLevel"
-                  autoComplete="off"
-                  className="form-input"
+                <InputField
+                  fieldName="maxDepth"
+                  fields={fields}
+                  handleChange={handleChange}
+                  type="number"
+                  min="0"
                 >
-                  <option value="">-- Seleziona --</option>
-                  {certLevel.map((lev) => (
-                    <option key={lev.id} value={lev.id}>
-                      {lev.name}
-                    </option>
-                  ))}
-                </select>
+                  Massima profondità
+                </InputField>
+              </div>
+              <TextAreaField
+                fieldName="description"
+                fields={fields}
+                handleChange={handleChange}
+                placeholder="Questa immersione offre spettacolare vista su..."
+              >
+                Descrizione del sito
+              </TextAreaField>
+
+              <CheckedInputField
+                fieldName="isNightDive"
+                fields={fields}
+                handleChange={handleChange}
+              >
+                Si possono fare notturne qui?
+              </CheckedInputField>
+
+              <InputField
+                fieldName="mapUrl"
+                fields={fields}
+                handleChange={handleChange}
+                type="url"
+              >
+                Mappa del sito, inserisci URL della mappa
+              </InputField>
+
+              <InputField
+                fieldName="marineLife"
+                fields={fields}
+                handleChange={handleChange}
+                placeholder="Cernie, pesci pappagallo, astrospartus,.."
+              >
+                Possibili specie marine avvistabili qui
+              </InputField>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <SelectField
+                  fieldName="categoryId"
+                  fields={fields}
+                  handleChange={handleChange}
+                  statoDaMappare={category}
+                >
+                  Scegli la categoria
+                </SelectField>
+
+                <SelectField
+                  fieldName="certificationLevelId"
+                  fields={fields}
+                  handleChange={handleChange}
+                  statoDaMappare={certLevel}
+                >
+                  Scegli il brevetto minimo
+                </SelectField>
               </div>
               <div className="text-center mt-2.5">
                 <button className="solid" type="submit">
