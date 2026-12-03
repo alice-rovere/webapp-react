@@ -14,39 +14,43 @@ export default function SingleDiveSitePage() {
   const [diveSite, setDiveSite] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
+  /*Inserito funzione di pulizia */
 
   useEffect(() => {
+    let isActive = true;
+
     async function fetchDiveSite() {
       try {
         setIsLoading(true);
         setError(null);
-
         const data = await getDiveSiteById(id);
-
-        // Formattazione marineLife (se presente)
-        const formattedData = {
-          ...data,
-          isNightDive: data.isNightDive ? "Sì" : "No",
-          marineLife: data.marineLife
-            ? data.marineLife
-                .split(",")
-                .map((species) => species.trim()) //taglia la stringa e restituisce array
-                .filter(Boolean) // elimina gli elementi vuoti , "" diventano false
-            : [],
-        };
-
-        setDiveSite(formattedData);
+        if (isActive) setDiveSite(data);
       } catch (err) {
-        setError({
-          message: err.message,
-          status: err.status,
-        });
+        if (isActive) {
+          setError({
+            message: err.message,
+            status: err.status,
+          });
+        }
       } finally {
-        setIsLoading(false);
+        if (isActive) setIsLoading(false);
       }
     }
     fetchDiveSite();
+
+    return () => {
+      isActive = false;
+    };
   }, [id]);
+
+  //formattazione Booleano isNightDive e Lista Marine Life
+  const isNightDiveLabel = diveSite?.isNightDive ? "Sì" : "No";
+  const marineLifeList = diveSite?.marineLife
+    ? diveSite.marineLife
+        .split(",")
+        .map((species) => species.trim())
+        .filter(Boolean)
+    : [];
 
   return (
     <div className="page-wrapper">
@@ -113,7 +117,7 @@ export default function SingleDiveSitePage() {
                     Max depth: {diveSite.maxDepth} metri
                   </p>
                   <p className="text-xs sm:text-sm text-ink/75 leading-relaxed">
-                    Possibile notturna: {diveSite.isNightDive}
+                    Possibile notturna: {isNightDiveLabel}
                   </p>
                   {diveSite?.marineLife.length > 0 ? (
                     <div>
@@ -124,7 +128,7 @@ export default function SingleDiveSitePage() {
                         className=" flex flex-wrap gap-y-2 gap-x-10 pt-1
                   px-3 "
                       >
-                        {diveSite.marineLife.map((species, index) => (
+                        {marineLifeList.map((species, index) => (
                           <li className="tag-chip p-1.5" key={index}>
                             {species}
                           </li>

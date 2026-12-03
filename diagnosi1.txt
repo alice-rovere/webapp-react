@@ -23,7 +23,7 @@ Lettura multipla di VITE_API_URL: importata separatamente in diveSiteApi.js e Di
 
 
 Altri Dettagli (Accessibilità, HTML, Pulizia)
-HTML / Lingua: index.html ha <html lang="en"> e <title>webapp-react</title> nonostante l'app sia interamente in italiano.
+
 
 Accessibilità Modale: Modal.jsx manca di role="dialog", aria-modal="true", chiusura con tasto Escape e click sul backdrop.
 

@@ -14,22 +14,30 @@ export default function DiveSitesPage() {
   const [error, setError] = useState("");
   const [hasMore, setHasMore] = useState(true);
 
-  /* useEffect accetta come valori ritornati solo undefined o una funzione di pulizia (cleanup), NON accetta promise come return.per questo non possiamo inserire una funzione asincrona direttamente, ma bisogna wrapparla  */
+  /*Inserito funzione di pulizia */
   useEffect(() => {
+    let isActive = true;
+
     async function fetchInitialData() {
       try {
         setIsLoading(true);
         setError("");
         const data = await getDiveSites(0, 10);
-        setDiveSites(data.slice(0, 9));
-        setHasMore(data.length > 9); // avendo inserito il limit 10 nella chiamata, se torna numero inferiore a 9 ,non ci sono altre rows da richiedere, se torna numero uguale o superiore a 9, ce ne saranno altre.
+        if (isActive) {
+          setDiveSites(data.slice(0, 9));
+          setHasMore(data.length > 9);
+        } // avendo inserito il limit 10 nella chiamata, se torna numero inferiore a 9 ,non ci sono altre rows da richiedere, se torna numero uguale o superiore a 9, ce ne saranno altre.
       } catch (err) {
-        setError(err.message);
+        if (isActive) setError(err.message);
       } finally {
-        setIsLoading(false);
+        if (isActive) setIsLoading(false);
       }
     }
     fetchInitialData();
+
+    return () => {
+      isActive = false;
+    };
   }, []);
 
   // funzione collegata al click del bottone

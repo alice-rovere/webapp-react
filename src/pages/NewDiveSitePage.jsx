@@ -1,5 +1,4 @@
 import GlassyCard from "../components/ui/GlassyCard";
-
 import DiveSiteForm from "../components/features/dive-sites/DiveSiteForm";
 
 export default function NewDiveSitePage() {

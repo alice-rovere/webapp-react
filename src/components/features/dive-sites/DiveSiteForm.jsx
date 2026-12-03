@@ -39,19 +39,27 @@ export default function DiveSiteForm({ updateId }) {
   const navigate = useNavigate();
 
   //inizialmente avevo creato due useEffect separati, ma sovrascrivevano gli stessi setter di error e loader, e partendo in sequenza(sono asincroni e non bloccanti) ci potevano essere conflitti. ora se una chiamata fallisce, entra nel catch e esce dalla funzione
+  // se il componente viene smontato (o cambiano le deps) prima della fine della fetch, il cleanup imposta isActive = false ed evita di aggiornare stati di un componente ormai chiuso.
   useEffect(() => {
+    let isActive = true;
     async function fetchFormData() {
       try {
         setIsLoading(true);
         setLoadError("");
         // fetch e set delle categorie
         const catData = await getCategories();
+        if (!isActive) return;
+
         setCategory(catData);
         // fetch e set dei livelli di brevetto
         const certData = await getCertificationLevels();
+        if (!isActive) return;
+
         setCertLevel(certData);
         if (updateId) {
           const siteData = await getDiveSiteById(updateId);
+          if (!isActive) return;
+
           setFields({
             name: siteData.name,
             location: siteData.location,
@@ -65,12 +73,16 @@ export default function DiveSiteForm({ updateId }) {
           });
         }
       } catch (err) {
-        setLoadError(err.message);
+        if (isActive) setLoadError(err.message);
       } finally {
-        setIsLoading(false);
+        if (isActive) setIsLoading(false);
       }
     }
     fetchFormData();
+
+    return () => {
+      isActive = false;
+    };
   }, [updateId]);
 
   function handleChange(e) {
