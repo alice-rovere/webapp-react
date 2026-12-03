@@ -14,6 +14,10 @@ html {
     @apply w-full pb-8 space-y-8;
   }
   /* Stili centralizzati per le form*/
+
+  .form-wrapper {
+    @apply w-full py-8 flex items-center justify-center;
+  }
   .form-field {
     @apply space-y-1.5;
   }

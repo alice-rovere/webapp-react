@@ -12,3 +12,7 @@ Routing (App.jsx): tutte le rotte sono wrappate in AppLayout.jsx:
 
 - → NotFound.jsx
   Servizi API (diveSiteApi.js): wrapper request() su fetch con gestione degli errori HTTP e supporto 204 No Content.
+  2. Models nel DB
+     Category: id, name, diveSites(Na1), description(?), iconUrl(?).
+     CertificationLevel: id, name, maxDepth, diveSites(Na1).
+     DiveSite: id, name, locarion, maxDepth, description(?), isNIghtDive, mapUrl(?), marineLife(?), categoryId (1aN), cerrtificationLevelId(1aN), createdAt, updatedAt.

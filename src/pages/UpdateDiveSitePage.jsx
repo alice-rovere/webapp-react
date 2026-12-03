@@ -7,7 +7,7 @@ export default function UpdateDiveSitePage() {
   const { id } = useParams();
   return (
     <div className="page-wrapper">
-      <section className="w-full py-8 flex items-center justify-center">
+      <section className="form-wrapper">
         <GlassyCard
           title={`Modifica le info sul sito di immersione numero ${id}`}
           description="Compila i campi per la modifica del sito"

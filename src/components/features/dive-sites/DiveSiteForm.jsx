@@ -117,121 +117,129 @@ export default function DiveSiteForm({ updateId }) {
           linkText="Torna ai siti"
         />
       )}
-      {!isLoading && !loadError && category.length > 0 && certLevel.length > 0 && (
-        <form onSubmit={handleSubmit} className="mt-4 space-y-4 text-left">
-          {/**il dev tool dava warning senza attributo autoComplete  https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autoComplete#values*/}
-
-          <InputField
-            fieldName="name"
-            fields={fields}
-            handleChange={handleChange}
-            required
-          >
-            Nome del sito
-          </InputField>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <InputField
-              fieldName="location"
-              fields={fields}
-              handleChange={handleChange}
-              required
-            >
-              Luogo del sito
-            </InputField>
+      {!isLoading &&
+        !loadError &&
+        category.length > 0 &&
+        certLevel.length > 0 && (
+          <form onSubmit={handleSubmit} className="mt-4 space-y-4 text-left">
+            {/**il dev tool dava warning senza attributo autoComplete  https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autoComplete#values*/}
 
             <InputField
-              fieldName="maxDepth"
+              fieldName="name"
               fields={fields}
               handleChange={handleChange}
-              type="number"
-              min="0"
+              required
             >
-              Massima profondità
+              Nome del sito
             </InputField>
-          </div>
-          <TextAreaField
-            fieldName="description"
-            fields={fields}
-            handleChange={handleChange}
-            placeholder="Questa immersione offre spettacolare vista su..."
-            required
-          >
-            Descrizione del sito
-          </TextAreaField>
 
-          <CheckedInputField
-            fieldName="isNightDive"
-            fields={fields}
-            handleChange={handleChange}
-          >
-            Si possono fare notturne qui?
-          </CheckedInputField>
-
-          <InputField
-            fieldName="mapUrl"
-            fields={fields}
-            handleChange={handleChange}
-            type="url"
-          >
-            Mappa del sito, inserisci URL della mappa
-          </InputField>
-
-          <InputField
-            fieldName="marineLife"
-            fields={fields}
-            handleChange={handleChange}
-            placeholder="Cernie, pesci pappagallo, astrospartus,.."
-          >
-            Possibili specie marine avvistabili qui
-          </InputField>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <SelectField
-              fieldName="categoryId"
-              fields={fields}
-              handleChange={handleChange}
-              statoDaMappare={category}
-              required
-            >
-              Scegli la categoria
-            </SelectField>
-
-            <SelectField
-              fieldName="certificationLevelId"
-              fields={fields}
-              handleChange={handleChange}
-              statoDaMappare={certLevel}
-              required
-            >
-              Scegli il brevetto minimo
-            </SelectField>
-          </div>
-          {submitError && (
-            <div
-              role="alert"
-              className="flex items-center justify-between gap-3 rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-xs sm:text-sm text-ink"
-            >
-              <span>{submitError}</span>
-              <button
-                type="button"
-                onClick={() => setSubmitError("")}
-                className="btn-inline text-accent"
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <InputField
+                fieldName="location"
+                fields={fields}
+                handleChange={handleChange}
+                required
               >
-                Chiudi
+                Luogo del sito
+              </InputField>
+
+              <InputField
+                fieldName="maxDepth"
+                fields={fields}
+                handleChange={handleChange}
+                type="number"
+                min="0"
+                required
+              >
+                Massima profondità
+              </InputField>
+            </div>
+            <TextAreaField
+              fieldName="description"
+              fields={fields}
+              handleChange={handleChange}
+              placeholder="Questa immersione offre spettacolare vista su..."
+            >
+              Descrizione del sito
+            </TextAreaField>
+
+            <CheckedInputField
+              fieldName="isNightDive"
+              fields={fields}
+              handleChange={handleChange}
+              required
+            >
+              Si possono fare notturne qui?
+            </CheckedInputField>
+
+            <InputField
+              fieldName="mapUrl"
+              fields={fields}
+              handleChange={handleChange}
+              type="url"
+            >
+              Mappa del sito, inserisci URL della mappa
+            </InputField>
+
+            <InputField
+              fieldName="marineLife"
+              fields={fields}
+              handleChange={handleChange}
+              placeholder="Cernie, pesci pappagallo, astrospartus,.."
+            >
+              Possibili specie marine avvistabili qui
+            </InputField>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <SelectField
+                fieldName="categoryId"
+                fields={fields}
+                handleChange={handleChange}
+                statoDaMappare={category}
+                required
+              >
+                Scegli la categoria
+              </SelectField>
+
+              <SelectField
+                fieldName="certificationLevelId"
+                fields={fields}
+                handleChange={handleChange}
+                statoDaMappare={certLevel}
+                required
+              >
+                Scegli il brevetto minimo
+              </SelectField>
+            </div>
+            {submitError && (
+              <div
+                role="alert"
+                className="flex items-center justify-between gap-3 rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-xs sm:text-sm text-ink"
+              >
+                <span>{submitError}</span>
+                <button
+                  type="button"
+                  onClick={() => setSubmitError("")}
+                  className="btn-inline text-accent"
+                >
+                  Chiudi
+                </button>
+              </div>
+            )}
+            <div className="text-center mt-2.5">
+              <button
+                className="btn-solid"
+                type="submit"
+                disabled={isSubmitting}
+              >
+                {isSubmitting
+                  ? "Salvataggio..."
+                  : updateId
+                    ? "Salva modifiche"
+                    : "Invia i dati"}
               </button>
             </div>
-          )}
-          <div className="text-center mt-2.5">
-            <button className="btn-solid" type="submit" disabled={isSubmitting}>
-              {isSubmitting
-                ? "Salvataggio..."
-                : updateId
-                  ? "Salva modifiche"
-                  : "Invia i dati"}
-            </button>
-          </div>
-        </form>
-      )}
+          </form>
+        )}
     </>
   );
 }

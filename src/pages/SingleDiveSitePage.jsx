@@ -79,7 +79,7 @@ export default function SingleDiveSitePage() {
       )}
       {!isLoading && !error && diveSite && (
         <section className="app-container py-3 ">
-          <div className="flex justify-evenly mt-6 ">
+          <div className="flex justify-between mt-6 items-center mb-3">
             <LinkButton
               className="btn-inline"
               text="Modifica questo sito"
@@ -88,49 +88,54 @@ export default function SingleDiveSitePage() {
 
             <DeleteDiveSite id={id} />
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 ">
+          <div className="grid grid-cols-1 gap-4">
             <InfoCard
-              label={diveSite.category?.name ?? "Senza categoria"}
-              title={diveSite.name}
-              description={diveSite.location}
-            >
-              {diveSite.mapUrl && (
-                <img
-                  src={diveSite.mapUrl}
-                  alt="Immagine della mappa dell'immersione"
-                />
-              )}
-            </InfoCard>
-            <InfoCard
-              label="Info"
+              label={diveSite.category.name}
               title="Cosa potrai aspettarti da questa immersione:"
               description={diveSite.description}
             >
-              <p className="text-xs sm:text-sm text-ink/75 leading-relaxed">
-                Max depth: {diveSite.maxDepth} metri
-              </p>
-              <p className="text-xs sm:text-sm text-ink/75 leading-relaxed">
-                Possibile notturna: {diveSite.isNightDive}
-              </p>
-              {diveSite?.marineLife.length > 0 ? (
-                <div>
-                  <h4 className="text-base font-bold text-ink">
-                    Quali specie marine si possono incontrare:
-                  </h4>
-                  <ul
-                    className=" flex flex-wrap gap-y-2 gap-x-10 pt-1
+              <div
+                className={
+                  diveSite.mapUrl
+                    ? "grid grid-cols-1 md:grid-cols-2 gap-6 items-start pt-2"
+                    : "pt-2"
+                }
+              >
+                {diveSite.mapUrl && (
+                  <img
+                    src={diveSite.mapUrl}
+                    alt="Immagine della mappa dell'immersione"
+                    className="w-full max-h-80 object-contain rounded-xl"
+                  />
+                )}
+                <div className="space-y-3">
+                  <p className="text-xs sm:text-sm text-ink/75 leading-relaxed">
+                    Max depth: {diveSite.maxDepth} metri
+                  </p>
+                  <p className="text-xs sm:text-sm text-ink/75 leading-relaxed">
+                    Possibile notturna: {diveSite.isNightDive}
+                  </p>
+                  {diveSite?.marineLife.length > 0 ? (
+                    <div>
+                      <h4 className="text-base font-bold text-ink">
+                        Quali specie marine si possono incontrare:
+                      </h4>
+                      <ul
+                        className=" flex flex-wrap gap-y-2 gap-x-10 pt-1
                   px-3 "
-                  >
-                    {diveSite.marineLife.map((species, index) => (
-                      <li className="tag-chip p-1.5" key={index}>
-                        {species}
-                      </li>
-                    ))}
-                  </ul>
+                      >
+                        {diveSite.marineLife.map((species, index) => (
+                          <li className="tag-chip p-1.5" key={index}>
+                            {species}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : (
+                    <p>Nessuna specie segnalata.</p>
+                  )}
                 </div>
-              ) : (
-                <p>Nessuna specie segnalata.</p>
-              )}
+              </div>
             </InfoCard>
           </div>
         </section>

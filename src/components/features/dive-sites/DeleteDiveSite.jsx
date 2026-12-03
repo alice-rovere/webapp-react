@@ -11,8 +11,7 @@ export default function DeleteDiveSite({ id }) {
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
-  function handleDelete(e) {
-    e.preventDefault();
+  function handleDelete() {
     setError("");
 
     setModal(true);
@@ -32,11 +31,9 @@ export default function DeleteDiveSite({ id }) {
 
   return (
     <>
-      <form onSubmit={handleDelete}>
-        <button type="submit" className="btn-inline">
-          Elimina questo sito
-        </button>
-      </form>
+      <button type="button" onClick={handleDelete} className="btn-inline">
+        Elimina questo sito
+      </button>
 
       {modal && (
         <Modal>

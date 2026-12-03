@@ -1,8 +1,3 @@
-Problemi di logica, stato e UX
-Nessuna validazione sul form e gestione errori bloccante — DiveSiteForm.jsx
-I campi obbligatori (name, location, description, categoryId, certificationLevelId) non hanno required né validazione client.
-DA CONTROLLARE NEL BE QUALI SONO I CAMPI OBBLIGATORI
-
 File Inutilizzati e Architettura
 
 AppMobileNav.jsx	Componente morto/stub: contiene solo <div>AppMobileNav</div> e non è importato da nessuna parte (il menu mobile è già in AppHeader).	Eliminare il file oppure implementarlo se previsto.
@@ -26,18 +21,11 @@ Lettura multipla di VITE_API_URL: importata separatamente in diveSiteApi.js e Di
 
 
 
-Classi bottoni ripetitive in CSS: in index.css, .btn-solid, .btn-danger e .btn-secondary duplicano tutte le stesse utility base (dimensioni, padding, rounded-xl, cursor-pointer, disabled:*).
-
-
-Wrapper identico per Create/Update: NewDiveSitePage.jsx e UpdateDiveSitePage.jsx ripetono la stessa struttura (page-wrapper → section → GlassyCard → DiveSiteForm).
 
 
 Altri Dettagli (Accessibilità, HTML, Pulizia)
 HTML / Lingua: index.html ha <html lang="en"> e <title>webapp-react</title> nonostante l'app sia interamente in italiano.
 
 Accessibilità Modale: Modal.jsx manca di role="dialog", aria-modal="true", chiusura con tasto Escape e click sul backdrop.
-
-Form superfluo per un bottone modale: DeleteDiveSite.jsx usa un <form onSubmit> solo per aprire un modale di conferma; un <button type="button" onClick> è semanticamente più corretto.
-
 
 Aggiungere un feedback visivo dopo creazione/modifica/eliminazione
