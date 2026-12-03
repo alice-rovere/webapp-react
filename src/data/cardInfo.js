@@ -7,44 +7,70 @@ export const highlights = [
   },
   {
     label: "Sicurezza",
-
     title: "Livelli di Brevetto",
     description:
-      "Verifica subito se il sito è adatto a Open Water, Advanced o Deep.",
+      "Verifica subito profondità massima, possibilità di notturna e brevetto consigliato.",
   },
   {
-    label: "Database",
-
-    title: "Catalogo Aggiornato",
+    label: "Mappa Briefing",
+    title: "Orientamento Sott'Acqua",
     description:
-      "Consulta le profondità massime o aggiungi nuovi punti al database.",
+      "Consulta gli schemi di immersione e le specie marine prima di entrare in acqua.",
   },
 ];
 
 export const features = [
   {
+    label: "Perché DeepSheep",
+    title: "Fuori dal gregge",
+    description:
+      "La pecora è il mio animale guida fin da bambina: metterle una maschera da sub nasce per unire curiosità, preparazione e un pizzico di leggerezza.",
+  },
+  {
     label: "Architettura",
     title: "Catalogo Relazionale",
     description:
-      "Ogni sito di immersione è collegato a una categoria di fondale e al livello di brevetto richiesto.",
+      "Ogni sito di immersione è collegato a una categoria di fondale, al brevetto richiesto e alla lavagnetta schematica del briefing.",
   },
   {
-    label: "Esperienza d'uso",
-    title: "Approccio Mobile-First",
+    label: "Design & UI",
+    title: "Mobile-First & Custom SVG",
     description:
-      "Progettata per essere consultata rapidamente anche da smartphone prima di un'uscita in mare.",
+      "Interfaccia pensata per lo smartphone prima di un'uscita in mare, con mascotte e icone vettoriali disegnate su misura in Inkscape.",
+  },
+];
+
+export const roadmap = [
+  {
+    label: "Step 1 • Auth0 & Ruoli",
+    title: "Subacquei e Dive Center",
+    description:
+      "Accesso con Auth0: tutti i sub potranno lasciare valutazioni a stelline (1–5 ⭐), mentre solo i Dive Center verificati gestiranno le schede tecniche.",
   },
   {
-    label: "Design",
-    title: "Grafica & Micro-interazioni",
+    label: "Step 2 • Network",
+    title: "Database Dive Center",
     description:
-      "Icone vettoriali create su misura con Inkscape e animazioni leggere in puro CSS.",
+      "Collegamento tra i punti d'immersione e i centri sub della zona, con link diretto ai loro siti e contatti per organizzare le uscite.",
+  },
+  {
+    label: "Step 3 • Esplorazione",
+    title: "Mappa Interattiva & Filtri",
+    description:
+      "Affiancare alla mappa da briefing una cartina geografica zoomabile sincronizzata con i filtri per località, brevetto, notturna e foto dei fondali.",
+  },
+  {
+    label: "Step 4 • Didattica & Mare",
+    title: "Equivalenze Brevetti & API",
+    description:
+      "Tabella di conversione PADI / SSI / CMAS / FIPSAS, schede biologiche dei pesci (iNaturalist API) e condizioni meteomarine in tempo reale.",
   },
 ];
 
 export const techStack = [
-  "React & React Router",
+  "React 19 & React Router",
   "Tailwind CSS v4",
   "REST API & CRUD Backend",
-  "Inkscape SVG Icons",
+  "Inkscape Custom SVG",
+  "Pure CSS Animations",
 ];

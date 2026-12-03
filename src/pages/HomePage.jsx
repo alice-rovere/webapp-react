@@ -1,9 +1,42 @@
+import { useState, useEffect } from "react";
+import { Link } from "react-router";
 import GlassyCard from "../components/ui/GlassyCard";
 import HeroSection from "../components/ui/HeroSection";
 import { highlights } from "../data/cardInfo";
 import InfoCard from "../components/ui/InfoCard";
 import CtaBanner from "../components/ui/CtaBanner";
+import BubbleLoader from "../components/ui/BubbleLoader";
+import DiveSiteCard from "../components/features/dive-sites/DiveSiteCard"; // controlla il path esatto
+import { getDiveSites } from "../services/diveSiteApi";
+
 export default function HomePage() {
+  const [recentSites, setRecentSites] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    let isActive = true;
+
+    async function fetchRecentSites() {
+      try {
+        setIsLoading(true);
+        const data = await getDiveSites(0, 3);
+        if (isActive) {
+          setRecentSites(data);
+        }
+      } catch {
+        if (isActive) setRecentSites([]);
+      } finally {
+        if (isActive) setIsLoading(false);
+      }
+    }
+
+    fetchRecentSites();
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
+
   return (
     <div className="page-wrapper">
       <HeroSection
@@ -12,15 +45,14 @@ export default function HomePage() {
         waveVariant="home"
       >
         <GlassyCard
-          badge="Guida ai Siti di Immersione"
+          badge="DeepSheep • Guida ai Siti di Immersione"
           title="Pianifica la tua prossima immersione"
-          description="Un archivio chiaro e immediato per consultare i siti subacquei,
-            controllare la profondità massima e verificare il brevetto
-            richiesto."
-        ></GlassyCard>
+          description="Un archivio chiaro e immediato per consultare i siti subacquei, controllare la profondità massima e verificare il brevetto richiesto."
+        />
       </HeroSection>
 
-      <div className="app-container space-y-8">
+      <div className="app-container space-y-10">
+        {/* Pilastri principali */}
         <section className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
           {highlights.map((item) => (
             <InfoCard
@@ -32,11 +64,43 @@ export default function HomePage() {
           ))}
         </section>
 
+        {/* Anteprima dinamica dal DB con DiveSiteCard */}
+        {isLoading && <BubbleLoader label="Esplorazione fondali..." />}
+
+        {!isLoading && recentSites.length > 0 && (
+          <section className="space-y-4">
+            <div className="flex items-center justify-between px-1">
+              <h2 className="text-lg sm:text-xl font-bold text-ink">
+                In evidenza nel catalogo
+              </h2>
+              <Link
+                to="/dive-sites"
+                className="text-xs sm:text-sm font-semibold text-primary hover:underline"
+              >
+                Vedi tutti →
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+              {recentSites.map((site) => (
+                <DiveSiteCard
+                  key={site.id}
+                  id={site.id}
+                  name={site.name}
+                  location={site.location}
+                  category={site.category?.name}
+                  icon={site.category?.iconUrl}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+
         <CtaBanner
-          title="Pronto a scoprire i fondali?"
-          subtitle="Filtra per categoria o livello di brevetto."
-          linkTo="/dive-sites"
-          linkText="Vai al catalogo completo"
+          title="Sei un Dive Center?"
+          subtitle="Scopri come funziona il progetto e come collaborare per arricchire il catalogo."
+          linkTo="/about"
+          linkText="Scopri come collaborare"
         />
       </div>
     </div>
