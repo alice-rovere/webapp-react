@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import SheepBubbles from "./SheepBubbles";
 
 const WAVE_CLIPS = {
   soft: "M0,0 L0,0.895 C0.292,0.994 0.708,0.994 1,0.895 L1,0 Z", // Curva singola ampia e minimalista
@@ -29,11 +30,13 @@ export default function NiceWave({ variant = "soft", children }) {
       <Link
         to="/"
         aria-label="Torna alla Home"
-        className="absolute -bottom-1 left-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-header/95 border border-ink/10 shadow-sm transition-opacity hover:opacity-80 md:hidden"
+        c
+        className="group absolute -bottom left-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-header/95 border border-ink/10 shadow-sm transition-transform active:scale-95 md:hidden"
       >
+        <SheepBubbles count={3} className="absolute -top-7 inset-x-0 h-12" />
         <img
           src="/icons/logo.svg"
-          alt="Logo"
+          alt="DeepSheep Logo"
           className="h-6 w-6 object-contain"
         />
       </Link>

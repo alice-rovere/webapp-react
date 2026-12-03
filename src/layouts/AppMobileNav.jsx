@@ -1,5 +1,6 @@
 import { Link, NavLink } from "react-router";
 import { NAV_LINKS } from "../data/navLinks";
+import SheepBubbles from "../components/ui/SheepBubbles";
 
 export default function AppMobileNav() {
   return (
@@ -7,15 +8,24 @@ export default function AppMobileNav() {
     <header className="md:sticky md:top-0 md:z-20 md:shrink-0 md:bg-header md:border-b md:border-ink/10">
       <div className="app-container md:h-18 md:flex md:items-center md:justify-between md:gap-4">
         {/* Logo desktop/tablet */}
+
         <Link
           to="/"
-          className="hidden md:flex items-center shrink-0 transition-opacity hover:opacity-80"
+          className="relative group hidden md:flex items-center gap-2.5 shrink-0 transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg px-1"
         >
+          <SheepBubbles
+            hoverOnly
+            count={3}
+            className="absolute -top-3 left-0 w-12 h-12"
+          />
           <img
             src="/icons/logo.svg"
-            alt="Logo"
+            alt="DeepSheep Logo"
             className="block h-10 w-auto object-contain"
           />
+          <span className="font-bold text-primary text-lg tracking-tight">
+            DeepSheep
+          </span>
         </Link>
 
         {/* Navigazione: bottom bar fissa su mobile, inline nell'header su md+ 
