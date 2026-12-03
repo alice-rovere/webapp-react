@@ -5,7 +5,8 @@ const CARD_SIZES = {
     description: "text-xs sm:text-base",
   },
   sm: {
-    wrapper: "max-w-xs sm:max-w-md px-4 py-3 sm:px-6 sm:py-4 space-y-1 sm:space-y-1.5",
+    wrapper:
+      "max-w-xs sm:max-w-md px-4 py-3 sm:px-6 sm:py-4 space-y-1 sm:space-y-1.5",
     title: "text-lg sm:text-2xl",
     description: "text-xs sm:text-sm",
   },

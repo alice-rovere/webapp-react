@@ -18,35 +18,30 @@ export default function AppHeader() {
         </Link>
         <nav>
           <ul className="flex items-center gap-6">
-            {/* 2. Navigazione centrale, dinamica */}
+            {/* 2. Navigazione  dinamica */}
             {NAV_LINKS.map((link) => (
               <li key={link.id}>
                 <NavLink
                   to={link.path}
                   aria-label={link.label}
                   className={({ isActive }) =>
-                    `flex flex-col items-center justify-center gap-0.5 text-sm text-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:text-ink ${
-                      isActive
-                        ? "font-bold text-primary decoration-2"
-                        : "font-medium text-ink/60 hover:text-ink"
+                    `relative group flex items-center justify-center p-1.5 rounded-md transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                      isActive ? "opacity-100" : "opacity-55 hover:opacity-100"
                     }`
                   }
                 >
+                  <img
+                    src={link.icon}
+                    alt=""
+                    aria-hidden="true"
+                    className="block h-8 w-8 object-contain"
+                  />
                   <span
                     aria-hidden="true"
-                    className="block md:hidden lg:block h-8 w-8 bg-current"
-                    style={{
-                      maskImage: `url(${link.icon})`,
-                      WebkitMaskImage: `url(${link.icon})`,
-                      maskRepeat: "no-repeat",
-                      WebkitMaskRepeat: "no-repeat",
-                      maskPosition: "center",
-                      WebkitMaskPosition: "center",
-                      maskSize: "contain",
-                      WebkitMaskSize: "contain",
-                    }}
-                  />
-                  <span className="hidden md:inline">{link.label}</span>
+                    className="pointer-events-none absolute top-full mt-1 whitespace-nowrap rounded-md bg-ink px-2 py-0.5 text-xs font-medium text-surface opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+                  >
+                    {link.label}
+                  </span>
                 </NavLink>
               </li>
             ))}

@@ -8,4 +8,10 @@ export const NAV_LINKS = [
     path: "/dive-sites",
     icon: "/icons/fish.svg",
   },
+  {
+    id: "settings",
+    label: "Account",
+    path: "/settings",
+    icon: "/icons/timone.svg",
+  },
 ];

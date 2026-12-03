@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+
 const WAVE_CLIPS = {
   soft: "M0,0 L0,0.895 C0.292,0.994 0.708,0.994 1,0.895 L1,0 Z", // Curva singola ampia e minimalista
   double:
@@ -22,6 +24,19 @@ export default function NiceWave({ variant = "soft", children }) {
       </svg>
 
       <div style={{ clipPath: `url(#${clipId})` }}>{children}</div>
+
+      {/* Tondino logo agganciato sotto l'onda solo su mobile */}
+      <Link
+        to="/"
+        aria-label="Torna alla Home"
+        className="absolute -bottom-1 left-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-header/95 border border-ink/10 shadow-sm transition-opacity hover:opacity-80 md:hidden"
+      >
+        <img
+          src="/icons/logo.svg"
+          alt="Logo"
+          className="h-6 w-6 object-contain"
+        />
+      </Link>
     </div>
   );
 }

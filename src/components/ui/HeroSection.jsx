@@ -1,7 +1,7 @@
 import NiceWave from "./NiceWave";
 
 const HERO_SIZES = {
-  lg: "h-100 sm:h-115 items-start pt-8",
+  lg: "h-80 sm:h-115 items-start pt-8",
   sm: "h-48 sm:h-56 items-center",
 };
 

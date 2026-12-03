@@ -1,10 +1,9 @@
 File Inutilizzati e Architettura
 
-AppMobileNav.jsx	Componente morto/stub: contiene solo <div>AppMobileNav</div> e non è importato da nessuna parte (il menu mobile è già in AppHeader).	Eliminare il file oppure implementarlo se previsto.
-LO DEVO IMPLEMENTARE
-
 Asset inutilizzati in public/	public/images/background.svg, public/images/hero-dive2.jpg, public/icons/timone.svg, public/icons.svg non sono referenziati nel codice.	Rimuovere gli asset non usati per tenere pulito il bundle statico.
 console.log lasciati in SingleDiveSitePage.jsx e DiveSiteForm.jsx.
+
+Eliminare appHeader 
 A FINE IMPLEMENTAZIONE SONO DA CANCELLARE
 
 Duplicazioni
