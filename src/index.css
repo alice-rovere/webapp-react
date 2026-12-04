@@ -38,6 +38,14 @@ html {
     @apply text-xs sm:text-sm font-medium text-ink cursor-pointer select-none;
   }
 
+  .form-upload {
+    @apply block w-full rounded-xl border border-ink/15 bg-surface/80 text-sm text-ink shadow-xs
+    file:mr-4 file:rounded-l-xl file:border-0 file:bg-primary
+    file:px-4 file:py-2.5 file:font-semibold file:text-white
+    hover:file:opacity-95
+    focus:outline-none focus:ring-2 focus:ring-primary/25;
+  }
+
   /* Stili centralizzati per card, tag ed etichette */
   /*stile base glassy*/
   .glass-panel {

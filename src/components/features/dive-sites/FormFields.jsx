@@ -74,6 +74,29 @@ export function CheckedInputField({
     </div>
   );
 }
+export function FileUploadField({
+  fieldName,
+  handleChange,
+  children,
+  ...rest
+}) {
+  return (
+    <div className="flex items-center gap-2.5 pt-1">
+      <label htmlFor={`site-${fieldName}`} className="form-label">
+        {children}
+      </label>
+      <input
+        name={fieldName}
+        onChange={handleChange}
+        type="file"
+        id={`site-${fieldName}`}
+        accept="image/*"
+        className="form-upload"
+        {...rest}
+      />
+    </div>
+  );
+}
 
 export function SelectField({
   fieldName,

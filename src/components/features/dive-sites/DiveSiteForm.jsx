@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import BubbleLoader from "../../ui/BubbleLoader";
 import {
   CheckedInputField,
+  FileUploadField,
   InputField,
   SelectField,
   TextAreaField,
@@ -86,10 +87,12 @@ export default function DiveSiteForm({ updateId }) {
   }, [updateId]);
 
   function handleChange(e) {
-    const { name, value, type, checked } = e.target;
+    const { name, value, type, checked, files } = e.target;
     let newValue = value;
     if (type === "checkbox") {
       newValue = checked;
+    } else if (type === "file") {
+      newValue = files[0];
     } else if (
       type === "number" ||
       name === "categoryId" ||
@@ -184,14 +187,12 @@ export default function DiveSiteForm({ updateId }) {
               Si possono fare notturne qui?
             </CheckedInputField>
 
-            <InputField
-              fieldName="mapUrl"
-              fields={fields}
-              handleChange={handleChange}
-              type="url"
-            >
-              Mappa del sito, inserisci URL della mappa
-            </InputField>
+            <FileUploadField fieldName="mapUrl" handleChange={handleChange}>
+              Mappa del sito
+            </FileUploadField>
+            {typeof fields.mapUrl === "string" && fields.mapUrl && (
+              <img src={fields.mapUrl} alt="Mappa del sito" />
+            )}
 
             <InputField
               fieldName="marineLife"

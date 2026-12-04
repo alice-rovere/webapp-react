@@ -3,8 +3,6 @@
 **DeepSheep** è una Single Page Application (SPA) sviluppata come progetto finale per il corso di **AI Web Development**.  
 Permette a subacquei e appassionati di esplorare, consultare e gestire un catalogo relazionale di siti di immersione.
 
-> _Il nome e il logo (una pecora con maschera da sub) nascono da una passione personale: l'idea è portare curiosità, preparazione e un pizzico di leggerezza nell'esplorazione dei fondali._
-
 ---
 
 ## 🛠️ Stack Tecnologico
@@ -44,7 +42,7 @@ Permette a subacquei e appassionati di esplorare, consultare e gestire un catalo
 ### 4. Equivalenze Brevetti & Galleria Foto
 
 - Tabella comparativa tra le principali didattiche subacquee (**PADI, SSI, CMAS, FIPSAS**) legata alle profondità massime.
-- Supporto per 1–2 foto reali del fondale per ogni sito.
+- Supporto per 1 foto reali del fondale per ogni sito.
 
 ### 5. Atlante Marino & Meteo
 

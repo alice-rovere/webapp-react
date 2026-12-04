@@ -6,16 +6,6 @@ console.log lasciati in SingleDiveSitePage.jsx e DiveSiteForm.jsx.
 Eliminare appHeader 
 A FINE IMPLEMENTAZIONE SONO DA CANCELLARE
 
-Duplicazioni
-
-Boilerplate di fetch duplicato: DiveSitesPage.jsx, SingleDiveSitePage.jsx e DiveSiteForm.jsx replicano tutte lo stesso pattern isLoading + error + useEffect + try/catch/finally. Estraibile in un custom hook.
-cleanup (AbortController) negli useEffect In DiveSitesPage, SingleDiveSitePage e DiveSiteForm
-aggiornare anche diveSiteApi.js per:
-
-Accettare options (con signal) nelle funzioni get....
-Lasciar passare AbortError nel catch di request() invece di trasformarlo in "Impossibile contattare il server...".
-DA CREARE
-
 Lettura multipla di VITE_API_URL: importata separatamente in diveSiteApi.js e DiveSiteCard.jsx. Meglio centralizzare un helper getAssetUrl(path) nel servizio o in un modulo di config.
 
 
