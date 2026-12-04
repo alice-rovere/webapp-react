@@ -30,6 +30,8 @@ Permette a subacquei e appassionati di esplorare, consultare e gestire un catalo
 - **Subacquei Registrati:** Possibilità di salvare i siti preferiti e lasciare una **valutazione rapida a stelline (1–5 ⭐)** senza alterare i dati tecnici.
 - **Dive Center Verificati:** Gli unici autorizzati a creare e aggiornare le schede tecniche dei fondali per garantire affidabilità e sicurezza.
 
+Inserimento del context / provider per auth0, tema e preferenze.
+
 ### 2. Database Dive Center & Contatti
 
 - Nuova entità `DiveCenter` collegata ai `DiveSite` (relazione `N:N`) con link al sito ufficiale, contatti e posizione, per sapere subito a quale centro appoggiarsi per organizzare l'uscita.

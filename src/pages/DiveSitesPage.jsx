@@ -10,6 +10,7 @@ import GlassyCard from "../components/ui/GlassyCard";
 
 export default function DiveSitesPage() {
   const [diveSites, setDiveSites] = useState([]);
+  const [total, setTotal] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const [hasMore, setHasMore] = useState(true);
@@ -24,8 +25,9 @@ export default function DiveSitesPage() {
         setError("");
         const data = await getDiveSites(0, 10);
         if (isActive) {
-          setDiveSites(data.slice(0, 9));
-          setHasMore(data.length > 9);
+          setDiveSites(data.diveSites.slice(0, 9));
+          setHasMore(data.diveSites.length > 9);
+          setTotal(data.total);
         } // avendo inserito il limit 10 nella chiamata, se torna numero inferiore a 9 ,non ci sono altre rows da richiedere, se torna numero uguale o superiore a 9, ce ne saranno altre.
       } catch (err) {
         if (isActive) setError(err.message);
@@ -46,8 +48,9 @@ export default function DiveSitesPage() {
       setIsLoading(true);
       setError("");
       const data = await getDiveSites(diveSites.length, 10);
-      setDiveSites((prev) => [...prev, ...data.slice(0, 9)]); //Quando viene passata una funzione callback al setter, React passa automaticamente come argomento il valore più recente e sicuro dello stato precedente, prev o actual, per lavorare con il valore aggiornato all'ultimo render
-      setHasMore(data.length > 9);
+      setDiveSites((prev) => [...prev, ...data.diveSites.slice(0, 9)]); //Quando viene passata una funzione callback al setter, React passa automaticamente come argomento il valore più recente e sicuro dello stato precedente, prev o actual, per lavorare con il valore aggiornato all'ultimo render
+      setHasMore(data.diveSites.length > 9);
+      setTotal(data.total);
     } catch (error) {
       setError(error.message);
     } finally {
@@ -65,8 +68,8 @@ export default function DiveSitesPage() {
       >
         <GlassyCard
           size="sm"
-          title="Siti di Immersione"
-          description={`${diveSites.length} siti disponibili`}
+          title="Esplora il catalogo"
+          description={`${total} siti di immersione disponibili`}
         />
       </HeroSection>
       <div className="flex justify-center mt-6">

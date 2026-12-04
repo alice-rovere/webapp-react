@@ -137,8 +137,6 @@ export default function DiveSiteForm({ updateId }) {
         category.length > 0 &&
         certLevel.length > 0 && (
           <form onSubmit={handleSubmit} className="mt-4 space-y-4 text-left">
-            {/**il dev tool dava warning senza attributo autoComplete  https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autoComplete#values*/}
-
             <InputField
               fieldName="name"
               fields={fields}
@@ -182,7 +180,6 @@ export default function DiveSiteForm({ updateId }) {
               fieldName="isNightDive"
               fields={fields}
               handleChange={handleChange}
-              required
             >
               Si possono fare notturne qui?
             </CheckedInputField>

@@ -12,6 +12,7 @@ import { getDiveSites } from "../services/diveSiteApi";
 export default function HomePage() {
   const [recentSites, setRecentSites] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [total, setTotal] = useState(null);
 
   useEffect(() => {
     let isActive = true;
@@ -21,7 +22,8 @@ export default function HomePage() {
         setIsLoading(true);
         const data = await getDiveSites(0, 3);
         if (isActive) {
-          setRecentSites(data);
+          setRecentSites(data.diveSites);
+          setTotal(data.total);
         }
       } catch {
         if (isActive) setRecentSites([]);
@@ -97,10 +99,10 @@ export default function HomePage() {
         )}
 
         <CtaBanner
-          title="Sei un Dive Center?"
-          subtitle="Scopri come funziona il progetto e come collaborare per arricchire il catalogo."
-          linkTo="/about"
-          linkText="Scopri come collaborare"
+          title="Curioso di vedere i dati in azione?"
+          subtitle={`Esplora i ${total} punti di immersione collegati al backend.`}
+          linkTo="/dive-sites"
+          linkText="Vai ai Siti"
         />
       </div>
     </div>

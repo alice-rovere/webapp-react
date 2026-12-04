@@ -79,10 +79,10 @@ export default function AboutPage() {
         </InfoCard>
 
         <CtaBanner
-          title="Curioso di vedere i dati in azione?"
-          subtitle="Esplora i punti di immersione collegati al backend."
-          linkTo="/dive-sites"
-          linkText="Vai ai Siti"
+          title="Sei un Dive Center?"
+          subtitle="Scopri come funziona il progetto e come collaborare per arricchire il catalogo."
+          linkTo="/about"
+          linkText="Scopri come collaborare"
         />
       </div>
     </div>

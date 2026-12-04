@@ -119,7 +119,7 @@ export default function SingleDiveSitePage() {
                   <p className="text-xs sm:text-sm text-ink/75 leading-relaxed">
                     Possibile notturna: {isNightDiveLabel}
                   </p>
-                  {diveSite?.marineLife.length > 0 ? (
+                  {marineLifeList.length > 0 ? (
                     <div>
                       <h4 className="text-base font-bold text-ink">
                         Quali specie marine si possono incontrare:
