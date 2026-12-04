@@ -100,9 +100,9 @@ export default function DiveSitesPage() {
       )}
       {diveSites.length > 0 && (
         <section className="app-container py-3  ">
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 capitalize">
+          <ul className="flex flex-wrap justify-center capitalize">
             {diveSites.map((site) => (
-              <li key={site.id}>
+              <li key={site.id} className="w-full sm:w-1/2 lg:w-1/3 p-2">
                 <DiveSiteCard
                   name={site.name}
                   location={site.location}
