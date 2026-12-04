@@ -1,4 +1,5 @@
 import DiveSiteCard from "../components/features/dive-sites/DiveSiteCard";
+import CategoryFilter from "../components/features/dive-sites/CategoryFilter";
 import { useState, useEffect } from "react";
 
 import LinkButton from "../components/ui/LinkButton";
@@ -14,6 +15,8 @@ export default function DiveSitesPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const [hasMore, setHasMore] = useState(true);
+  // null = nessun filtro ("Tutte")
+  const [selectedCategoryId, setSelectedCategoryId] = useState(null);
 
   /*Inserito funzione di pulizia */
   useEffect(() => {
@@ -23,7 +26,8 @@ export default function DiveSitesPage() {
       try {
         setIsLoading(true);
         setError("");
-        const data = await getDiveSites(0, 10);
+        setDiveSites([]);
+        const data = await getDiveSites(0, 10, selectedCategoryId);
         if (isActive) {
           setDiveSites(data.diveSites.slice(0, 9));
           setHasMore(data.diveSites.length > 9);
@@ -40,14 +44,14 @@ export default function DiveSitesPage() {
     return () => {
       isActive = false;
     };
-  }, []);
+  }, [selectedCategoryId]);
 
   // funzione collegata al click del bottone
   async function handleLoadMore() {
     try {
       setIsLoading(true);
       setError("");
-      const data = await getDiveSites(diveSites.length, 10);
+      const data = await getDiveSites(diveSites.length, 10, selectedCategoryId);
       setDiveSites((prev) => [...prev, ...data.diveSites.slice(0, 9)]); //Quando viene passata una funzione callback al setter, React passa automaticamente come argomento il valore più recente e sicuro dello stato precedente, prev o actual, per lavorare con il valore aggiornato all'ultimo render
       setHasMore(data.diveSites.length > 9);
       setTotal(data.total);
@@ -72,12 +76,18 @@ export default function DiveSitesPage() {
           description={`${total} siti di immersione disponibili`}
         />
       </HeroSection>
-      <div className="flex justify-center mt-6">
+      <div className="app-container flex flex-wrap items-center gap-3 mt-6">
         <LinkButton
           className="btn-inline"
           text="Crea nuovo sito"
           linkTo="/new-dive-site"
         />
+        <div className="ml-auto">
+          <CategoryFilter
+            selectedId={selectedCategoryId}
+            onChange={setSelectedCategoryId}
+          />
+        </div>
       </div>
       {isLoading && diveSites.length === 0 && (
         <BubbleLoader label="Caricamento siti di immersione..." />
@@ -87,15 +97,23 @@ export default function DiveSitesPage() {
       )}
       {!isLoading && !error && diveSites.length === 0 && (
         <section className="app-container py-6 flex justify-center">
-          <GlassyCard
-            size="sm"
-            title="Nessun sito disponibile"
-            description="Non ci sono ancora siti di immersione nel catalogo."
-          >
-            <div className="pt-2">
-              <LinkButton text="Crea il primo sito" linkTo="/new-dive-site" />
-            </div>
-          </GlassyCard>
+          {selectedCategoryId === null ? (
+            <GlassyCard
+              size="sm"
+              title="Nessun sito disponibile"
+              description="Non ci sono ancora siti di immersione nel catalogo."
+            >
+              <div className="pt-2">
+                <LinkButton text="Crea il primo sito" linkTo="/new-dive-site" />
+              </div>
+            </GlassyCard>
+          ) : (
+            <GlassyCard
+              size="sm"
+              title="Nessun sito in questa categoria"
+              description="Prova a scegliere un'altra categoria."
+            />
+          )}
         </section>
       )}
       {diveSites.length > 0 && (

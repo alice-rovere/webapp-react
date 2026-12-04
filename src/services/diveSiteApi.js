@@ -36,8 +36,13 @@ export function getCertificationLevels() {
   return request("/certificationLevels");
 }
 
-export function getDiveSites(offset = 0, limit = 9) {
-  return request(`/diveSites/?limit=${limit}&offset=${offset}`);
+export function getDiveSites(offset = 0, limit = 9, categoryId) {
+  let url = `/diveSites/?limit=${limit}&offset=${offset}`;
+  // aggiungo il filtro solo se è stato scelto (null/undefined = "Tutte")
+  if (categoryId) {
+    url += `&categoryId=${categoryId}`;
+  }
+  return request(url);
 }
 export function getDiveSiteById(id) {
   return request(`/diveSites/${id}`);
