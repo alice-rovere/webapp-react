@@ -8,6 +8,7 @@ import CtaBanner from "../components/ui/CtaBanner";
 import BubbleLoader from "../components/ui/BubbleLoader";
 import DiveSiteCard from "../components/features/dive-sites/DiveSiteCard"; // controlla il path esatto
 import { getDiveSites } from "../services/diveSiteApi";
+import heroImage from "/images/hero-dive.jpg";
 
 export default function HomePage() {
   const [recentSites, setRecentSites] = useState([]);
@@ -42,7 +43,7 @@ export default function HomePage() {
   return (
     <div className="page-wrapper">
       <HeroSection
-        imgSrc="/images/hero-dive.jpg"
+        imgSrc={heroImage}
         imgAlt="Fondale marino"
         waveVariant="home"
       >

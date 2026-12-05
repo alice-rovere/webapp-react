@@ -1,16 +1,10 @@
 File Inutilizzati e Architettura
 
 Asset inutilizzati in public/	public/images/background.svg, public/images/hero-dive2.jpg, public/icons/timone.svg, public/icons.svg non sono referenziati nel codice.	Rimuovere gli asset non usati per tenere pulito il bundle statico.
-console.log lasciati in SingleDiveSitePage.jsx e DiveSiteForm.jsx.
-
-Eliminare appHeader 
+console.log lasciati in SingleDiveSitePage.jsx e DiveSiteForm.jsx, appHeader 
 A FINE IMPLEMENTAZIONE SONO DA CANCELLARE
 
 Lettura multipla di VITE_API_URL: importata separatamente in diveSiteApi.js e DiveSiteCard.jsx. Meglio centralizzare un helper getAssetUrl(path) nel servizio o in un modulo di config.
-
-
-
-
 
 Altri Dettagli (Accessibilità, HTML, Pulizia)
 

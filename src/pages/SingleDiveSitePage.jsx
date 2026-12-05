@@ -8,6 +8,7 @@ import { getDiveSiteById } from "../services/diveSiteApi";
 import ErrorState from "../components/ui/ErrorState";
 import HeroSection from "../components/ui/HeroSection";
 import GlassyCard from "../components/ui/GlassyCard";
+import heroImage from "/images/hero-dive4.jpg";
 
 export default function SingleDiveSitePage() {
   const { id } = useParams();
@@ -55,7 +56,7 @@ export default function SingleDiveSitePage() {
   return (
     <div className="page-wrapper">
       <HeroSection
-        imgSrc="/images/hero-dive4.jpg"
+        imgSrc={heroImage}
         imgAlt="Pesciolini"
         waveVariant="soft"
         size="sm"

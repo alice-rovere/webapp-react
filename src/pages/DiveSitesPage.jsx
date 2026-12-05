@@ -8,6 +8,7 @@ import { getDiveSites } from "../services/diveSiteApi";
 import ErrorState from "../components/ui/ErrorState";
 import HeroSection from "../components/ui/HeroSection";
 import GlassyCard from "../components/ui/GlassyCard";
+import heroImage from "/images/hero-dive3.jpg";
 
 export default function DiveSitesPage() {
   const [diveSites, setDiveSites] = useState([]);
@@ -65,7 +66,7 @@ export default function DiveSitesPage() {
   return (
     <div className="page-wrapper">
       <HeroSection
-        imgSrc="/images/hero-dive3.jpg"
+        imgSrc={heroImage}
         imgAlt="Banco di barracuda usticesi"
         waveVariant="soft"
         size="sm"
