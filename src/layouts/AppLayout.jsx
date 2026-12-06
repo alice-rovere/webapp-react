@@ -1,6 +1,7 @@
 import { Outlet } from "react-router";
 import AppFooter from "./AppFooter";
 import AppMobileNav from "./AppMobileNav";
+import { ToastContainer, Slide } from "react-toastify";
 
 export default function AppLayout() {
   return (
@@ -11,6 +12,13 @@ export default function AppLayout() {
           <Outlet />
         </div>
       </main>
+      <ToastContainer
+        position="bottom-right"
+        autoClose={2000}
+        hideProgressBar
+        theme="light"
+        transition={Slide}
+      />
       <AppFooter />
     </div>
   );

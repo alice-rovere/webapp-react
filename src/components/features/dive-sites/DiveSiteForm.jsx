@@ -18,6 +18,7 @@ import {
   updateDiveSite,
 } from "../../../services/diveSiteApi";
 import ErrorState from "../../ui/ErrorState";
+import { toast } from "react-toastify";
 //se la prop non viene passata, torna undefined
 export default function DiveSiteForm({ updateId }) {
   const [category, setCategory] = useState([]);
@@ -116,6 +117,11 @@ export default function DiveSiteForm({ updateId }) {
         ? await updateDiveSite(updateId, fields)
         : await createDiveSite(fields);
       navigate(`/dive-sites/${data?.id ?? updateId}`);
+      if (updateId) {
+        toast("Sito di immersione modificato correttamente");
+      } else {
+        toast("Sito di immersione creato correttamente");
+      }
     } catch (err) {
       setSubmitError(err.message);
     } finally {

@@ -4,6 +4,7 @@ import { useNavigate } from "react-router";
 import LinkButton from "../../ui/LinkButton";
 import { deleteDiveSite } from "../../../services/diveSiteApi";
 import Modal from "../../ui/Modal";
+import { toast } from "react-toastify";
 
 export default function DeleteDiveSite({ id }) {
   const [modal, setModal] = useState(false);
@@ -20,8 +21,10 @@ export default function DeleteDiveSite({ id }) {
     setHasConfirmed(true);
     try {
       await deleteDiveSite(id);
+
       setModal(false);
       navigate("/dive-sites");
+      toast("Sito di immersione eliminato correttamente");
     } catch (e) {
       setHasConfirmed(false);
       setModal(false);
