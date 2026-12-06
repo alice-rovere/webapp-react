@@ -30,7 +30,6 @@ export default function NiceWave({ variant = "soft", children }) {
       <Link
         to="/"
         aria-label="Torna alla Home"
-        c
         className="group absolute -bottom left-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-header/95 border border-ink/10 shadow-sm transition-transform active:scale-95 md:hidden"
       >
         <SheepBubbles count={3} className="absolute -top-7 inset-x-0 h-12" />

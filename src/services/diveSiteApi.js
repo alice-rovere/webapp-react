@@ -1,5 +1,5 @@
 const endpoint = import.meta.env.VITE_API_URL;
-
+export { endpoint };
 //creazione dell'helper per non ripetere controlli e risposta nelle chiamate
 async function request(path, options = {}) {
   let response;
@@ -49,18 +49,33 @@ export function getDiveSiteById(id) {
 }
 
 export function createDiveSite(data) {
+  const formData = new FormData();
+  for (const key in data) {
+    if (data[key] !== null) {
+      formData.append(key, data[key]);
+    }
+  }
   return request("/diveSites", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
+    body: formData,
   });
 }
 
 export function updateDiveSite(id, data) {
+  // Creazione del FormData per l'update del dive site
+  const formData = new FormData();
+  // Itero su tutte le chiavi dell'oggetto data
+  for (const key in data) {
+    // Aggiungo solo i campi non nulli al FormData
+    if (data[key] !== null) {
+      // Aggiungo il campo al FormData, sia text che file
+      formData.append(key, data[key]);
+    }
+  }
   return request(`/diveSites/${id}`, {
     method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
+    body: formData,
+    //Headers non serve più perchè fetch imposta automaticamente il Content-Type corretto per FormData
   });
 }
 

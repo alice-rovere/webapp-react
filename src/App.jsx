@@ -8,7 +8,6 @@ import NotFoundPage from "./pages/NotFoundPage";
 import AppLayout from "./layouts/AppLayout";
 import NewDiveSitePage from "./pages/NewDiveSitePage";
 import UpdateDiveSitePage from "./pages/UpdateDiveSitePage";
-import SettingsPage from "./pages/SettingPage";
 
 function App() {
   return (
@@ -24,8 +23,6 @@ function App() {
             path="/update-dive-site/:id"
             element={<UpdateDiveSitePage />}
           />
-          <Route path="/settings" element={<SettingsPage />} />
-
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

@@ -11,6 +11,7 @@ import {
 
 import {
   createDiveSite,
+  endpoint,
   getCategories,
   getCertificationLevels,
   getDiveSiteById,
@@ -188,7 +189,14 @@ export default function DiveSiteForm({ updateId }) {
               Mappa del sito
             </FileUploadField>
             {typeof fields.mapUrl === "string" && fields.mapUrl && (
-              <img src={fields.mapUrl} alt="Mappa del sito" />
+              <img
+                src={
+                  fields.mapUrl.includes("uploads")
+                    ? endpoint + fields.mapUrl
+                    : fields.mapUrl
+                }
+                alt="Mappa del sito"
+              />
             )}
 
             <InputField

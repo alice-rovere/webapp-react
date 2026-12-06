@@ -9,6 +9,7 @@ import ErrorState from "../components/ui/ErrorState";
 import HeroSection from "../components/ui/HeroSection";
 import GlassyCard from "../components/ui/GlassyCard";
 import heroImage from "/images/hero-dive4.jpg";
+import { endpoint } from "../services/diveSiteApi";
 
 export default function SingleDiveSitePage() {
   const { id } = useParams();
@@ -108,7 +109,11 @@ export default function SingleDiveSitePage() {
               >
                 {diveSite.mapUrl && (
                   <img
-                    src={diveSite.mapUrl}
+                    src={
+                      diveSite.mapUrl.includes("uploads")
+                        ? endpoint + diveSite.mapUrl
+                        : diveSite.mapUrl
+                    }
                     alt="Immagine della mappa dell'immersione"
                     className="w-full max-h-80 object-contain rounded-xl"
                   />
