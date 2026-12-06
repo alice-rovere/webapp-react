@@ -12,3 +12,7 @@ Altri Dettagli (Accessibilità, HTML, Pulizia)
 Accessibilità Modale: Modal.jsx manca di role="dialog", aria-modal="true", chiusura con tasto Escape e click sul backdrop.
 
 Aggiungere un feedback visivo dopo creazione/modifica/eliminazione
+
+
+
+Inserire env.example!!

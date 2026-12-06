@@ -5,15 +5,16 @@ Permette a subacquei e appassionati di esplorare, consultare e gestire un catalo
 
 ---
 
-## 🛠️ Stack Tecnologico
+## Stack Tecnologico
 
 - **Frontend:** React 19, React Router, Tailwind CSS v4, Vite
-- **Backend:** REST API (`http://localhost:3000`) con operazioni CRUD complete
-- **Design & Grafica:** Componenti UI modulari, animazioni CSS pure e icone vettoriali personalizzate create con **Inkscape**
+- **Backend:** REST API con operazioni CRUD complete
+- **Design & Grafica:** Componenti UI modulari, animazioni CSS pure e icone vettoriali personalizzate create con **Inkscape**, utilizzo di Toastify per notifiche creazione/modifica/cancellazione sito di immersione
+- **Sicurezza** Auth0
 
 ---
 
-## ✨ Funzionalità Attuali (MVP)
+## Funzionalità Attuali
 
 - **Catalogo Siti di Immersione (`/dive-sites`):** Lista paginata a blocchi di 9 elementi con caricamento progressivo.
 - **Scheda Tecnica Dettagliata (`/dive-sites/:id`):** Profondità massima, possibilità di immersione notturna, specie marine avvistabili, mappa schematica da briefing, categoria e brevetto richiesto.
@@ -22,7 +23,7 @@ Permette a subacquei e appassionati di esplorare, consultare e gestire un catalo
 
 ---
 
-## 🚀 Roadmap & Evoluzioni Future
+## Roadmap & Evoluzioni Future
 
 ### 1. Autenticazione e Gestione Ruoli (Auth0)
 
