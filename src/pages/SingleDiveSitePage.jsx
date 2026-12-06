@@ -10,12 +10,14 @@ import HeroSection from "../components/ui/HeroSection";
 import GlassyCard from "../components/ui/GlassyCard";
 import heroImage from "/images/hero-dive4.jpg";
 import { endpoint } from "../services/diveSiteApi";
+import { useAuth0 } from "@auth0/auth0-react";
 
 export default function SingleDiveSitePage() {
   const { id } = useParams();
   const [diveSite, setDiveSite] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
+  const { isAuthenticated } = useAuth0();
   /*Inserito funzione di pulizia */
 
   useEffect(() => {
@@ -85,15 +87,18 @@ export default function SingleDiveSitePage() {
       )}
       {!isLoading && !error && diveSite && (
         <section className="app-container py-3 ">
-          <div className="flex justify-between mt-6 items-center mb-3">
-            <LinkButton
-              className="btn-inline"
-              text="Modifica questo sito"
-              linkTo={`/update-dive-site/${id}`}
-            />
+          {isAuthenticated && (
+            <div className="flex justify-between mt-6 items-center mb-3">
+              <LinkButton
+                className="btn-inline"
+                text="Modifica questo sito"
+                linkTo={`/update-dive-site/${id}`}
+              />
 
-            <DeleteDiveSite id={id} />
-          </div>
+              <DeleteDiveSite id={id} />
+            </div>
+          )}
+
           <div className="grid grid-cols-1 gap-4">
             <InfoCard
               label={diveSite.category.name}

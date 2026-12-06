@@ -9,6 +9,7 @@ import ErrorState from "../components/ui/ErrorState";
 import HeroSection from "../components/ui/HeroSection";
 import GlassyCard from "../components/ui/GlassyCard";
 import heroImage from "/images/hero-dive3.jpg";
+import { useAuth0 } from "@auth0/auth0-react";
 
 export default function DiveSitesPage() {
   const [diveSites, setDiveSites] = useState([]);
@@ -18,6 +19,7 @@ export default function DiveSitesPage() {
   const [hasMore, setHasMore] = useState(true);
   // null = nessun filtro ("Tutte")
   const [selectedCategoryId, setSelectedCategoryId] = useState(null);
+  const { isAuthenticated } = useAuth0();
 
   /*Inserito funzione di pulizia */
   useEffect(() => {
@@ -77,12 +79,16 @@ export default function DiveSitesPage() {
           description={`${total} siti di immersione disponibili`}
         />
       </HeroSection>
+
       <div className="app-container flex flex-wrap items-center gap-3 mt-6">
-        <LinkButton
-          className="btn-inline"
-          text="Crea nuovo sito"
-          linkTo="/new-dive-site"
-        />
+        {isAuthenticated && (
+          <LinkButton
+            className="btn-inline"
+            text="Crea nuovo sito"
+            linkTo="/new-dive-site"
+          />
+        )}
+
         <div className="ml-auto">
           <CategoryFilter
             selectedId={selectedCategoryId}
