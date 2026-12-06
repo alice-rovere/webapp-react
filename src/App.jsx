@@ -9,6 +9,7 @@ import AppLayout from "./layouts/AppLayout";
 import NewDiveSitePage from "./pages/NewDiveSitePage";
 import UpdateDiveSitePage from "./pages/UpdateDiveSitePage";
 import LoginPage from "./pages/LoginPage";
+import SettingPage from "./pages/SettingPage";
 
 function App() {
   const secretPath = import.meta.env.VITE_SECRET_LOGIN_PATH;
@@ -26,6 +27,7 @@ function App() {
             element={<UpdateDiveSitePage />}
           />
           <Route path={secretPath} element={<LoginPage />} />
+          <Route path="/setting" element={<SettingPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
