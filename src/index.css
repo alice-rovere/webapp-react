@@ -4,6 +4,44 @@ html {
   scrollbar-gutter: stable;
 }
 
+/* Sistema dei colori e temi dinamici */
+
+/* TEMA DEFAULT,  CSS Custom Properties */
+:root {
+  --theme-header: #faf8f5; /* Avorio chiarissimo */
+  --theme-canvas: #efe8dc; /* Sabbia caldo sfondo */
+  --theme-surface: #faf7f2; /* Card avorio */
+  --theme-primary: #5e7870; /* Verde salvia bottoni */
+  --theme-accent: #c96a58; /* Corallo/terracotta badge */
+  --theme-ink: #1f2927; /* Testo scuro morbido */
+  --theme-background: url("/images/background1.svg");
+}
+
+/* TEMA 2: ABISSO */
+:root[data-theme="abyss"] {
+  --theme-header: #142f54; /* Blu notte scuro */
+  --theme-canvas: #06101e; /* Sfondo abisso */
+  --theme-surface: #123259; /* Card blu profondo */
+  --theme-primary: #1c83b0; /* Azzurro ciano luminoso */
+  --theme-accent: #c96a58; /* Arancio corallo vivo */
+  --theme-ink: #f1f5f9; /* Testo bianco ghiaccio */
+  --theme-background: url("/images/background.svg");
+}
+
+/* Nomi delle classi semantiche per Tailwind v4 */
+/* Generare automaticamente tutte le utility class collegate a quel nome */
+/* La parte a sinistra (--color-nome) decide come si chiama la classe Tailwind che verrà usata.
+   La parte a destra (var(--theme-nome)) decide quale valore esadecimale effettivo assume quel colore in quel momento. */
+@theme {
+  --color-header: var(--theme-header);
+  --color-canvas: var(--theme-canvas);
+  --color-surface: var(--theme-surface);
+  --color-primary: var(--theme-primary);
+  --color-accent: var(--theme-accent);
+  --color-ink: var(--theme-ink);
+}
+
+/* Raggruppamento stili ricorrenti in classi semantiche */
 /*Con tailwind v4 le utility vanno inserite nel layer dedicato con l'uso di apply, in modo che si possano sovrascrivere poi al bisogno nel componente*/
 @layer components {
   .app-container {
@@ -84,27 +122,7 @@ html {
     @apply rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold capitalize bg-surface/60 backdrop-blur-md border border-white/40 text-ink cursor-pointer focus:outline-none focus:border-accent/60;
   }
 }
-
-/* Nomi delle classi semantiche per Tailwind v4 */
-@theme {
-  --color-header: var(--theme-header);
-  --color-canvas: var(--theme-canvas);
-  --color-surface: var(--theme-surface);
-  --color-primary: var(--theme-primary);
-  --color-accent: var(--theme-accent);
-  --color-ink: var(--theme-ink);
-}
-
-/* TEMA DEFAULT: */
-:root {
-  --theme-header: #faf8f5; /* Avorio chiarissimo */
-  --theme-canvas: #efe8dc; /* Sabbia caldo sfondo */
-  --theme-surface: #faf7f2; /* Card avorio */
-  --theme-primary: #5e7870; /* Verde salvia bottoni */
-  --theme-accent: #c96a58; /* Corallo/terracotta badge */
-  --theme-ink: #1f2927; /* Testo scuro morbido */
-}
-
+/* Animazioni custom (@keyframes) */
 @keyframes bob {
   0%,
   100% {
@@ -142,6 +160,7 @@ html {
   animation-fill-mode: both;
 }
 
+/* Se l'utente ha attivato nelle impostazioni del sistema operativo la riduzione delle animazioni (per problemi vestibolari o nausea da movimento), l'animazione delle bolle viene disattivata automaticamente. */
 @media (prefers-reduced-motion: reduce) {
   .animate-bubble {
     animation: none;

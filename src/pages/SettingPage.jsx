@@ -1,9 +1,22 @@
 import { useAuth0 } from "@auth0/auth0-react";
+import { useState } from "react";
 import BubbleLoader from "../components/ui/BubbleLoader";
 import ErrorState from "../components/ui/ErrorState";
 
 export default function SettingPage() {
   const { isAuthenticated, user, isLoading, error, logout } = useAuth0();
+  const [isAbyss, setIsAbyss] = useState(
+    () => document.documentElement.getAttribute("data-theme") === "abyss",
+  );
+
+  function toggleTheme() {
+    if (isAbyss) {
+      document.documentElement.removeAttribute("data-theme");
+    } else {
+      document.documentElement.setAttribute("data-theme", "abyss");
+    }
+    setIsAbyss(!isAbyss);
+  }
 
   if (isLoading) {
     return <BubbleLoader label="Caricamento del profilo..." />;
@@ -69,6 +82,13 @@ export default function SettingPage() {
               <dd className="text-ink/75 break-all">{user.sub || "Non disponibile"}</dd>
             </div>
           </dl>
+
+          <div className="space-y-2">
+            <h2 className="font-semibold text-ink">Tema</h2>
+            <button type="button" className="btn-secondary" onClick={toggleTheme}>
+              {isAbyss ? "Passa al tema Default" : "Passa al tema Abisso"}
+            </button>
+          </div>
 
           <button
             type="button"
