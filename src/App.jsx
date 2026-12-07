@@ -19,15 +19,15 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        //rotta wrapper per il layout condiviso
+        {/* //rotta wrapper per il layout condiviso */}
         <Route element={<AppLayout />}>
-          //rotte standard
+          {/* rotte standard */}
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/dive-sites" element={<DiveSitesPage />} />
-          //rotta dinamica
+          {/* rotta dinamica */}
           <Route path="/dive-sites/:id" element={<SingleDiveSitePage />} />
-          //rotta wrapper per le rotte protette
+          {/* rotta wrapper per le rotte protette */}
           <Route element={<ProtectedRoute />}>
             <Route path="/new-dive-site" element={<NewDiveSitePage />} />
             <Route
@@ -36,9 +36,9 @@ function App() {
             />
             <Route path="/setting" element={<SettingPage />} />
           </Route>
-          //rotta per la pagina di login nascosta nascosta
+          {/* rotta per la pagina di login nascosta nascosta */}
           <Route path={secretPath} element={<LoginPage />} />
-          //rotta catch-all
+          {/* rotta catch-all */}
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

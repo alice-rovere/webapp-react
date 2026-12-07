@@ -19,12 +19,12 @@ html {
 
 /* TEMA 2: ABISSO */
 :root[data-theme="abyss"] {
-  --theme-header: #142f54; /* Blu notte scuro */
-  --theme-canvas: #06101e; /* Sfondo abisso */
-  --theme-surface: #123259; /* Card blu profondo */
-  --theme-primary: #1c83b0; /* Azzurro ciano luminoso */
-  --theme-accent: #c96a58; /* Arancio corallo vivo */
-  --theme-ink: #f1f5f9; /* Testo bianco ghiaccio */
+  --theme-header: #16201e; /* Verde-ardesia scurissimo */
+  --theme-canvas: #1c2826; /* Fondo desaturato */
+  --theme-surface: #263532; /* Card verde-fumo */
+  --theme-primary: #8fb3a8; /* Verde salvia chiaro  */
+  --theme-accent: #e0826d; /* Terracotta/corallo morbido */
+  --theme-ink: #f2ede4; /* Testo avorio caldo */
   --theme-background: url("/images/background.svg");
 }
 
@@ -42,7 +42,18 @@ html {
 }
 
 /* Raggruppamento stili ricorrenti in classi semantiche */
-/*Con tailwind v4 le utility vanno inserite nel layer dedicato con l'uso di apply, in modo che si possano sovrascrivere poi al bisogno nel componente*/
+
+/* Custom utility (Tailwind v4): registrata nel motore delle varianti, supporta prefissi responsive e di stato */
+/* Tooltip sotto un genitore group */
+@utility tooltip-bottom {
+  @apply pointer-events-none absolute top-full mt-1 whitespace-nowrap rounded-md bg-ink px-2 py-0.5 text-xs text-surface opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100;
+}
+/* Personalizzare contorno di selezione per utenti che navigano tramite tastiera */
+@utility focus-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary;
+}
+
+/*Classi semantiche statiche: sovrascrivibili dalle utility Tailwind nel JSX (grazie alla cascata CSS @layer)*/
 @layer components {
   .app-container {
     @apply max-w-5xl mx-auto px-4;
@@ -122,6 +133,7 @@ html {
     @apply rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold capitalize bg-surface/60 backdrop-blur-md border border-white/40 text-ink cursor-pointer focus:outline-none focus:border-accent/60;
   }
 }
+
 /* Animazioni custom (@keyframes) */
 @keyframes bob {
   0%,
