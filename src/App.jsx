@@ -1,27 +1,33 @@
 import { BrowserRouter, Route, Routes } from "react-router";
-import HomePage from "./pages/HomePage";
-import AboutPage from "./pages/AboutPage";
-import DiveSitesPage from "./pages/DiveSitesPage";
-import SingleDiveSitePage from "./pages/SingleDiveSitePage";
-
-import NotFoundPage from "./pages/NotFoundPage";
+//importo in una sola riga grazie al BarrelFile nella cartella pages, index.js
+import {
+  AboutPage,
+  DiveSitesPage,
+  HomePage,
+  LoginPage,
+  NewDiveSitePage,
+  NotFoundPage,
+  SettingPage,
+  SingleDiveSitePage,
+  UpdateDiveSitePage,
+} from "./pages";
+import ProtectedRoute from "./routes/ProtectedRoute";
 import AppLayout from "./layouts/AppLayout";
-import NewDiveSitePage from "./pages/NewDiveSitePage";
-import UpdateDiveSitePage from "./pages/UpdateDiveSitePage";
-import LoginPage from "./pages/LoginPage";
-import SettingPage from "./pages/SettingPage";
-import ProtectedRoute from "./layouts/ProtectedRoute";
 
 function App() {
   const secretPath = import.meta.env.VITE_SECRET_LOGIN_PATH;
   return (
     <BrowserRouter>
       <Routes>
+        //rotta wrapper per il layout condiviso
         <Route element={<AppLayout />}>
+          //rotte standard
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/dive-sites" element={<DiveSitesPage />} />
+          //rotta dinamica
           <Route path="/dive-sites/:id" element={<SingleDiveSitePage />} />
+          //rotta wrapper per le rotte protette
           <Route element={<ProtectedRoute />}>
             <Route path="/new-dive-site" element={<NewDiveSitePage />} />
             <Route
@@ -30,8 +36,9 @@ function App() {
             />
             <Route path="/setting" element={<SettingPage />} />
           </Route>
-
+          //rotta per la pagina di login nascosta nascosta
           <Route path={secretPath} element={<LoginPage />} />
+          //rotta catch-all
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

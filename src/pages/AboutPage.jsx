@@ -3,7 +3,7 @@ import HeroSection from "../components/ui/HeroSection";
 import { features, roadmap, techStack } from "../data/cardInfo";
 import InfoCard from "../components/ui/InfoCard";
 import CtaBanner from "../components/ui/CtaBanner";
-import heroImage from "/images/hero-dive1.jpeg";
+import heroImage from "../assets/hero-dive1.jpeg";
 
 export default function AboutPage() {
   return (

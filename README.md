@@ -14,6 +14,12 @@ Permette a subacquei e appassionati di esplorare, consultare e gestire un catalo
 
 ---
 
+## Configurazione
+
+Copia `.env.example` in `.env` e sostituisci i segnaposto con i valori della tua configurazione Auth0 e il percorso di accesso desiderato. Il valore `/api` usa il proxy Vite durante lo sviluppo.
+
+---
+
 ## Funzionalità Attuali
 
 - **Catalogo Siti di Immersione (`/dive-sites`):** Lista paginata a blocchi di 9 elementi con caricamento progressivo.

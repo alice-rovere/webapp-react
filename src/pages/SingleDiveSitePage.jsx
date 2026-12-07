@@ -8,7 +8,7 @@ import { getDiveSiteById } from "../services/diveSiteApi";
 import ErrorState from "../components/ui/ErrorState";
 import HeroSection from "../components/ui/HeroSection";
 import GlassyCard from "../components/ui/GlassyCard";
-import heroImage from "/images/hero-dive4.jpg";
+import heroImage from "../assets/hero-dive4.jpg";
 import { endpoint } from "../services/diveSiteApi";
 import { useAuth0 } from "@auth0/auth0-react";
 

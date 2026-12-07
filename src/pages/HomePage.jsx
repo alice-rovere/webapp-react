@@ -8,7 +8,7 @@ import CtaBanner from "../components/ui/CtaBanner";
 import BubbleLoader from "../components/ui/BubbleLoader";
 import DiveSiteCard from "../components/features/dive-sites/DiveSiteCard"; // controlla il path esatto
 import { getDiveSites } from "../services/diveSiteApi";
-import heroImage from "/images/hero-dive.jpg";
+import heroImage from "../assets/hero-dive.jpg";
 
 export default function HomePage() {
   const [recentSites, setRecentSites] = useState([]);

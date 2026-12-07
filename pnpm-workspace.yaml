@@ -1,2 +1,3 @@
 allowBuilds:
   browser-tabs-lock: true
+# Autorizza lo script di build per questa dipendenza interna di Auth0

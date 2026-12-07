@@ -8,7 +8,7 @@ import { getDiveSites } from "../services/diveSiteApi";
 import ErrorState from "../components/ui/ErrorState";
 import HeroSection from "../components/ui/HeroSection";
 import GlassyCard from "../components/ui/GlassyCard";
-import heroImage from "/images/hero-dive3.jpg";
+import heroImage from "../assets/hero-dive3.jpg";
 import { useAuth0 } from "@auth0/auth0-react";
 
 export default function DiveSitesPage() {
