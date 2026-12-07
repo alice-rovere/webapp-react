@@ -11,3 +11,4 @@ export default function CtaBanner({ title, subtitle, linkTo, linkText }) {
     </section>
   );
 }
+// il titolo dentro la <section> è reso con <p className="... font-bold"> invece di <h2>/<h3> per non alterare la gerarchia globale degli heading delle diverse pagine in cui il banner viene inserito!

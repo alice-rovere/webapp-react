@@ -73,4 +73,7 @@ export const techStack = [
   "REST API & CRUD Backend",
   "Inkscape Custom SVG",
   "Pure CSS Animations",
+  "Auth0 Authentication",
 ];
+
+//export const invece che default export, per poter importare singolarmente ogni costante in altri file

@@ -1,10 +1,10 @@
 import { useState } from "react";
-import GlassyCard from "../../ui/GlassyCard";
 import { useNavigate } from "react-router";
-import LinkButton from "../../ui/LinkButton";
 import { deleteDiveSite } from "../../../services/diveSiteApi";
 import Modal from "../../ui/Modal";
 import { toast } from "react-toastify";
+import InfoCard from "../../ui/InfoCard";
+import ErrorState from "../../ui/ErrorState";
 
 export default function DeleteDiveSite({ id }) {
   const [modal, setModal] = useState(false);
@@ -40,7 +40,7 @@ export default function DeleteDiveSite({ id }) {
 
       {modal && (
         <Modal>
-          <GlassyCard
+          <InfoCard
             title="Elimina questo sito"
             description="Sei sicuro di voler eliminare questo punto di immersione? L'azione è irreversibile."
           >
@@ -63,27 +63,26 @@ export default function DeleteDiveSite({ id }) {
                 Annulla
               </button>
             </div>
-          </GlassyCard>
+          </InfoCard>
         </Modal>
       )}
       {error && (
         <Modal>
-          <GlassyCard title="Ops, qualcosa è andato storto" description={error}>
-            <div className="flex flex-wrap justify-center gap-3 mt-4">
-              <button
-                type="button"
-                className="btn-solid"
-                onClick={() => setError("")}
-              >
-                Chiudi
-              </button>
-              <LinkButton
-                linkTo="/dive-sites"
-                text="Torna ai siti"
-                className="btn-secondary"
-              />
-            </div>
-          </GlassyCard>
+          <ErrorState
+            headingAs="h2"
+            title="Ops, qualcosa è andato storto"
+            description={error}
+            linkTo="/dive-sites"
+            linkText="Torna ai siti"
+          >
+            <button
+              type="button"
+              className="btn-solid"
+              onClick={() => setError("")}
+            >
+              Chiudi
+            </button>
+          </ErrorState>
         </Modal>
       )}
     </>

@@ -37,6 +37,7 @@ export default function AboutPage() {
             {features.map((item) => (
               <InfoCard
                 key={item.label}
+                headingAs="h3"
                 label={item.label}
                 title={item.title}
                 description={item.description}
@@ -60,6 +61,7 @@ export default function AboutPage() {
             {roadmap.map((step) => (
               <InfoCard
                 key={step.label}
+                headingAs="h3"
                 label={step.label}
                 title={step.title}
                 description={step.description}

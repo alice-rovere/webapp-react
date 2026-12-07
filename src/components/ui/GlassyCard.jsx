@@ -18,6 +18,7 @@ export default function GlassyCard({
   description,
   size = "lg",
   children,
+  headingAs: Heading = "h1",
 }) {
   const styles = CARD_SIZES[size];
 
@@ -30,13 +31,11 @@ export default function GlassyCard({
           {badge}
         </span>
       )}
-
-      <h1
+      <Heading
         className={`${styles.title} font-extrabold text-ink tracking-tight leading-tight`}
       >
         {title}
-      </h1>
-
+      </Heading>
       <p className={`${styles.description} text-ink/80 leading-relaxed`}>
         {description}
       </p>

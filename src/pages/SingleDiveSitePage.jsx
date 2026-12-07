@@ -74,6 +74,7 @@ export default function SingleDiveSitePage() {
       {isLoading && <BubbleLoader label="Caricamento sito di immersione..." />}
       {!isLoading && error && (
         <ErrorState
+          headingAs="h2"
           badge={error.status === 404 ? "404" : "Ops.."}
           title={
             error.status === 404
@@ -132,9 +133,9 @@ export default function SingleDiveSitePage() {
                   </p>
                   {marineLifeList.length > 0 ? (
                     <div>
-                      <h4 className="text-base font-bold text-ink">
+                      <h3 className="text-base font-bold text-ink">
                         Quali specie marine si possono incontrare:
-                      </h4>
+                      </h3>
                       <ul
                         className=" flex flex-wrap gap-y-2 gap-x-10 pt-1
                   px-3 "

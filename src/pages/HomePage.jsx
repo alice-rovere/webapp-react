@@ -88,6 +88,7 @@ export default function HomePage() {
               {recentSites.map((site) => (
                 <DiveSiteCard
                   key={site.id}
+                  headingAs="h3"
                   id={site.id}
                   name={site.name}
                   location={site.location}

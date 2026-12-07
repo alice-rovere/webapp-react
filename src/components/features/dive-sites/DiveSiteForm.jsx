@@ -134,6 +134,7 @@ export default function DiveSiteForm({ updateId }) {
       {isLoading && <BubbleLoader label="Caricamento dati dal db..." />}
       {!isLoading && loadError && (
         <ErrorState
+          headingAs="h2"
           description={loadError}
           linkTo="/dive-sites"
           linkText="Torna ai siti"

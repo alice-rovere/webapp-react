@@ -10,6 +10,7 @@ import HeroSection from "../components/ui/HeroSection";
 import GlassyCard from "../components/ui/GlassyCard";
 import heroImage from "../assets/hero-dive3.jpg";
 import { useAuth0 } from "@auth0/auth0-react";
+import EmptyState from "../components/ui/EmptyState";
 
 export default function DiveSitesPage() {
   const [diveSites, setDiveSites] = useState([]);
@@ -100,23 +101,19 @@ export default function DiveSitesPage() {
         <BubbleLoader label="Caricamento siti di immersione..." />
       )}
       {!isLoading && error && diveSites.length === 0 && (
-        <ErrorState description={error} />
+        <ErrorState headingAs="h2" description={error} />
       )}
       {!isLoading && !error && diveSites.length === 0 && (
         <section className="app-container py-6 flex justify-center">
           {selectedCategoryId === null ? (
-            <GlassyCard
-              size="sm"
+            <EmptyState
               title="Nessun sito disponibile"
               description="Non ci sono ancora siti di immersione nel catalogo."
-            >
-              <div className="pt-2">
-                <LinkButton text="Crea il primo sito" linkTo="/new-dive-site" />
-              </div>
-            </GlassyCard>
+              linkTo="/new-dive-site"
+              linkText="Crea il primo sito"
+            />
           ) : (
-            <GlassyCard
-              size="sm"
+            <EmptyState
               title="Nessun sito in questa categoria"
               description="Prova a scegliere un'altra categoria."
             />
