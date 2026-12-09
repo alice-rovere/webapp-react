@@ -36,13 +36,8 @@ Guida ai file e alle cartelle applicative visibili nel progetto. L'inventario co
 - **`eslint.config.js`**: configura ESLint, le regole JavaScript/React Hooks e l'ambiente browser; esclude `dist`.
 - **`index.html`**: documento HTML iniziale della SPA. Contiene il nodo `#root` e carica `src/main.jsx`.
 - **`README.md`**: descrive il progetto, lo stack, le funzionalità e la roadmap.
-- **`APPUNTI.md`**: appunti personali già presenti nel progetto; non sostituiti da questa guida.
-- **`albero.txt`**: inventario testuale della struttura del progetto, soprattutto della cartella `src`.
-- **`consegne.txt`**: consegne e requisiti didattici del progetto.
-- **`diagnosi1.txt`**: promemoria di verifiche e possibili interventi futuri.
 - **`desktop.ini`**: metadati di visualizzazione usati da Windows; non è codice dell'app.
 - **`MAPPA_PROGETTO.md`**: questa guida, con la funzione di cartelle e file.
-- **`RIPASSO_ORALE.txt`**: versione testuale orientata alla stampa, con punti concreti da ricordare per l'orale.
 
 ## File in `.vscode/`
 
