@@ -14,7 +14,7 @@ export default function Logo({ className = "flex" }) {
       />
       <img
         src="/icons/logo.svg"
-        alt="DeepSheep Logo"
+        alt=""
         className="block h-10 w-auto object-contain"
       />
       <span className="font-bold text-primary text-lg tracking-tight">
@@ -23,3 +23,5 @@ export default function Logo({ className = "flex" }) {
     </Link>
   );
 }
+
+// alt ="" perchè è già espresso nel link, per evitare che venga letto due volte

@@ -1,4 +1,5 @@
 const BUBBLES = [
+  // dimensione, posizione orizzontale, durata, ritardo, variante colore
   {
     size: "w-2 h-2",
     left: "35%",
@@ -73,3 +74,4 @@ export default function SheepBubbles({
     </div>
   );
 }
+// Ogni bolla è uno span, rounded-full con bordo e sfondo semitrasparente, e contien eun secondo span che simula il riflesso di luce.

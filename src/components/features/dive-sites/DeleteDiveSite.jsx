@@ -14,14 +14,12 @@ export default function DeleteDiveSite({ id }) {
 
   function handleDelete() {
     setError("");
-
     setModal(true);
   }
   async function handleConfirmed() {
     setHasConfirmed(true);
     try {
       await deleteDiveSite(id);
-
       setModal(false);
       navigate("/dive-sites");
       toast("Sito di immersione eliminato correttamente");
