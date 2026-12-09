@@ -46,7 +46,7 @@ Inserimento del context / provider per auth0, tema e preferenze.
 ### 3. Mappa Geografica Interattiva & Filtri Avanzati
 
 - Affiancare alla **mappa statica da briefing** (`mapUrl`) una **cartina geografica zoomabile** (Leaflet / OpenStreetMap) basata su coordinate GPS.
-- Filtri combinati per località, categoria di fondale, immersione notturna e livello di brevetto.
+- Filtri combinati per località, immersione notturna e livello di brevetto.
 
 ### 4. Equivalenze Brevetti & Galleria Foto
 
