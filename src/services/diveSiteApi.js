@@ -10,7 +10,7 @@ async function request(path, options = {}) {
       "Impossibile contattare il server. Verifica che il backend sia attivo.",
     );
   }
-
+  // intercettare eventuali errori HTTP e costruire un messaggio appropriato
   if (!response.ok) {
     let message = `Errore HTTP: ${response.status}`;
     try {
@@ -25,6 +25,7 @@ async function request(path, options = {}) {
     err.status = response.status;
     throw err;
   }
+  // Se la risposta è 204 No Content, ritorniamo null invece di tentare di fare il parsing del JSON
   if (response.status === 204) return null;
   return response.json();
 }

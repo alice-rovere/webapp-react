@@ -40,7 +40,7 @@ export default function DiveSiteForm({ updateId }) {
   // Separazione degli Errori (loadError vs submitError)
   const [loadError, setLoadError] = useState("");
 
-  // Errore di caricamento: È bloccante (se non ci sono categorie/brevetti o i dati del sito da modificare, il form non può funzionare), quindi mostra <ErrorState /> al posto del form.
+  // Errore di caricamento:Load error È bloccante (se non ci sono categorie/brevetti o i dati del sito da modificare, il form non può funzionare), quindi mostra <ErrorState /> al posto del form.
   const [submitError, setSubmitError] = useState("");
 
   // Errore di invio (submitError): È non bloccante! Il form resta montato con tutti i dati già compilati dall'utente (così non perde il lavoro fatto) e mostra un banner role="alert" richiudibile sopra il pulsante di invio.
