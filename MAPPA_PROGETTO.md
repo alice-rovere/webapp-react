@@ -65,7 +65,7 @@ Guida ai file e alle cartelle applicative visibili nel progetto. L'inventario co
 
 - **`src/main.jsx`**: avvia React nel nodo `#root`, importa gli stili globali, configura `Auth0Provider` e rende disponibile `App` dentro `StrictMode`.
 - **`src/App.jsx`**: definisce il router, il layout condiviso, le rotte standard e dinamiche, le rotte protette e la pagina 404.
-- **`src/index.css`**: importa Tailwind, definisce token di colore e temi, classi condivise, animazioni e rispetto della preferenza di movimento ridotto.
+- **`src/index.css`**: importa Tailwind, definisce token di colore e temi, classi condivise (contenitore `app-container`, form, bottoni, card), animazioni e rispetto della preferenza di movimento ridotto.
 
 ### `src/assets/`
 
@@ -87,12 +87,12 @@ Immagini locali importate nei componenti: Vite le include nel processo di build,
 ### `src/components/ui/`
 
 - **`BubbleLoader.jsx`**: loader riutilizzabile con etichetta e semantica accessibile per lo stato di caricamento.
+- **`Cards.jsx`**: raccoglie le card dell'interfaccia. `GlassyCardLg` e `GlassyCardSm` sono la card con `h1` per l'hero, nelle due dimensioni; `InfoCard` è la card di contenuto con label opzionale, titolo `h2`, descrizione e figli.
 - **`CtaBanner.jsx`**: banner con titolo, testo e collegamento all'azione successiva.
-- **`EmptyState.jsx`**: messaggio riutilizzabile per liste senza risultati, con collegamento o contenuto opzionale.
-- **`ErrorState.jsx`**: presentazione riutilizzabile di un errore, con testo e possibile azione di recupero.
-- **`GlassyCard.jsx`**: card evidenziata con badge, titolo, descrizione e contenuto opzionale; supporta dimensioni e livello heading.
-- **`HeroSection.jsx`**: cornice riutilizzabile per le intestazioni visuali, con immagine, onda e contenuto figlio.
-- **`InfoCard.jsx`**: card per informazioni secondarie, con label, titolo, descrizione e contenuto opzionale.
+- **`EmptyState.jsx`**: messaggio riutilizzabile per liste senza risultati, basato su `InfoCard`, con collegamento o contenuto opzionale.
+- **`ErrorState.jsx`**: presentazione riutilizzabile di un errore, basata su `InfoCard`, con testo e possibile azione di recupero.
+- **`HeroSection.jsx`**: cornice per le intestazioni visuali, con immagine, onda e contenuto figlio; esporta `HeroSectionLg` e `HeroSectionSm` per le due altezze.
+- **`index.js`**: barrel file che riesporta i componenti della cartella, per importarli con una sola riga da fuori (`from "../components/ui"`). I file dentro `ui/` si importano tra loro direttamente, per evitare import circolari.
 - **`LinkButton.jsx`**: rende un collegamento di React Router con stile e testo configurabili.
 - **`Logo.jsx`**: collega il logo alla Home e aggiunge l'animazione delle bolle.
 - **`Modal.jsx`**: contenitore visivo e semantico per una finestra modale.
@@ -106,7 +106,7 @@ Immagini locali importate nei componenti: Vite le include nel processo di build,
 
 ### `src/layouts/`
 
-- **`AppLayout.jsx`**: layout comune con header, area della rotta figlia, notifiche Toastify e footer.
+- **`AppLayout.jsx`**: layout comune con header, area della rotta figlia (larghezza piena, spazio in fondo e spaziatura verticale tra i blocchi), notifiche Toastify e footer.
 - **`AppHeader.jsx`**: navigazione responsive; filtra i link in base all'autenticazione e indica la rotta attiva.
 - **`AppFooter.jsx`**: footer condiviso con anno aggiornato dinamicamente.
 
@@ -114,13 +114,13 @@ Immagini locali importate nei componenti: Vite le include nel processo di build,
 
 - **`AboutPage.jsx`**: pagina informativa costruita con hero e contenuti statici provenienti da `cardInfo.js`.
 - **`DiveSitesPage.jsx`**: catalogo con filtro, caricamento iniziale, stati vuoti/errore e caricamento progressivo.
-- **`HomePage.jsx`**: pagina iniziale con contenuti statici e anteprima di alcuni siti caricati dal backend.
+- **`HomePage.jsx`**: pagina iniziale con hero, pilastri del progetto e invito a esplorare il catalogo; usa solo contenuti statici.
 - **`LoginPage.jsx`**: avvia il reindirizzamento al login Auth0 e mostra un loader nell'attesa.
-- **`NewDiveSitePage.jsx`**: contenitore del form usato per creare un sito.
+- **`NewDiveSitePage.jsx`**: contenitore del form usato per creare un sito, con il titolo in una card `GlassyCardSm`.
 - **`NotFoundPage.jsx`**: pagina 404 con conto alla rovescia, navigazione automatica e collegamento manuale alla Home.
 - **`SettingPage.jsx`**: mostra il profilo Auth0, gestisce il tema e consente il logout.
 - **`SingleDiveSitePage.jsx`**: carica e mostra i dettagli del sito identificato dal parametro della rotta.
-- **`UpdateDiveSitePage.jsx`**: passa l'ID della rotta al form condiviso per modificare un sito.
+- **`UpdateDiveSitePage.jsx`**: passa l'ID della rotta al form condiviso per modificare un sito, con il titolo in una card `GlassyCardSm`.
 - **`index.js`**: barrel file che riesporta le pagine per semplificarne gli import in `App.jsx`.
 
 ### `src/routes/`

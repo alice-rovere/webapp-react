@@ -37,8 +37,6 @@ Copia `.env.example` in `.env` e sostituisci i segnaposto con i valori della tua
 - **Subacquei Registrati:** Possibilità di salvare i siti preferiti e lasciare una **valutazione rapida a stelline (1–5 ⭐)** senza alterare i dati tecnici.
 - **Dive Center Verificati:** Gli unici autorizzati a creare e aggiornare le schede tecniche dei fondali per garantire affidabilità e sicurezza.
 
-Inserimento del context / provider per auth0, tema e preferenze.
-
 ### 2. Database Dive Center & Contatti
 
 - Nuova entità `DiveCenter` collegata ai `DiveSite` (relazione `N:N`) con link al sito ufficiale, contatti e posizione, per sapere subito a quale centro appoggiarsi per organizzare l'uscita.
@@ -46,14 +44,13 @@ Inserimento del context / provider per auth0, tema e preferenze.
 ### 3. Mappa Geografica Interattiva & Filtri Avanzati
 
 - Affiancare alla **mappa statica da briefing** (`mapUrl`) una **cartina geografica zoomabile** (Leaflet / OpenStreetMap) basata su coordinate GPS.
-- Filtri combinati per località, immersione notturna e livello di brevetto.
+- Filtri combinati per località e livello di brevetto.
 
-### 4. Equivalenze Brevetti & Galleria Foto
+### 4. Galleria Foto
 
-- Tabella comparativa tra le principali didattiche subacquee (**PADI, SSI, CMAS, FIPSAS**) legata alle profondità massime.
-- Supporto per 1 foto reali del fondale per ogni sito.
+- Supporto per foto reali del fondale per ogni sito.
 
 ### 5. Atlante Marino & Meteo
 
 - Collegamento dei tag `marineLife` alle API gratuite di **iNaturalist** / **WoRMS** per mostrare foto e schede biologiche delle specie avvistate.
-- Integrazione futura con API meteomarine per consultare correnti, vento e stato del mare in tempo reale.
+- Integrazione futura con API meteomarine per consultare vento e stato del mare in tempo reale.

@@ -60,10 +60,10 @@ export const roadmap = [
       "Affiancare alla mappa da briefing una cartina geografica zoomabile sincronizzata con i filtri per località, brevetto, notturna e foto dei fondali.",
   },
   {
-    label: "Step 4 • Didattica & Mare",
-    title: "Equivalenze Brevetti & API",
+    label: "Step 4 • Atlante & Mare",
+    title: "Biodiversità & Meteo",
     description:
-      "Tabella di conversione PADI / SSI / CMAS / FIPSAS, schede biologiche dei pesci (iNaturalist API) e condizioni meteomarine in tempo reale.",
+      "Integrare schede biologiche delle specie marine (iNaturalist / WoRMS) e consultare condizioni meteomarine in tempo reale.",
   },
 ];
 
