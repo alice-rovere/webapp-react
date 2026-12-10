@@ -1,13 +1,15 @@
 import { useParams } from "react-router";
-import InfoCard from "../components/ui/InfoCard";
 import { useState, useEffect } from "react";
-import BubbleLoader from "../components/ui/BubbleLoader";
-import LinkButton from "../components/ui/LinkButton";
+import {
+  BubbleLoader,
+  ErrorState,
+  GlassyCardSm,
+  HeroSectionSm,
+  InfoCard,
+  LinkButton,
+} from "../components/ui";
 import DeleteDiveSite from "../components/features/dive-sites/DeleteDiveSite";
 import { getDiveSiteById } from "../services/diveSiteApi";
-import ErrorState from "../components/ui/ErrorState";
-import HeroSection from "../components/ui/HeroSection";
-import GlassyCard from "../components/ui/GlassyCard";
 import heroImage from "../assets/hero-dive4.jpg";
 import { endpoint } from "../services/diveSiteApi";
 import { useAuth0 } from "@auth0/auth0-react";
@@ -57,25 +59,22 @@ export default function SingleDiveSitePage() {
     : [];
 
   return (
-    <div className="page-wrapper">
-      <HeroSection
+    <>
+      <HeroSectionSm
         imgSrc={heroImage}
         imgAlt="Pesciolini"
         waveVariant="soft"
-        size="sm"
       >
-        <GlassyCard
-          size="sm"
+        <GlassyCardSm
           title={diveSite?.name ?? `Sito di immersione ${id}`}
           description={diveSite?.location ?? "Dettaglio del sito di immersione"}
         />
-      </HeroSection>
+      </HeroSectionSm>
 
       {isLoading && <BubbleLoader label="Caricamento sito di immersione..." />}
       {!isLoading && error && (
         <ErrorState
-          headingAs="h2"
-          badge={error.status === 404 ? "404" : "Ops.."}
+          label={error.status === 404 ? "404" : "Ops.."}
           title={
             error.status === 404
               ? "Sito non trovato"
@@ -156,6 +155,6 @@ export default function SingleDiveSitePage() {
           </div>
         </section>
       )}
-    </div>
+    </>
   );
 }

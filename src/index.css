@@ -55,13 +55,12 @@ html {
 
 /*Classi semantiche statiche: sovrascrivibili dalle utility Tailwind nel JSX (grazie alla cascata CSS @layer)*/
 @layer components {
+  /* centra e limita la larghezza del contenuto */
   .app-container {
     @apply max-w-5xl mx-auto px-4;
   }
+  /* dà alla pagina larghezza piena, spazio in fondo e spaziatura verticale tra i figli */
 
-  .page-wrapper {
-    @apply w-full pb-8 space-y-8;
-  }
   /* Stili centralizzati per le form*/
 
   .form-wrapper {

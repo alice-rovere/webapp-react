@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
-import BubbleLoader from "../../ui/BubbleLoader";
+import { BubbleLoader, ErrorState } from "../../ui";
 import {
   CheckedInputField,
   FileUploadField,
@@ -17,7 +17,6 @@ import {
   getDiveSiteById,
   updateDiveSite,
 } from "../../../services/diveSiteApi";
-import ErrorState from "../../ui/ErrorState";
 import { toast } from "react-toastify";
 //se la prop non viene passata, torna undefined
 export default function DiveSiteForm({ updateId }) {
@@ -140,7 +139,6 @@ export default function DiveSiteForm({ updateId }) {
       {isLoading && <BubbleLoader label="Caricamento dati dal db..." />}
       {!isLoading && loadError && (
         <ErrorState
-          headingAs="h2"
           description={loadError}
           linkTo="/dive-sites"
           linkText="Torna ai siti"

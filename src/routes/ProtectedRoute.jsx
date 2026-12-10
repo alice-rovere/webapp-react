@@ -1,7 +1,6 @@
 import { useAuth0 } from "@auth0/auth0-react";
 import { Navigate, Outlet } from "react-router";
-import BubbleLoader from "../components/ui/BubbleLoader";
-import ErrorState from "../components/ui/ErrorState";
+import { BubbleLoader, ErrorState } from "../components/ui";
 
 export default function ProtectedRoute() {
   const { isLoading, isAuthenticated, error } = useAuth0();

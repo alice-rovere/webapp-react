@@ -5,13 +5,7 @@ const HERO_SIZES = {
   sm: "h-48 sm:h-56 items-center",
 };
 
-export default function HeroSection({
-  imgSrc,
-  imgAlt,
-  waveVariant,
-  size = "lg",
-  children,
-}) {
+function HeroSection({ imgSrc, imgAlt, waveVariant, size, children }) {
   return (
     <NiceWave variant={waveVariant}>
       <section
@@ -28,4 +22,11 @@ export default function HeroSection({
       </section>
     </NiceWave>
   );
+}
+
+export function HeroSectionLg(props) {
+  return <HeroSection size="lg" {...props} />;
+}
+export function HeroSectionSm(props) {
+  return <HeroSection size="sm" {...props} />;
 }

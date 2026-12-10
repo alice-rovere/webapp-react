@@ -1,7 +1,7 @@
 import { NavLink } from "react-router";
 import { NAV_LINKS } from "../data/navLinks";
 import { useAuth0 } from "@auth0/auth0-react";
-import Logo from "../components/ui/Logo";
+import { Logo } from "../components/ui";
 // Header classico da tablet in su; su mobile la nav si sposta fissa in basso (bottom navigation bar). Non essendoci la classe sm, rimane invisibile su device piccoli.
 export default function AppHeader() {
   const { isAuthenticated } = useAuth0();

@@ -1,4 +1,4 @@
-import InfoCard from "./InfoCard";
+import { InfoCard } from "./Cards";
 import LinkButton from "./LinkButton";
 
 export default function EmptyState({

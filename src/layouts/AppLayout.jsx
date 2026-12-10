@@ -11,7 +11,7 @@ export default function AppLayout() {
       {/* flex 1 dice di prendere tutto lo spazio verticale disponibile; parentesi tonde per la custom property */}
       <main className="relative flex-1 w-full bg-(image:--theme-background) bg-size-[240px_auto] bg-repeat">
         {/* qualsiasi elemento absolute dentro le pagine rimane confinato all'area di contenuto centrale (ancora di posizionamento)*/}
-        <div className="relative">
+        <div className="relative w-full pb-8">
           {/* punto di innesto per le pagine componenti */}
           <Outlet />
         </div>

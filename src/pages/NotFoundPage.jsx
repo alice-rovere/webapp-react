@@ -1,5 +1,4 @@
-import GlassyCard from "../components/ui/GlassyCard";
-import LinkButton from "../components/ui/LinkButton";
+import { GlassyCardLg, LinkButton } from "../components/ui";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 
@@ -18,7 +17,7 @@ export default function NotFound() {
     };
   }, [navigate]);
   return (
-    <div className="page-wrapper flex items-center justify-center min-h-[60vh]">
+    <div className="flex items-center justify-center min-h-[60vh]">
       <section className="flex flex-col items-center gap-6 px-4 text-center">
         <img
           src="/icons/lifebuoy.svg"
@@ -27,13 +26,12 @@ export default function NotFound() {
           style={{ animation: "bob 2.5s ease-in-out infinite" }}
         />
 
-        <GlassyCard
-          badge="404"
+        <GlassyCardLg
           title="Sei andato alla deriva"
           description="Questa pagina non esiste o è stata spostata. Torna a riva!"
         >
           <LinkButton linkTo="/" text="Torna alla home" />
-        </GlassyCard>
+        </GlassyCardLg>
         <p className="text-sm text-ink/50">
           Ritorno automatico tra{" "}
           <span className="font-bold text-primary">{count}s</span>

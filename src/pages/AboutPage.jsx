@@ -1,43 +1,33 @@
-import GlassyCard from "../components/ui/GlassyCard";
-import HeroSection from "../components/ui/HeroSection";
+import {
+  CtaBanner,
+  GlassyCardLg,
+  HeroSectionLg,
+  InfoCard,
+} from "../components/ui";
 import { features, roadmap, techStack } from "../data/cardInfo";
-import InfoCard from "../components/ui/InfoCard";
-import CtaBanner from "../components/ui/CtaBanner";
 import heroImage from "../assets/hero-dive1.jpeg";
 
 export default function AboutPage() {
   return (
-    <div className="page-wrapper">
-      <HeroSection
+    <>
+      <HeroSectionLg
         imgSrc={heroImage}
         imgAlt="Muro di barracuda"
         waveVariant="about"
       >
-        <GlassyCard
-          badge="DeepSheep • Il Progetto"
+        <GlassyCardLg
           title="Dietro le quinte dell'app"
-          description={
-            <>
-              Progetto finale per il corso di{" "}
-              <span className="font-semibold text-ink">AI Web Development</span>
-              : un catalogo chiaro e veloce dedicato a tutti i subacquei per
-              esplorare e gestire siti di immersione.
-            </>
-          }
+          description="Progetto finale per il corso di AI Web Development: un catalogo dedicato a tutti i subacquei per esplorare e gestire siti di immersione."
         />
-      </HeroSection>
+      </HeroSectionLg>
 
       <div className="app-container space-y-10">
         {/* Sezione 1: Pilastri attuali */}
         <section className="space-y-4">
-          <h2 className="text-lg sm:text-xl font-bold text-ink px-1">
-            L&apos;idea alla base di DeepSheep
-          </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
             {features.map((item) => (
               <InfoCard
                 key={item.label}
-                headingAs="h3"
                 label={item.label}
                 title={item.title}
                 description={item.description}
@@ -61,7 +51,6 @@ export default function AboutPage() {
             {roadmap.map((step) => (
               <InfoCard
                 key={step.label}
-                headingAs="h3"
                 label={step.label}
                 title={step.title}
                 description={step.description}
@@ -82,12 +71,12 @@ export default function AboutPage() {
         </InfoCard>
 
         <CtaBanner
-          title="Sei un Dive Center?"
-          subtitle="Scopri come funziona il progetto e come collaborare per arricchire il catalogo."
-          linkTo="/about"
-          linkText="Scopri come collaborare"
+          title="Curioso di vedere i dati in azione?"
+          subtitle="Esplora i punti di immersione."
+          linkTo="/dive-sites"
+          linkText="Vai ai Siti"
         />
       </div>
-    </div>
+    </>
   );
 }

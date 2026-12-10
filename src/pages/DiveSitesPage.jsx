@@ -2,15 +2,17 @@ import DiveSiteCard from "../components/features/dive-sites/DiveSiteCard";
 import CategoryFilter from "../components/features/dive-sites/CategoryFilter";
 import { useState, useEffect } from "react";
 
-import LinkButton from "../components/ui/LinkButton";
-import BubbleLoader from "../components/ui/BubbleLoader";
+import {
+  BubbleLoader,
+  EmptyState,
+  ErrorState,
+  GlassyCardSm,
+  HeroSectionSm,
+  LinkButton,
+} from "../components/ui";
 import { getDiveSites } from "../services/diveSiteApi";
-import ErrorState from "../components/ui/ErrorState";
-import HeroSection from "../components/ui/HeroSection";
-import GlassyCard from "../components/ui/GlassyCard";
 import heroImage from "../assets/hero-dive3.jpg";
 import { useAuth0 } from "@auth0/auth0-react";
-import EmptyState from "../components/ui/EmptyState";
 
 export default function DiveSitesPage() {
   const [diveSites, setDiveSites] = useState([]);
@@ -67,19 +69,17 @@ export default function DiveSitesPage() {
   }
 
   return (
-    <div className="page-wrapper">
-      <HeroSection
+    <>
+      <HeroSectionSm
         imgSrc={heroImage}
         imgAlt="Banco di barracuda usticesi"
         waveVariant="soft"
-        size="sm"
       >
-        <GlassyCard
-          size="sm"
+        <GlassyCardSm
           title="Esplora il catalogo"
           description={`${total} siti di immersione disponibili`}
         />
-      </HeroSection>
+      </HeroSectionSm>
 
       <div className="app-container flex flex-wrap items-center gap-3 mt-6">
         {isAuthenticated && (
@@ -101,7 +101,7 @@ export default function DiveSitesPage() {
         <BubbleLoader label="Caricamento siti di immersione..." />
       )}
       {!isLoading && error && diveSites.length === 0 && (
-        <ErrorState headingAs="h2" description={error} />
+        <ErrorState description={error} />
       )}
       {!isLoading && !error && diveSites.length === 0 && (
         <section className="app-container py-6 flex justify-center">
@@ -157,6 +157,6 @@ export default function DiveSitesPage() {
           )}
         </section>
       )}
-    </div>
+    </>
   );
 }

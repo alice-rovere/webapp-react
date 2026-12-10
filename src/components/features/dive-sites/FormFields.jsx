@@ -81,7 +81,7 @@ export function FileUploadField({
   ...rest
 }) {
   return (
-    <div className="flex items-center gap-2.5 pt-1">
+    <div className="form-field">
       <label htmlFor={`site-${fieldName}`} className="form-label">
         {children}
       </label>

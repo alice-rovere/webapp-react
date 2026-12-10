@@ -1,10 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { deleteDiveSite } from "../../../services/diveSiteApi";
-import Modal from "../../ui/Modal";
+import { ErrorState, InfoCard, Modal } from "../../ui";
 import { toast } from "react-toastify";
-import InfoCard from "../../ui/InfoCard";
-import ErrorState from "../../ui/ErrorState";
 
 export default function DeleteDiveSite({ id }) {
   const [modal, setModal] = useState(false);
@@ -67,7 +65,6 @@ export default function DeleteDiveSite({ id }) {
       {error && (
         <Modal>
           <ErrorState
-            headingAs="h2"
             title="Ops, qualcosa è andato storto"
             description={error}
             linkTo="/dive-sites"
