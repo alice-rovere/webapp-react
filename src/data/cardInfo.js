@@ -21,12 +21,6 @@ export const highlights = [
 
 export const features = [
   {
-    label: "Perché DeepSheep",
-    title: "Fuori dal gregge",
-    description:
-      "La pecora è il mio animale guida fin da bambina: metterle una maschera da sub nasce per unire curiosità, preparazione e un pizzico di leggerezza.",
-  },
-  {
     label: "Architettura",
     title: "Catalogo Relazionale",
     description:
@@ -38,6 +32,12 @@ export const features = [
     description:
       "Interfaccia pensata per lo smartphone prima di un'uscita in mare, con mascotte e icone vettoriali disegnate su misura in Inkscape.",
   },
+  {
+    label: "Gestione dati",
+    title: "Schede aggiornabili",
+    description:
+      "Le operazioni di creazione, modifica ed eliminazione permettono di mantenere aggiornate le informazioni sui siti di immersione tramite API REST.",
+  },
 ];
 
 export const roadmap = [
@@ -45,7 +45,7 @@ export const roadmap = [
     label: "Step 1 • Auth0 & Ruoli",
     title: "Subacquei e Dive Center",
     description:
-      "Accesso con Auth0: tutti i sub potranno lasciare valutazioni a stelline (1–5 ⭐), mentre solo i Dive Center verificati gestiranno le schede tecniche.",
+      "Accesso con Auth0: tutti i sub potranno accedere e consultare le informazioni, mentre solo i Dive Center verificati gestiranno le schede tecniche.",
   },
   {
     label: "Step 2 • Network",

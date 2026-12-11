@@ -19,7 +19,7 @@ html {
 
 /* TEMA 2: ABISSO */
 :root[data-theme="abyss"] {
-  --theme-header: #16201e; /* Verde-ardesia scurissimo */
+  --theme-header: #233a35; /* Verde-ardesia scurissimo */
   --theme-canvas: #1c2826; /* Fondo desaturato */
   --theme-surface: #263532; /* Card verde-fumo */
   --theme-primary: #8fb3a8; /* Verde salvia chiaro  */

@@ -118,7 +118,7 @@ Immagini locali importate nei componenti: Vite le include nel processo di build,
 - **`LoginPage.jsx`**: avvia il reindirizzamento al login Auth0 e mostra un loader nell'attesa.
 - **`NewDiveSitePage.jsx`**: contenitore del form usato per creare un sito, con il titolo in una card `GlassyCardSm`.
 - **`NotFoundPage.jsx`**: pagina 404 con conto alla rovescia, navigazione automatica e collegamento manuale alla Home.
-- **`SettingPage.jsx`**: mostra il profilo Auth0, gestisce il tema e consente il logout.
+- **`SettingPage.jsx`**: rende disponibili le preferenze del tema a tutti; per gli utenti autenticati mostra anche il profilo Auth0 e consente il logout.
 - **`SingleDiveSitePage.jsx`**: carica e mostra i dettagli del sito identificato dal parametro della rotta.
 - **`UpdateDiveSitePage.jsx`**: passa l'ID della rotta al form condiviso per modificare un sito, con il titolo in una card `GlassyCardSm`.
 - **`index.js`**: barrel file che riesporta le pagine per semplificarne gli import in `App.jsx`.

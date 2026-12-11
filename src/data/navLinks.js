@@ -23,9 +23,9 @@ export const NAV_LINKS = [
   },
   {
     id: "settings",
-    label: "Account",
+    label: "Impostazioni",
     path: "/setting",
     icon: "/icons/timone.svg",
-    auth: true,
+    auth: false,
   },
 ];

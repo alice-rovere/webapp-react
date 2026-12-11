@@ -49,7 +49,7 @@ export function getDiveSiteById(id) {
   return request(`/diveSites/${id}`);
 }
 
-export function createDiveSite(data) {
+export function createDiveSite(data, token) {
   const formData = new FormData();
   for (const key in data) {
     if (data[key] !== null) {
@@ -59,10 +59,13 @@ export function createDiveSite(data) {
   return request("/diveSites", {
     method: "POST",
     body: formData,
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
   });
 }
 
-export function updateDiveSite(id, data) {
+export function updateDiveSite(id, data, token) {
   // Creazione del FormData per l'update del dive site
   const formData = new FormData();
   // Itero su tutte le chiavi dell'oggetto data
@@ -76,12 +79,17 @@ export function updateDiveSite(id, data) {
   return request(`/diveSites/${id}`, {
     method: "PATCH",
     body: formData,
-    //Headers non serve più perchè fetch imposta automaticamente il Content-Type corretto per FormData
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
   });
 }
 
-export function deleteDiveSite(id) {
+export function deleteDiveSite(id, token) {
   return request(`/diveSites/${id}`, {
     method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
   });
 }

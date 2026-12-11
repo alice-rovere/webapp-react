@@ -25,6 +25,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/dive-sites" element={<DiveSitesPage />} />
+          <Route path="/setting" element={<SettingPage />} />
           {/* rotta dinamica */}
           <Route path="/dive-sites/:id" element={<SingleDiveSitePage />} />
           {/* rotta wrapper per le rotte protette */}
@@ -34,7 +35,6 @@ function App() {
               path="/update-dive-site/:id"
               element={<UpdateDiveSitePage />}
             />
-            <Route path="/setting" element={<SettingPage />} />
           </Route>
           {/* rotta per la pagina di login nascosta nascosta */}
           <Route path={secretPath} element={<LoginPage />} />

@@ -3,12 +3,14 @@ import { useNavigate } from "react-router";
 import { deleteDiveSite } from "../../../services/diveSiteApi";
 import { ErrorState, InfoCard, Modal } from "../../ui";
 import { toast } from "react-toastify";
+import { useAuth0 } from "@auth0/auth0-react";
 
 export default function DeleteDiveSite({ id }) {
   const [modal, setModal] = useState(false);
   const [hasConfirmed, setHasConfirmed] = useState(false);
   const [error, setError] = useState("");
   const navigate = useNavigate();
+  const { getAccessTokenSilently } = useAuth0();
 
   function handleDelete() {
     setError("");
@@ -17,7 +19,8 @@ export default function DeleteDiveSite({ id }) {
   async function handleConfirmed() {
     setHasConfirmed(true);
     try {
-      await deleteDiveSite(id);
+      const token = await getAccessTokenSilently();
+      await deleteDiveSite(id, token);
       setModal(false);
       navigate("/dive-sites");
       toast("Sito di immersione eliminato correttamente");

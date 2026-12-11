@@ -18,8 +18,11 @@ import {
   updateDiveSite,
 } from "../../../services/diveSiteApi";
 import { toast } from "react-toastify";
+import { useAuth0 } from "@auth0/auth0-react";
+
 //se la prop non viene passata, torna undefined
 export default function DiveSiteForm({ updateId }) {
+  const { getAccessTokenSilently } = useAuth0();
   const [category, setCategory] = useState([]);
   const [certLevel, setCertLevel] = useState([]);
   const [fields, setFields] = useState({
@@ -116,11 +119,12 @@ export default function DiveSiteForm({ updateId }) {
   async function handleSubmit(e) {
     e.preventDefault();
     try {
+      const token = await getAccessTokenSilently();
       setIsSubmitting(true);
       setSubmitError("");
       const data = updateId
-        ? await updateDiveSite(updateId, fields)
-        : await createDiveSite(fields);
+        ? await updateDiveSite(updateId, fields, token)
+        : await createDiveSite(fields, token);
       navigate(`/dive-sites/${data?.id ?? updateId}`);
       if (updateId) {
         toast("Sito di immersione modificato correttamente");
