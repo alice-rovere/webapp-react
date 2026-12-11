@@ -17,7 +17,7 @@ export default function AboutPage() {
       >
         <GlassyCardLg
           title="Dietro le quinte dell'app"
-          description="Progetto finale per il corso di AI Web Development: un catalogo dedicato a tutti i subacquei per esplorare e gestire siti di immersione."
+          description="Progetto finale per il corso di AI Web Development: un catalogo aperto a tutti per esplorare i siti di immersione, gestito da un amministratore."
         />
       </HeroSectionLg>
 

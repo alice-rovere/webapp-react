@@ -125,7 +125,7 @@ Immagini locali importate nei componenti: Vite le include nel processo di build,
 
 ### `src/routes/`
 
-- **`ProtectedRoute.jsx`**: attende la verifica Auth0, gestisce gli errori, reindirizza gli utenti non autenticati e mostra le rotte figlie agli utenti autorizzati.
+- **`ProtectedRoute.jsx`**: attende la verifica Auth0, gestisce gli errori, reindirizza gli utenti non autenticati e mostra le rotte figlie agli utenti autenticati.
 
 ### `src/services/`
 

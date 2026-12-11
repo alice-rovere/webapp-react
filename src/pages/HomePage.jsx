@@ -36,9 +36,9 @@ export default function HomePage() {
 
         <CtaBanner
           title="Sei un Dive Center?"
-          subtitle="Scopri come funziona il progetto e come collaborare per arricchire il catalogo."
+          subtitle="Scopri il progetto e come immaginiamo una futura collaborazione per arricchire il catalogo."
           linkTo="/about"
-          linkText="Scopri come collaborare"
+          linkText="Scopri il progetto"
         />
       </div>
     </>

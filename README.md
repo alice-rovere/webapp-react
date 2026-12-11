@@ -1,7 +1,7 @@
 # 🐑🤿 DeepSheep — Dive Sites Catalog
 
 **DeepSheep** è una Single Page Application (SPA) sviluppata come progetto finale per il corso di **AI Web Development**.  
-Permette a subacquei e appassionati di esplorare, consultare e gestire un catalogo relazionale di siti di immersione.
+Permette a subacquei e appassionati di esplorare e consultare liberamente un catalogo relazionale di siti di immersione. La gestione dei contenuti è pensata per un unico amministratore autenticato.
 
 ---
 
@@ -24,22 +24,21 @@ Copia `.env.example` in `.env` e sostituisci i segnaposto con i valori della tua
 
 - **Catalogo Siti di Immersione (`/dive-sites`):** Lista paginata a blocchi di 9 elementi con caricamento progressivo.
 - **Scheda Tecnica Dettagliata (`/dive-sites/:id`):** Profondità massima, possibilità di immersione notturna, specie marine avvistabili, mappa schematica da briefing, categoria e brevetto richiesto.
-- **Gestione CRUD (`/new-dive-site`, `/update-dive-site/:id`):** Creazione, modifica ed eliminazione (con modale di conferma) dei siti di immersione.
+- **Gestione CRUD (`/new-dive-site`, `/update-dive-site/:id`):** Area riservata alla creazione, modifica ed eliminazione (con modale di conferma) dei siti di immersione, destinata all'amministratore.
 - **UI & Micro-interazioni:** Navigazione responsive (bottom bar su mobile, sticky header su desktop), separatori a onda (`NiceWave`) e animazioni a bolle (`SheepBubbles`, `BubbleLoader`).
 
 ---
 
 ## Roadmap & Evoluzioni Future
 
-### 1. Autenticazione e Gestione Ruoli (Auth0)
+### 1. Catalogo Dive Center & Contatti
 
-- **Visitatori:** Consultazione libera di tutto il catalogo.
-- **Subacquei Registrati:** Possibilità di salvare i siti preferiti e lasciare una **valutazione rapida a stelline (1–5 ⭐)** senza alterare i dati tecnici.
-- **Dive Center Verificati:** Gli unici autorizzati a creare e aggiornare le schede tecniche dei fondali per garantire affidabilità e sicurezza.
+- Aggiungere un catalogo dei Dive Center con sito ufficiale, contatti e posizione, collegato ai siti di immersione per aiutare i visitatori a organizzare le uscite.
 
-### 2. Database Dive Center & Contatti
+### 2. Collaborazione con i Dive Center
 
-- Nuova entità `DiveCenter` collegata ai `DiveSite` (relazione `N:N`) con link al sito ufficiale, contatti e posizione, per sapere subito a quale centro appoggiarsi per organizzare l'uscita.
+- Prevedere un contatto via email per i centri interessati a collaborare. Il team potrà inviare loro un modulo da compilare con le informazioni sui siti; l'amministratore le revisionerà prima di inserirle nel catalogo.
+- La collaborazione non prevede accessi di gestione o pubblicazione diretta da parte dei Dive Center. Il contatto email e il modulo sono ancora da definire.
 
 ### 3. Mappa Geografica Interattiva & Filtri Avanzati
 

@@ -36,22 +36,22 @@ export const features = [
     label: "Gestione dati",
     title: "Schede aggiornabili",
     description:
-      "Le operazioni di creazione, modifica ed eliminazione permettono di mantenere aggiornate le informazioni sui siti di immersione tramite API REST.",
+      "Un'area riservata permette all'amministratore di creare, modificare ed eliminare le schede dei siti di immersione.",
   },
 ];
 
 export const roadmap = [
   {
-    label: "Step 1 • Auth0 & Ruoli",
-    title: "Subacquei e Dive Center",
+    label: "Step 1 • Network",
+    title: "Catalogo Dive Center",
     description:
-      "Accesso con Auth0: tutti i sub potranno accedere e consultare le informazioni, mentre solo i Dive Center verificati gestiranno le schede tecniche.",
+      "Un catalogo dei centri sub con contatti, posizione e link ai siti ufficiali, collegato ai punti d'immersione della zona.",
   },
   {
-    label: "Step 2 • Network",
-    title: "Database Dive Center",
+    label: "Step 2 • Collaborazione",
+    title: "Contributi dei Dive Center",
     description:
-      "Collegamento tra i punti d'immersione e i centri sub della zona, con link diretto ai loro siti e contatti per organizzare le uscite.",
+      "I centri interessati potranno contattarci via email e ricevere un modulo per proporre siti: l'amministratore revisionerà le informazioni prima di pubblicarle.",
   },
   {
     label: "Step 3 • Esplorazione",
