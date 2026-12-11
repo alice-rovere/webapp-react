@@ -15,6 +15,7 @@ import {
   getCategories,
   getCertificationLevels,
   getDiveSiteById,
+  getErrorMessage,
   updateDiveSite,
 } from "../../../services/diveSiteApi";
 import { toast } from "react-toastify";
@@ -84,7 +85,7 @@ export default function DiveSiteForm({ updateId }) {
           });
         }
       } catch (err) {
-        if (isActive) setLoadError(err.message);
+        if (isActive) setLoadError(getErrorMessage(err));
       } finally {
         if (isActive) setIsLoading(false);
       }
@@ -118,10 +119,16 @@ export default function DiveSiteForm({ updateId }) {
 
   async function handleSubmit(e) {
     e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitError("");
     try {
-      const token = await getAccessTokenSilently();
-      setIsSubmitting(true);
-      setSubmitError("");
+      let token;
+      try {
+        token = await getAccessTokenSilently();
+      } catch {
+        setSubmitError("Impossibile verificare l'accesso. Accedi di nuovo e riprova.");
+        return;
+      }
       const data = updateId
         ? await updateDiveSite(updateId, fields, token)
         : await createDiveSite(fields, token);
@@ -132,7 +139,7 @@ export default function DiveSiteForm({ updateId }) {
         toast("Sito di immersione creato correttamente");
       }
     } catch (err) {
-      setSubmitError(err.message);
+      setSubmitError(getErrorMessage(err));
     } finally {
       setIsSubmitting(false);
     }

@@ -18,6 +18,8 @@ Permette a subacquei e appassionati di esplorare e consultare liberamente un cat
 
 Copia `.env.example` in `.env` e sostituisci i segnaposto con i valori della tua configurazione Auth0 e il percorso di accesso desiderato. Il valore `/api` usa il proxy Vite durante lo sviluppo.
 
+Gli errori mostrati nell'interfaccia usano messaggi generici, senza riportare i dettagli delle risposte API o di Auth0. Le risposte HTTP restano comunque visibili nel browser: anche il backend deve evitare di includere informazioni sensibili.
+
 ---
 
 ## Funzionalità Attuali

@@ -10,7 +10,7 @@ import {
   HeroSectionSm,
   LinkButton,
 } from "../components/ui";
-import { getDiveSites } from "../services/diveSiteApi";
+import { getDiveSites, getErrorMessage } from "../services/diveSiteApi";
 import heroImage from "../assets/hero-dive3.jpg";
 import { useAuth0 } from "@auth0/auth0-react";
 
@@ -40,7 +40,7 @@ export default function DiveSitesPage() {
           setTotal(data.total);
         } // avendo inserito il limit 10 nella chiamata, se torna numero inferiore a 9 ,non ci sono altre rows da richiedere, se torna numero uguale o superiore a 9, ce ne saranno altre.
       } catch (err) {
-        if (isActive) setError(err.message);
+        if (isActive) setError(getErrorMessage(err));
       } finally {
         if (isActive) setIsLoading(false);
       }
@@ -62,7 +62,7 @@ export default function DiveSitesPage() {
       setHasMore(data.diveSites.length > 9);
       setTotal(data.total);
     } catch (error) {
-      setError(error.message);
+      setError(getErrorMessage(error));
     } finally {
       setIsLoading(false);
     }

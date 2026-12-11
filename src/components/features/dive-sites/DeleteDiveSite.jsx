@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { deleteDiveSite } from "../../../services/diveSiteApi";
+import { deleteDiveSite, getErrorMessage } from "../../../services/diveSiteApi";
 import { ErrorState, InfoCard, Modal } from "../../ui";
 import { toast } from "react-toastify";
 import { useAuth0 } from "@auth0/auth0-react";
@@ -19,7 +19,15 @@ export default function DeleteDiveSite({ id }) {
   async function handleConfirmed() {
     setHasConfirmed(true);
     try {
-      const token = await getAccessTokenSilently();
+      let token;
+      try {
+        token = await getAccessTokenSilently();
+      } catch {
+        setHasConfirmed(false);
+        setModal(false);
+        setError("Impossibile verificare l'accesso. Accedi di nuovo e riprova.");
+        return;
+      }
       await deleteDiveSite(id, token);
       setModal(false);
       navigate("/dive-sites");
@@ -27,7 +35,7 @@ export default function DeleteDiveSite({ id }) {
     } catch (e) {
       setHasConfirmed(false);
       setModal(false);
-      setError(e.message);
+      setError(getErrorMessage(e));
     }
   }
 

@@ -1,29 +1,41 @@
 const endpoint = import.meta.env.VITE_API_URL;
 export { endpoint };
+
+export function getErrorMessage(error) {
+  if (error?.isNetworkError) {
+    return "Impossibile raggiungere il servizio. Controlla la connessione e riprova.";
+  }
+  if (error?.status === 400 || error?.status === 422) {
+    return "La richiesta non è valida. Controlla i dati e riprova.";
+  }
+  if (error?.status === 401) {
+    return "Accesso scaduto o non valido. Accedi di nuovo e riprova.";
+  }
+  if (error?.status === 403) {
+    return "Non hai i permessi per eseguire questa operazione.";
+  }
+  if (error?.status === 404) {
+    return "La risorsa richiesta non è stata trovata.";
+  }
+  return "Qualcosa è andato storto. Riprova più tardi.";
+}
+
 //creazione dell'helper per non ripetere controlli e risposta nelle chiamate
 async function request(path, options = {}) {
   let response;
   try {
     response = await fetch(`${endpoint}${path}`, options);
   } catch {
-    throw new Error(
-      "Impossibile contattare il server. Verifica che il backend sia attivo.",
-    );
+    const error = new Error("Errore di rete");
+    //etichetta inserita per distinguere errori di rete da altri tipi di errori
+    error.isNetworkError = true;
+    throw error;
   }
-  // intercettare eventuali errori HTTP e costruire un messaggio appropriato
+
   if (!response.ok) {
-    let message = `Errore HTTP: ${response.status}`;
-    try {
-      const errorBody = await response.json();
-      if (errorBody?.message || errorBody?.error) {
-        message = errorBody.message || errorBody.error;
-      }
-    } catch {
-      // Il body non è JSON valido: manteniamo il messaggio HTTP di fallback
-    }
-    const err = new Error(message);
-    err.status = response.status;
-    throw err;
+    const error = new Error("Errore nella richiesta");
+    error.status = response.status;
+    throw error;
   }
   // Se la risposta è 204 No Content, ritorniamo null invece di tentare di fare il parsing del JSON
   if (response.status === 204) return null;

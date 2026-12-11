@@ -9,7 +9,7 @@ import {
   LinkButton,
 } from "../components/ui";
 import DeleteDiveSite from "../components/features/dive-sites/DeleteDiveSite";
-import { getDiveSiteById } from "../services/diveSiteApi";
+import { getDiveSiteById, getErrorMessage } from "../services/diveSiteApi";
 import heroImage from "../assets/hero-dive4.jpg";
 import { endpoint } from "../services/diveSiteApi";
 import { useAuth0 } from "@auth0/auth0-react";
@@ -34,8 +34,8 @@ export default function SingleDiveSitePage() {
       } catch (err) {
         if (isActive) {
           setError({
-            message: err.message,
-            status: err.status,
+            message: getErrorMessage(err),
+            status: err?.status,
           });
         }
       } finally {
